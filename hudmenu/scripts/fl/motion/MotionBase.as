@@ -136,17 +136,17 @@ package fl.motion
       
       private function indexOutOfRange(param1:int) : Boolean
       {
-         return isNaN(param1) || param1 < 0 || param1 > this.duration - 1;
+         return Boolean(isNaN(param1)) || param1 < 0 || param1 > this.duration - 1;
       }
       
       public function getCurrentKeyframe(param1:int, param2:String = "") : KeyframeBase
       {
          var _loc4_:KeyframeBase = null;
-         if(isNaN(param1) || param1 < 0 || param1 > this.duration - 1)
+         if(Boolean(isNaN(param1)) || param1 < 0 || param1 > this.duration - 1)
          {
             return null;
          }
-         var _loc3_:int = param1;
+         var _loc3_:* = param1;
          while(_loc3_ > 0)
          {
             _loc4_ = this.keyframes[_loc3_];
@@ -162,7 +162,7 @@ package fl.motion
       public function getNextKeyframe(param1:int, param2:String = "") : KeyframeBase
       {
          var _loc4_:KeyframeBase = null;
-         if(isNaN(param1) || param1 < 0 || param1 > this.duration - 1)
+         if(Boolean(isNaN(param1)) || param1 < 0 || param1 > this.duration - 1)
          {
             return null;
          }
@@ -234,7 +234,7 @@ package fl.motion
       {
          var _loc2_:Array = null;
          var _loc3_:KeyframeBase = this.getCurrentKeyframe(param1,"filters");
-         if(!_loc3_ || _loc3_.filters && !_loc3_.filters.length)
+         if(!_loc3_ || Boolean(_loc3_.filters) && Boolean(!_loc3_.filters.length))
          {
             return [];
          }
@@ -254,14 +254,14 @@ package fl.motion
       
       public function getValue(param1:Number, param2:String) : Number
       {
-         var _loc3_:Number = NaN;
+         var _loc3_:Number = Number(NaN);
          var _loc4_:KeyframeBase = this.getCurrentKeyframe(param1,param2);
          if(!_loc4_ || _loc4_.blank)
          {
             return NaN;
          }
          var _loc5_:Number = _loc4_.getValue(param2);
-         if(isNaN(_loc5_) && _loc4_.index > 0)
+         if(Boolean(isNaN(_loc5_)) && _loc4_.index > 0)
          {
             _loc5_ = this.getValue(_loc4_.index - 1,param2);
          }
@@ -303,7 +303,7 @@ package fl.motion
                _loc7_ = false;
                if(param2[0] is Number)
                {
-                  _loc8_ = Number(param2[0]);
+                  _loc8_ = Number(Number(param2[0]));
                }
             }
          }
@@ -427,9 +427,8 @@ package fl.motion
                            }
                      }
                   }
-                  break;
+                  _loc10_.setValue(param1,_loc13_);
             }
-            _loc10_.setValue(param1,_loc13_);
             _loc6_ = _loc11_;
             _loc9_++;
          }
@@ -545,7 +544,6 @@ package fl.motion
                   {
                      _loc10_.filters[param1][param2] = _loc11_;
                   }
-                  break;
             }
             _loc7_ = _loc11_;
             _loc9_++;

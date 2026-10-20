@@ -34,7 +34,7 @@ package aze.motion.specials
          if(reverse)
          {
             this.start = this.vvalue;
-            end = st.volume;
+            end = Number(st.volume);
          }
          else
          {

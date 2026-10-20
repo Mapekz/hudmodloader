@@ -6,7 +6,7 @@ package
    import flash.display.MovieClip;
    import flash.events.Event;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol786")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol790")]
    public class HUDFloatingTargetManager extends MovieClip
    {
       
@@ -114,7 +114,6 @@ package
                   {
                      this.addTarget(targetData);
                   }
-                  break;
             }
          }
       }
@@ -170,7 +169,7 @@ package
       private function onReconMarkerHotData(arEvent:FromClientDataEvent) : *
       {
          var reconIdx:uint = 0;
-         var hotDataFound:* = false;
+         var hotDataFound:Boolean = false;
          var reconHotArray:Array = arEvent.data.updates;
          for(var i:* = 0; i < this.m_Targets.length; i++)
          {
@@ -191,7 +190,7 @@ package
       private function getTargetByID(aData:Array, aMarkerID:uint) : uint
       {
          var foundMember:Boolean = false;
-         var returnIdx:uint = uint.MAX_VALUE;
+         var returnIdx:uint = uint(uint.MAX_VALUE);
          var i:uint = 0;
          while(!foundMember && i < aData.length)
          {

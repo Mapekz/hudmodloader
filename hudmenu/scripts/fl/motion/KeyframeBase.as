@@ -91,7 +91,7 @@ package fl.motion
       
       public function set rotation(param1:Number) : void
       {
-         if(isNaN(this.skewX) || isNaN(this.skewY))
+         if(Boolean(isNaN(this.skewX)) || Boolean(isNaN(this.skewY)))
          {
             this.skewX = param1;
          }

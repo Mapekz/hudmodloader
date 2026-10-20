@@ -178,7 +178,6 @@ package com.adobe.serialization.json
                   return this.token.value;
                }
                this.tokenizer.parseError("Unexpected " + this.token.value);
-               break;
          }
          this.tokenizer.parseError("Unexpected " + this.token.value);
          return null;

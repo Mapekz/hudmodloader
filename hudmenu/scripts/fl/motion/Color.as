@@ -95,9 +95,9 @@ package fl.motion
       private function deriveTintColor() : uint
       {
          var _loc1_:Number = 1 / this.tintMultiplier;
-         var _loc2_:uint = Math.round(this.redOffset * _loc1_);
-         var _loc3_:uint = Math.round(this.greenOffset * _loc1_);
-         var _loc4_:uint = Math.round(this.blueOffset * _loc1_);
+         var _loc2_:uint = uint(Math.round(this.redOffset * _loc1_));
+         var _loc3_:uint = uint(Math.round(this.greenOffset * _loc1_));
+         var _loc4_:uint = uint(Math.round(this.blueOffset * _loc1_));
          return uint(_loc2_ << 16 | _loc3_ << 8 | _loc4_);
       }
       
@@ -130,7 +130,7 @@ package fl.motion
             _loc4_ = _loc3_.localName();
             if(_loc4_ == "tintColor")
             {
-               _loc5_ = Number(_loc3_.toString()) as uint;
+               _loc5_ = uint(Number(_loc3_.toString()) as uint);
                this.tintColor = _loc5_;
             }
             else

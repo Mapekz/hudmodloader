@@ -74,8 +74,8 @@ package fl.motion
          var _loc2_:DynamicMatrix = new DynamicMatrix(3,3);
          var _loc3_:DynamicMatrix = new DynamicMatrix(3,3);
          var _loc4_:DynamicMatrix = new DynamicMatrix(3,3);
-         var _loc5_:Number = Math.cos(param1);
-         var _loc6_:Number = Math.sin(param1);
+         var _loc5_:Number = Number(Math.cos(param1));
+         var _loc6_:Number = Number(Math.sin(param1));
          var _loc7_:Number = 0.213;
          var _loc8_:Number = 0.715;
          var _loc9_:Number = 0.072;

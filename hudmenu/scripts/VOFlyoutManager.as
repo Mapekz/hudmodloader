@@ -10,7 +10,7 @@ package
    import flash.net.URLRequest;
    import flash.utils.Timer;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol1498")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol1502")]
    public class VOFlyoutManager extends MovieClip
    {
       
@@ -197,7 +197,7 @@ package
                   m_Portraits.VOCharacterAnim_mc.gotoAndStop(1);
                }
             }
-            if(this.m_ActiveFlyoutClip && this.m_ActiveFlyoutClip.VOCharacter_mc && Boolean(this.m_Portraits))
+            if(Boolean(this.m_ActiveFlyoutClip) && Boolean(this.m_ActiveFlyoutClip.VOCharacter_mc) && Boolean(this.m_Portraits))
             {
                this.m_ActiveFlyoutClip.VOCharacter_mc.addChild(this.m_Portraits);
             }

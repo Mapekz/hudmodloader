@@ -11,7 +11,7 @@ package
    import scaleform.gfx.Extensions;
    import scaleform.gfx.TextFieldEx;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol1890")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol1894")]
    public class HUDRightMeters extends MovieClip
    {
       
@@ -128,7 +128,7 @@ package
       private function updateFusionCoreMeter() : void
       {
          var corePercent:Number = GlobalFunc.Clamp(this.m_FusionCorePercent,0,this.PercentMax) / this.PercentMax;
-         var coreFrame:int = Math.ceil(corePercent * this.HUDFusionCoreMeter_mc.Meter_mc.totalFrames);
+         var coreFrame:int = int(Math.ceil(corePercent * this.HUDFusionCoreMeter_mc.Meter_mc.totalFrames));
          this.HUDFusionCoreMeter_mc.Meter_mc.gotoAndStop(coreFrame);
          var displayCount:uint = GlobalFunc.Clamp(this.m_FusionCoreCount,0,9);
          this.HUDFusionCoreMeter_mc.CoreCount_mc.CoreCount_tf.text = "x" + this.m_FusionCoreCount;
@@ -182,7 +182,7 @@ package
                this.fadeInFeral();
             }
          }
-         else if(this.visible && bWasPip)
+         else if(Boolean(this.visible) && bWasPip)
          {
             if(this.HungerTimeout == -1 && this.fHungerPercent >= this.PercentIndefiniteShow)
             {
@@ -235,13 +235,13 @@ package
             }
             this.fHungerPercent = hungerPercentTmp;
             hungerPercentTmp = GlobalFunc.Clamp(hungerPercentTmp,0,this.PercentMax) / this.PercentMax;
-            hungerFrame = Math.ceil(hungerPercentTmp * this.HUDHungerMeter_mc.Meter_mc.totalFrames);
+            hungerFrame = int(Math.ceil(hungerPercentTmp * this.HUDHungerMeter_mc.Meter_mc.totalFrames));
             this.HUDHungerMeter_mc.Meter_mc.gotoAndStop(hungerFrame);
             this.HUDHungerMeter_mc.survivalMeterIcon_mc.gotoAndStop("foodPositive");
             if(newData.hunger_RestorePct is Number && newData.hunger_RestorePct > 0)
             {
                hungerRestorePercent = GlobalFunc.Clamp(this.fHungerPercent + newData.hunger_RestorePct,0,this.PercentMax) / this.PercentMax;
-               hungerRestoreFrame = Math.ceil(hungerRestorePercent * this.HUDHungerMeter_mc.GhostMeter_mc.totalFrames);
+               hungerRestoreFrame = int(Math.ceil(hungerRestorePercent * this.HUDHungerMeter_mc.GhostMeter_mc.totalFrames));
                this.HUDHungerMeter_mc.GhostMeter_mc.gotoAndStop(hungerRestoreFrame);
                this.HUDHungerMeter_mc.GhostMeter_mc.visible = true;
             }
@@ -269,13 +269,13 @@ package
             }
             this.fThirstPercent = thirstPercentTmp;
             thirstPercentTmp = GlobalFunc.Clamp(thirstPercentTmp,0,this.PercentMax) / this.PercentMax;
-            thirstFrame = Math.ceil(thirstPercentTmp * this.HUDThirstMeter_mc.Meter_mc.totalFrames);
+            thirstFrame = int(Math.ceil(thirstPercentTmp * this.HUDThirstMeter_mc.Meter_mc.totalFrames));
             this.HUDThirstMeter_mc.Meter_mc.gotoAndStop(thirstFrame);
             this.HUDThirstMeter_mc.survivalMeterIcon_mc.gotoAndStop("thirstPositive");
             if(newData.thirst_RestorePct is Number && newData.thirst_RestorePct > 0)
             {
                thirstRestorePercent = GlobalFunc.Clamp(this.fThirstPercent + newData.thirst_RestorePct,0,this.PercentMax) / this.PercentMax;
-               thirstRestoreFrame = Math.ceil(thirstRestorePercent * this.HUDThirstMeter_mc.GhostMeter_mc.totalFrames);
+               thirstRestoreFrame = int(Math.ceil(thirstRestorePercent * this.HUDThirstMeter_mc.GhostMeter_mc.totalFrames));
                this.HUDThirstMeter_mc.GhostMeter_mc.gotoAndStop(thirstRestoreFrame);
                this.HUDThirstMeter_mc.GhostMeter_mc.visible = true;
             }

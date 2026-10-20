@@ -133,7 +133,7 @@ package Shared.AS3
       public function onMenuLoadComplete(loadCompleteEvent:Event, aSwfLoaderURL:String) : void
       {
          var nextQuestClip:MovieClip = null;
-         if(loadCompleteEvent && loadCompleteEvent.currentTarget && Boolean(loadCompleteEvent.currentTarget.content))
+         if(Boolean(loadCompleteEvent) && Boolean(loadCompleteEvent.currentTarget) && Boolean(loadCompleteEvent.currentTarget.content))
          {
             nextQuestClip = loadCompleteEvent.currentTarget.content as MovieClip;
             nextQuestClip.SwfLoaderURL = aSwfLoaderURL;
@@ -182,7 +182,7 @@ package Shared.AS3
       
       public function onSWFEnterFrame(aEvent:Event) : *
       {
-         if(this.bPlayClipOnce_Inspectable && this.SWF && this.SWF.currentFrame == this.SWF.totalFrames)
+         if(Boolean(this.bPlayClipOnce_Inspectable) && Boolean(this.SWF) && this.SWF.currentFrame == this.SWF.totalFrames)
          {
             this.SWF.removeEventListener(Event.ENTER_FRAME,this.onSWFEnterFrame);
             this.SWF.stop();

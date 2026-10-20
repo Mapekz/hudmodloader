@@ -6,7 +6,7 @@ package
    import fl.transitions.easing.*;
    import flash.display.MovieClip;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol542")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol546")]
    public class HUDActiveEffectClip extends BSUIComponent
    {
       
@@ -60,7 +60,7 @@ package
       
       public function get Active() : Boolean
       {
-         return visible && this.m_FillTween != null;
+         return Boolean(visible) && this.m_FillTween != null;
       }
       
       public function get iconID() : String

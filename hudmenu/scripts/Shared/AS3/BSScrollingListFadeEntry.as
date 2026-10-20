@@ -13,7 +13,7 @@ package Shared.AS3
       override public function SetEntryText(aEntryObject:Object, astrTextOption:String) : *
       {
          super.SetEntryText(aEntryObject,astrTextOption);
-         var focus:* = stage.focus == this.parent;
+         var focus:Boolean = stage.focus == this.parent;
          if(!focus && this.parent != null)
          {
             focus = stage.focus == this.parent.parent;

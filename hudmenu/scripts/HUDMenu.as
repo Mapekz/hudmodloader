@@ -304,7 +304,7 @@ package
                   if(promptData.timeTillExpire > 0)
                   {
                      showPrompt = true;
-                     wholeNumberTime = Math.ceil(promptData.timeTillExpire);
+                     wholeNumberTime = Number(Math.ceil(promptData.timeTillExpire));
                      RevivePrompt_mc.reviveTimer.reviveTime_tf.text = "[" + wholeNumberTime + "s]";
                      if(m_PrevReviveTime != wholeNumberTime)
                      {
@@ -567,12 +567,16 @@ package
             this.HUDNotificationsGroup_mc.XPMeter_mc.gotoAndStop("levelup");
             this.HUDNotificationsGroup_mc.XPMeter_mc.NumberText.visible = false;
             this.HUDNotificationsGroup_mc.XPMeter_mc.NumberText_pet.visible = false;
+            this.HUDNotificationsGroup_mc.XPMeter_mc.PlusSign_pet.visible = false;
+            this.HUDNotificationsGroup_mc.XPMeter_mc.xptext_pet.visible = false;
          }
          else
          {
             this.HUDNotificationsGroup_mc.XPMeter_mc.gotoAndStop("xp");
             this.HUDNotificationsGroup_mc.XPMeter_mc.NumberText.visible = true;
             this.HUDNotificationsGroup_mc.XPMeter_mc.NumberText_pet.visible = true;
+            this.HUDNotificationsGroup_mc.XPMeter_mc.PlusSign_pet.visible = true;
+            this.HUDNotificationsGroup_mc.XPMeter_mc.xptext_pet.visible = true;
          }
       }
       
@@ -604,7 +608,7 @@ package
       
       private function onMessageVisibilityUpdate(aEvent:CustomEvent) : void
       {
-         if(aEvent && aEvent.params && Boolean(aEvent.params.messageType) && aEvent.params.messageType == HUDMessageItemData.TYPE_INFESTATION)
+         if(Boolean(aEvent) && Boolean(aEvent.params) && Boolean(aEvent.params.messageType) && aEvent.params.messageType == HUDMessageItemData.TYPE_INFESTATION)
          {
             this.AnnounceEventWidget_mc.SetTrackingButtonVisibility(!aEvent.params.fadedIn);
          }
@@ -616,7 +620,7 @@ package
          {
             BSUIDataManager.dispatchEvent(new CustomEvent(EVENT_SCOREBOARD_CATEGORY_CHANGE,{"statTypeFilter":this.m_WorldRankFilterOverride}));
          }
-         else if(this.m_ScoreboardFilterData && this.m_ScoreboardFilterData.data && Boolean(this.m_ScoreboardFilterData.data.worldRankFilter))
+         else if(Boolean(this.m_ScoreboardFilterData) && Boolean(this.m_ScoreboardFilterData.data) && Boolean(this.m_ScoreboardFilterData.data.worldRankFilter))
          {
             BSUIDataManager.dispatchEvent(new CustomEvent(EVENT_SCOREBOARD_CATEGORY_CHANGE,{"statTypeFilter":this.m_ScoreboardFilterData.data.worldRankFilter.statType}));
          }
@@ -671,22 +675,20 @@ package
       private function onMenuStackDataUpdate(arEvent:FromClientDataEvent) : void
       {
          var mapMenuOpen:Boolean = false;
-         var i:int = 0;
+         var i:* = 0;
          if(Boolean(arEvent.data) && Boolean(arEvent.data.menuStackA))
          {
             mapMenuOpen = false;
             if(Boolean(arEvent.data) && Boolean(arEvent.data.menuStackA))
             {
                mapMenuOpen = false;
-               i = arEvent.data.menuStackA.length - 1;
-               while(i > -1)
+               for(i = int(arEvent.data.menuStackA.length - 1); i > -1; i--)
                {
                   if(arEvent.data.menuStackA[i].menuName == "MapMenu")
                   {
                      mapMenuOpen = true;
                      break;
                   }
-                  i--;
                }
             }
             this.TeammateMarkerBase.hideMarkers = mapMenuOpen;
@@ -865,7 +867,7 @@ package
       private function isUniqueFanfareVisible() : Boolean
       {
          var uniqueMC:* = this.AnnounceEventWidget_mc.UniqueItemContainer_mc;
-         return uniqueMC && uniqueMC.currentFrameLabel != "off";
+         return Boolean(uniqueMC) && uniqueMC.currentFrameLabel != "off";
       }
       
       private function isOtherFanfareVisible() : Boolean
@@ -1084,7 +1086,7 @@ package
          {
             bhandled = this.FrobberWidget_mc.ProcessUserEvent(strEventName,abPressed);
          }
-         if(!bhandled && this.HUDNotificationsGroup_mc.Messages_mc.pressAndHoldActive && Boolean(this.HUDNotificationsGroup_mc.Messages_mc.currentPressAndHoldMessage))
+         if(Boolean(!bhandled) && Boolean(this.HUDNotificationsGroup_mc.Messages_mc.pressAndHoldActive) && Boolean(this.HUDNotificationsGroup_mc.Messages_mc.currentPressAndHoldMessage))
          {
             data = {
                "eventName":strEventName,

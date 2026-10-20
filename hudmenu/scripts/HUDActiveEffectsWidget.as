@@ -3,7 +3,7 @@ package
    import Shared.AS3.BSUIComponent;
    import flash.display.MovieClip;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol1843")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol1847")]
    public dynamic class HUDActiveEffectsWidget extends BSUIComponent
    {
       
@@ -45,10 +45,11 @@ package
       
       private function instantiateClips() : void
       {
+         var position:Number = NaN;
          var newClip:HUDActiveEffectClip = null;
          this.ClipHolderInternal_mc = new MovieClip();
          addChild(this.ClipHolderInternal_mc);
-         var position:Number = 0;
+         position = 0;
          for(var i:* = 0; i < MAX_NUM_CLIPS; i++)
          {
             position -= CLIP_WIDTH;
@@ -75,7 +76,8 @@ package
          for(dataClip in aData)
          {
             curData = aData[dataClip];
-            for(clipIndex = 0; clipIndex < this.m_EffectClipsA.length; clipIndex++)
+            clipIndex = 0;
+            while(clipIndex < this.m_EffectClipsA.length)
             {
                indexedEffect = this.m_EffectClipsA[clipIndex];
                if(indexedEffect.iconID == curData.iconID && indexedEffect.EffectUID == curData.effectUID && indexedEffect.RefreshCount == curData.refreshCount && indexedEffect.Active)
@@ -83,6 +85,7 @@ package
                   curData.elapsed = indexedEffect.CurrentTime;
                   break;
                }
+               clipIndex++;
             }
          }
          dataIndex = aData.length - 1;
@@ -102,8 +105,8 @@ package
                elapsedDuration = 0;
                if(Boolean(curData.hasOwnProperty("duration")) && curData.duration > 0)
                {
-                  totalDuration = uint(curData.duration);
-                  curElapsed = curData.hasOwnProperty("elapsed") ? uint(curData.elapsed) : 0;
+                  totalDuration = uint(uint(curData.duration));
+                  curElapsed = curData.hasOwnProperty("elapsed") ? uint(uint(curData.elapsed)) : 0;
                   elapsedDuration = totalDuration > curElapsed ? curElapsed : 0;
                }
                clip.setEffect(curData.iconID,elapsedDuration,totalDuration);

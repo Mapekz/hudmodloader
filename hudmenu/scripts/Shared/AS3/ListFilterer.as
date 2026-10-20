@@ -25,7 +25,7 @@ package Shared.AS3
       
       public function set itemFilter(aiNewFilter:int) : *
       {
-         var bdifferent:* = this.iItemFilter != aiNewFilter;
+         var bdifferent:Boolean = this.iItemFilter != aiNewFilter;
          this.iItemFilter = aiNewFilter;
          if(bdifferent == true)
          {
@@ -50,11 +50,11 @@ package Shared.AS3
       
       public function GetPrevFilterMatch(aiStartIndex:int) : int
       {
-         var ientry:int = 0;
-         var imatchIndex:int = int.MAX_VALUE;
+         var ientry:* = 0;
+         var imatchIndex:int = int(int.MAX_VALUE);
          if(aiStartIndex != int.MAX_VALUE && this._filterArray != null)
          {
-            ientry = aiStartIndex - 1;
+            ientry = int(aiStartIndex - 1);
             while(ientry >= 0 && imatchIndex == int.MAX_VALUE)
             {
                if(this.EntryMatchesFilter(this._filterArray[ientry]))
@@ -70,7 +70,7 @@ package Shared.AS3
       public function GetNextFilterMatch(aiStartIndex:int) : int
       {
          var ientry:int = 0;
-         var imatchIndex:int = int.MAX_VALUE;
+         var imatchIndex:int = int(int.MAX_VALUE);
          if(aiStartIndex != int.MAX_VALUE && this._filterArray != null)
          {
             ientry = aiStartIndex + 1;
@@ -128,7 +128,7 @@ package Shared.AS3
       
       public function IsFilterEmpty(aiFilter:int) : Boolean
       {
-         var bresult:* = false;
+         var bresult:Boolean = false;
          var iprevFilter:int = this.iItemFilter;
          this.iItemFilter = aiFilter;
          bresult = this.ClampIndex(0) == int.MAX_VALUE;

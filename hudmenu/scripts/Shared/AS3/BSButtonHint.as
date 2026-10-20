@@ -528,8 +528,8 @@ package Shared.AS3
             sizerElements = [this.IconHolderInstance,this.SecondaryIconHolderInstance,this.textField_tf];
             for(i = 0; i < sizerElements.length; i++)
             {
-               maxXPos = Math.max(maxXPos,sizerElements[i].x + sizerElements[i].width);
-               maxYPos = Math.max(maxYPos,sizerElements[i].y + sizerElements[i].height);
+               maxXPos = Number(Math.max(maxXPos,sizerElements[i].x + sizerElements[i].width));
+               maxYPos = Number(Math.max(maxYPos,sizerElements[i].y + sizerElements[i].height));
             }
             this.Sizer_mc.x = minXPos;
             this.Sizer_mc.y = minYPos;

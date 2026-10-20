@@ -142,7 +142,7 @@ package
          for(var ientryCt:int = 0; ientryCt < iListItemsShown; ientryCt++)
          {
             clip = GetClipByIndex(ientryCt);
-            maxWidth = Math.max(clip.width,maxWidth);
+            maxWidth = Number(Math.max(clip.width,maxWidth));
          }
          border.width = maxWidth;
       }

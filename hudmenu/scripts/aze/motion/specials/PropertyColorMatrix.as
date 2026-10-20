@@ -40,7 +40,7 @@ package aze.motion.specials
          }
          if(value.colorize)
          {
-            tint = "tint" in value ? uint(value.tint) : 16777215;
+            tint = "tint" in value ? uint(uint(value.tint)) : 16777215;
             this.colorMatrix.colorize(tint,value.colorize);
          }
          this.removeWhenComplete = value.remove;
@@ -201,8 +201,8 @@ class ColorMatrix
    public function adjustHue(degrees:Number) : void
    {
       degrees *= RAD;
-      var cos:Number = Math.cos(degrees);
-      var sin:Number = Math.sin(degrees);
+      var cos:Number = Number(Math.cos(degrees));
+      var sin:Number = Number(Math.sin(degrees));
       this.concat([LUMA_R + cos * (1 - LUMA_R) + sin * -LUMA_R,LUMA_G + cos * -LUMA_G + sin * -LUMA_G,LUMA_B + cos * -LUMA_B + sin * (1 - LUMA_B),0,0,LUMA_R + cos * -LUMA_R + sin * 0.143,LUMA_G + cos * (1 - LUMA_G) + sin * 0.14,LUMA_B + cos * -LUMA_B + sin * -0.283,0,0,LUMA_R + cos * -LUMA_R + sin * -(1 - LUMA_R),LUMA_G + cos * -LUMA_G + sin * LUMA_G,LUMA_B + cos * (1 - LUMA_B) + sin * LUMA_B,0,0,0,0,0,1,0]);
    }
    

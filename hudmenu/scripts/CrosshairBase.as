@@ -13,7 +13,7 @@ package
    import flash.filters.ColorMatrixFilter;
    import flash.utils.Timer;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol1555")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol1559")]
    public class CrosshairBase extends BSUIComponent
    {
       
@@ -143,7 +143,7 @@ package
       private function StartNextClip() : *
       {
          var nextClip:MovieClip = null;
-         var setupNextClip:* = false;
+         var setupNextClip:Boolean = false;
          this.CrosshairTicks_mc.visible = false;
          this.CrosshairClips_mc.visible = true;
          this._currentAnimStart = this._currentState;

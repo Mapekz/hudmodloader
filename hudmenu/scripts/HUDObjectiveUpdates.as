@@ -2,7 +2,7 @@ package
 {
    import Shared.AS3.BSUIComponent;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol790")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol794")]
    public dynamic class HUDObjectiveUpdates extends BSUIComponent
    {
       
@@ -100,7 +100,7 @@ package
       {
          var mostRecent:HUDObjectiveItem = null;
          var mostRecentBottom:Number = NaN;
-         var bcanfadein:* = true;
+         var bcanfadein:Boolean = true;
          if(this.ShownObjectivesV.length > 0 && this.mostRecentIndex == this.ShownObjectivesV.length - 1)
          {
             bcanfadein = this.MostRecentItem.CanFadeIn();

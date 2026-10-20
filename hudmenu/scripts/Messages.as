@@ -9,7 +9,7 @@ package
    import flash.events.Event;
    import flash.utils.getTimer;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol789")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol793")]
    public dynamic class Messages extends BSUIComponent
    {
       
@@ -314,8 +314,8 @@ package
                {
                   prevMessage = this.ShownMessageArray[msgIdx - 1];
                   prevMessageStartingPoint = this.m_ShowBottomRight ? uint(prevMessage.height) : uint(prevMessage.y);
-                  prevMessageTargetY = this.m_ShowBottomRight ? newMessageStartingPoint - this.MessageSpacing - prevMessageStartingPoint : newMessageStartingPoint + this.MessageSpacing;
-                  remainingDistanceToAnimate = this.m_ShowBottomRight ? int(prevMessage.y - prevMessageTargetY) : prevMessageTargetY - prevMessageStartingPoint;
+                  prevMessageTargetY = this.m_ShowBottomRight ? int(newMessageStartingPoint - this.MessageSpacing - prevMessageStartingPoint) : int(newMessageStartingPoint + this.MessageSpacing);
+                  remainingDistanceToAnimate = this.m_ShowBottomRight ? int(prevMessage.y - prevMessageTargetY) : int(prevMessageTargetY - prevMessageStartingPoint);
                }
                this.bAnimating = remainingDistanceToAnimate > 0 || newMessage.bIsDirty;
                if(!newMessage.bIsDirty)
@@ -383,7 +383,7 @@ package
       public function RemoveMessages(abConditional:Boolean) : *
       {
          var removedMessageArray:Vector.<HUDMessageItemBase> = null;
-         var i:int = int(this.ShownMessageArray.length - 1);
+         var i:* = int(this.ShownMessageArray.length - 1);
          while(i >= 0 && this.ShownMessageArray.length > 0)
          {
             if(!abConditional || this.ShownMessageArray[i].currentFrame >= this.ShownMessageArray[i].endAnimFrame || this.ShownMessageArray[i].fullyFadedOut)
@@ -419,8 +419,8 @@ package
          var frameTime:* = undefined;
          var deltaTime:* = undefined;
          var numThrottled:* = undefined;
-         var showingAtStart:* = false;
-         var showingAtEnd:* = false;
+         var showingAtStart:Boolean = false;
+         var showingAtEnd:Boolean = false;
          var throttleIndex:* = undefined;
          var itemData:HUDMessageItemData = null;
          var messageItem:HUDMessageItemBase = null;

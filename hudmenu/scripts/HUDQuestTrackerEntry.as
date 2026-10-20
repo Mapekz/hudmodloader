@@ -9,7 +9,7 @@ package
    import scaleform.gfx.Extensions;
    import scaleform.gfx.TextFieldEx;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol719")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol723")]
    public class HUDQuestTrackerEntry extends MovieClip
    {
       
@@ -214,7 +214,7 @@ package
       
       public function get fullHeight() : Number
       {
-         var heightTotal:Number = this.Sizer_mc.height;
+         var heightTotal:Number = Number(this.Sizer_mc.height);
          for(var i:uint = 0; i < this.m_Objectives.length; i++)
          {
             heightTotal += this.m_Objectives[i].Sizer_mc.height;
@@ -467,7 +467,7 @@ package
       public function getObjectiveIndexById(aId:uint) : uint
       {
          var i:uint = 0;
-         for(var index:uint = uint.MAX_VALUE; i < this.objectives.length; )
+         for(var index:uint = uint(uint.MAX_VALUE); i < this.objectives.length; )
          {
             if(this.objectives[i].objectiveID == aId)
             {
@@ -522,7 +522,7 @@ package
       public function arrangeObjectivesNoSort(aAnimate:Boolean = false) : void
       {
          var curClip:HUDQuestTrackerObjective = null;
-         var posY:Number = this.Sizer_mc.height;
+         var posY:Number = Number(this.Sizer_mc.height);
          for(var i:int = 0; i < this.m_Objectives.length; i++)
          {
             curClip = this.m_Objectives[i];

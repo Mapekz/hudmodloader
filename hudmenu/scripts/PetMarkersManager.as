@@ -5,7 +5,7 @@ package
    import Shared.AS3.Data.FromClientDataEvent;
    import Shared.HUDModes;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol1982")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol1986")]
    public class PetMarkersManager extends BSDisplayObject
    {
       
@@ -57,7 +57,7 @@ package
          var petMarkerData:Array = null;
          var marker:Object = null;
          var numNameplates:int = 0;
-         var iNameplate:int = 0;
+         var iNameplate:* = 0;
          var item:PetNameplate = null;
          var newNamePlate:PetNameplate = null;
          var plate:PetNameplate = null;
@@ -99,7 +99,7 @@ package
             }
          }
          var plateCount:int = int(this.PetNameplates.length);
-         for(iNameplate = plateCount - 1; iNameplate >= 0; iNameplate--)
+         for(iNameplate = int(plateCount - 1); iNameplate >= 0; iNameplate--)
          {
             plate = this.PetNameplates[iNameplate];
             found = false;

@@ -163,7 +163,7 @@ package
       
       public function get realWidth() : Number
       {
-         var returnWidth:Number = this.Image_mc.width;
+         var returnWidth:Number = Number(this.Image_mc.width);
          if(this.m_ImageInstance != null)
          {
             if(this.m_ImageInstance.Sizer_mc != null)
@@ -172,7 +172,7 @@ package
             }
             else
             {
-               returnWidth = this.m_ImageInstance.width;
+               returnWidth = Number(this.m_ImageInstance.width);
             }
          }
          return returnWidth;
@@ -180,7 +180,7 @@ package
       
       public function get realHeight() : Number
       {
-         var returnHeight:Number = this.Image_mc.height;
+         var returnHeight:Number = Number(this.Image_mc.height);
          if(this.m_ImageInstance != null)
          {
             if(this.m_ImageInstance.Sizer_mc != null)
@@ -189,7 +189,7 @@ package
             }
             else
             {
-               returnHeight = this.m_ImageInstance.height;
+               returnHeight = Number(this.m_ImageInstance.height);
             }
          }
          return returnHeight;

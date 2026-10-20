@@ -50,14 +50,13 @@ package
          var iconTagString:String = null;
          var newIcon:HUDObjectiveIcon = null;
          var tagRegEx:RegExp = /{#[^{#}]+}/g;
-         var localizedText:* = GlobalFunc.LocalizeFormattedString(aText);
+         var localizedText:String = GlobalFunc.LocalizeFormattedString(aText);
          var iconsCount:int = 0;
          var resultObj:Object = tagRegEx.exec(localizedText);
          while(Boolean(resultObj) && resultObj.index != -1)
          {
             iconTagString = resultObj[0].replace("{#","").replace("}","").toUpperCase();
-            iconsCount++;
-            if(iconsCount > this.m_ObjectiveIconsV.length)
+            if(++iconsCount > this.m_ObjectiveIconsV.length)
             {
                newIcon = new HUDObjectiveIcon();
                newIcon.setData(iconTagString,resultObj.index);
@@ -98,7 +97,7 @@ package
          var icon:HUDObjectiveIcon = null;
          var charBounds:Rectangle = null;
          var iconScaling:Number = NaN;
-         if(visible && this.TitleText_tf.length > 0 && this.m_ObjectiveIconsV.length > 0)
+         if(Boolean(visible) && this.TitleText_tf.length > 0 && this.m_ObjectiveIconsV.length > 0)
          {
             for each(icon in this.m_ObjectiveIconsV)
             {

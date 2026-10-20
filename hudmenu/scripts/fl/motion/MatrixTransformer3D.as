@@ -19,8 +19,8 @@ package fl.motion
       
       public static function rotateAboutAxis(param1:Number, param2:int) : Matrix3D
       {
-         var _loc3_:Number = Math.cos(param1);
-         var _loc4_:Number = Math.sin(param1);
+         var _loc3_:Number = Number(Math.cos(param1));
+         var _loc4_:Number = Number(Math.sin(param1));
          var _loc5_:Vector.<Number> = new Vector.<Number>();
          switch(param2)
          {

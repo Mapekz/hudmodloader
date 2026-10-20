@@ -43,9 +43,9 @@ package Shared.AS3
       {
          super();
          Extensions.enabled = true;
-         this.ORIG_BORDER_HEIGHT = this.border != null ? this.border.height : 0;
-         this.ORIG_BORDER_WIDTH = this.border != null ? this.border.width : 0;
-         this.ORIG_TEXT_COLOR = this.textField != null ? this.textField.textColor : 16777163;
+         this.ORIG_BORDER_HEIGHT = this.border != null ? Number(this.border.height) : 0;
+         this.ORIG_BORDER_WIDTH = this.border != null ? Number(this.border.width) : 0;
+         this.ORIG_TEXT_COLOR = this.textField != null ? Number(this.textField.textColor) : 16777163;
          if(this.textField != null)
          {
             this.textField.mouseEnabled = false;

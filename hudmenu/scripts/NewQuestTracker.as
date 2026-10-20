@@ -421,7 +421,6 @@ package
                   case "MapMenu":
                   case "NewPlayerLoadoutsMenu":
                      invalidMenuFound = true;
-                     break;
                }
             }
             if(invalidMenuFound)

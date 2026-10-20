@@ -199,7 +199,7 @@ package Overlay.PublicTeams
       
       private function onPublicTeamsDataUpdate(aEvent:FromClientDataEvent) : void
       {
-         if(aEvent && aEvent.data && Boolean(aEvent.data.requiredBondTime))
+         if(Boolean(aEvent) && Boolean(aEvent.data) && Boolean(aEvent.data.requiredBondTime))
          {
             TIME_TO_FULL_BOND = aEvent.data.requiredBondTime;
          }

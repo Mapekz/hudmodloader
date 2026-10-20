@@ -17,7 +17,7 @@ package aze.motion.specials
       {
          super(target,property,value,next);
          this.fvalue = value[0];
-         this.radius = value[1] ? Math.PI : 180;
+         this.radius = value[1] ? Number(Math.PI) : 180;
       }
       
       public static function register() : void

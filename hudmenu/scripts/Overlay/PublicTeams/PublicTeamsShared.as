@@ -110,7 +110,7 @@ package Overlay.PublicTeams
       public static function IsValidPublicTeamType(aTeamType:uint) : Boolean
       {
          var returnBool:Boolean = false;
-         if(aTeamType && aTeamType != TEAM_TYPE_PRIVATE && aTeamType != TEAM_TYPE_INVALID && aTeamType != TEAM_TYPE_UNAVAILABLE && aTeamType != TEAM_TYPE_NEW && DecideTeamTypeString(aTeamType) != "")
+         if(Boolean(aTeamType && aTeamType != TEAM_TYPE_PRIVATE && aTeamType != TEAM_TYPE_INVALID && aTeamType != TEAM_TYPE_UNAVAILABLE) && Boolean(aTeamType != TEAM_TYPE_NEW) && DecideTeamTypeString(aTeamType) != "")
          {
             returnBool = true;
          }

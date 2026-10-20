@@ -418,7 +418,7 @@ package Shared.AS3
          {
             this.m_PrevSelectedIndex = this.m_SelectedIndex;
             this.m_SelectedIndex = newIndex;
-            if(this.idName != "" && this.entryData && this.m_SelectedIndex < this.entryData.length && this.m_SelectedIndex > -1)
+            if(Boolean(this.idName != "" && this.entryData) && Boolean(this.m_SelectedIndex < this.entryData.length) && this.m_SelectedIndex > -1)
             {
                this.m_SelectedEntryId = this.entryData[this.m_SelectedIndex][this.idName];
             }
@@ -458,7 +458,7 @@ package Shared.AS3
          }
          this.m_NeedRecalculateScrollMax = true;
          this.m_NeedRedraw = true;
-         if(this.setSelectedIndexOnFirstEntryDataInit && aEntries && aEntries.length > 0 && this.selectedIndex <= -1)
+         if(Boolean(this.setSelectedIndexOnFirstEntryDataInit && aEntries) && Boolean(aEntries.length > 0) && this.selectedIndex <= -1)
          {
             this.m_NavChangeFromInput = false;
             this.selectedIndex = 0;
@@ -596,7 +596,7 @@ package Shared.AS3
          }
          if(this.m_NeedRedraw || this.m_QueueSelectUnderMouse)
          {
-            this.m_ListStartIndex = this.m_ScrollVertical ? this.m_MaxCols * this.m_RowScrollPos : this.m_MaxRows * this.m_ColScrollPos;
+            this.m_ListStartIndex = this.m_ScrollVertical ? uint(this.m_MaxCols * this.m_RowScrollPos) : uint(this.m_MaxRows * this.m_ColScrollPos);
          }
          if(this.m_QueueSelectUnderMouse)
          {
@@ -810,7 +810,7 @@ package Shared.AS3
       
       private function onMouseWheel(aEvent:MouseEvent) : void
       {
-         var posAdd:* = false;
+         var posAdd:Boolean = false;
          this.m_IgnoreMouse = false;
          if(!this.m_DisableInput && !this.m_DisableMouseWheel && this.m_uiController == PlatformChangeEvent.PLATFORM_PC_KB_MOUSE)
          {
@@ -847,7 +847,7 @@ package Shared.AS3
       
       public function scrollRow(aAdd:Boolean, aWrap:* = false) : void
       {
-         var row:int = aAdd ? this.m_RowScrollPos + 1 : int(this.m_RowScrollPos - 1);
+         var row:int = aAdd ? int(this.m_RowScrollPos + 1) : int(this.m_RowScrollPos - 1);
          if(aWrap)
          {
             if(row < 0)
@@ -861,14 +861,14 @@ package Shared.AS3
          }
          else
          {
-            row = Math.max(0,row);
+            row = int(Math.max(0,row));
          }
          this.rowScrollPos = row;
       }
       
       public function scrollCol(aAdd:Boolean, aWrap:* = false) : void
       {
-         var col:int = aAdd ? this.m_ColScrollPos + 1 : int(this.m_ColScrollPos - 1);
+         var col:int = aAdd ? int(this.m_ColScrollPos + 1) : int(this.m_ColScrollPos - 1);
          if(aWrap)
          {
             if(col < 0)
@@ -882,7 +882,7 @@ package Shared.AS3
          }
          else
          {
-            col = Math.max(0,col);
+            col = int(Math.max(0,col));
          }
          this.colScrollPos = col;
       }
@@ -970,7 +970,7 @@ package Shared.AS3
          if(this.m_ScrollVertical)
          {
             this.m_ColScrollPosMax = 0;
-            totalRows = Math.ceil(this.m_Entries.length / this.m_MaxCols);
+            totalRows = uint(Math.ceil(this.m_Entries.length / this.m_MaxCols));
             this.m_RowScrollPosMax = totalRows - this.m_MaxRows;
             if(this.ScrollVert_mc != null)
             {
@@ -983,7 +983,7 @@ package Shared.AS3
          else
          {
             this.m_RowScrollPosMax = 0;
-            totalCols = Math.ceil(this.m_Entries.length / this.m_MaxRows);
+            totalCols = uint(Math.ceil(this.m_Entries.length / this.m_MaxRows));
             this.m_ColScrollPosMax = totalCols - this.m_MaxCols;
             if(this.ScrollHoriz_mc != null)
             {
@@ -1122,7 +1122,7 @@ package Shared.AS3
       
       private function updateScrollIndicators() : void
       {
-         if(this.m_ScrollVertical && this.ScrollUp_mc && Boolean(this.ScrollDown_mc))
+         if(Boolean(this.m_ScrollVertical) && Boolean(this.ScrollUp_mc) && Boolean(this.ScrollDown_mc))
          {
             if(this.m_AnimatedArrows)
             {
@@ -1227,7 +1227,7 @@ package Shared.AS3
          if(this.m_MaxDisplayedItems > 0)
          {
             startIndex = this.m_ListStartIndex;
-            endIndex = this.m_Entries.length;
+            endIndex = uint(this.m_Entries.length);
             clipIndex = 0;
             xPos = 0;
             yPos = 0;
@@ -1247,13 +1247,13 @@ package Shared.AS3
                      ++this.m_DisplayedItemCount;
                      if(curClip.Sizer_mc != null)
                      {
-                        clipWidth = curClip.Sizer_mc.width;
-                        clipHeight = curClip.Sizer_mc.height;
+                        clipWidth = Number(curClip.Sizer_mc.width);
+                        clipHeight = Number(curClip.Sizer_mc.height);
                      }
                      else
                      {
-                        clipWidth = curClip.width;
-                        clipHeight = curClip.height;
+                        clipWidth = Number(curClip.width);
+                        clipHeight = Number(curClip.height);
                      }
                      curClip.visible = true;
                      if(this.useVariableWidth)
@@ -1272,8 +1272,8 @@ package Shared.AS3
                      {
                         curClip.y = clipHeight * curClip.clipRow;
                      }
-                     xPosMax = Math.max(xPosMax,curClip.x + clipWidth);
-                     yPosMax = Math.max(yPosMax,curClip.y + clipHeight);
+                     xPosMax = Number(Math.max(xPosMax,curClip.x + clipWidth));
+                     yPosMax = Number(Math.max(yPosMax,curClip.y + clipHeight));
                   }
                   else
                   {

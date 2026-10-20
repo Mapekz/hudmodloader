@@ -15,7 +15,7 @@ package aze.motion.specials
       public function PropertyRect(target:Object, property:*, value:*, next:EazeSpecial)
       {
          super(target,property,value,next);
-         this.targetRect = value && value is Rectangle ? value.clone() : new Rectangle();
+         this.targetRect = Boolean(value) && value is Rectangle ? value.clone() : new Rectangle();
       }
       
       public static function register() : void

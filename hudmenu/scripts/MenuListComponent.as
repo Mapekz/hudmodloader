@@ -268,12 +268,12 @@ package
             clip = this.List_mc.GetClipByIndex(0);
             if(clip)
             {
-               clipWidth = clip.width;
-               clipHeight = clip.height;
+               clipWidth = Number(clip.width);
+               clipHeight = Number(clip.height);
                if(clip.Sizer_mc != null)
                {
-                  clipWidth = clip.Sizer_mc.width;
-                  clipHeight = clip.Sizer_mc.height;
+                  clipWidth = Number(clip.Sizer_mc.width);
+                  clipHeight = Number(clip.Sizer_mc.height);
                }
                this.Rectangle = new Sprite();
                addChild(this.Rectangle);
@@ -370,7 +370,7 @@ package
       
       private function onMenuListBack(event:Event = null) : *
       {
-         if(this._defaultBackButton && this._defaultBackButton.ButtonVisible && this._defaultBackButton.ButtonEnabled)
+         if(Boolean(this._defaultBackButton) && Boolean(this._defaultBackButton.ButtonVisible) && this._defaultBackButton.ButtonEnabled)
          {
             dispatchEvent(new MenuActionEvent(MenuActionEvent.MENU_CANCEL,null,null));
          }

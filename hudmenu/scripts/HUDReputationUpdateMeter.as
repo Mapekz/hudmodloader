@@ -10,7 +10,7 @@ package
    import flash.text.TextLineMetrics;
    import flash.utils.setTimeout;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol280")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol284")]
    public class HUDReputationUpdateMeter extends MovieClip
    {
       
@@ -100,7 +100,7 @@ package
          if(aData.tierStart == aData.tierEnd)
          {
             fullDuration = Math.abs(aData.percentEnd - aData.percentStart) * 100 * TIME_PER_VALUE;
-            meterDuration = Math.min(MAX_TIME_CAP,fullDuration);
+            meterDuration = Number(Math.min(MAX_TIME_CAP,fullDuration));
             this.tweenMeter(aData.percentStart,aData.percentEnd,meterDuration);
          }
          else

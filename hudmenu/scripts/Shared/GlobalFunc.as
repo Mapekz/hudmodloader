@@ -42,7 +42,7 @@ package Shared
       
       protected static const CLOSE_ENOUGH_EPSILON:Number = 0.001;
       
-      public static const MAX_TRUNCATED_TEXT_LENGTH:* = 42;
+      public static const MAX_TRUNCATED_TEXT_LENGTH:int = 42;
       
       public static const PLAY_FOCUS_SOUND:String = "GlobalFunc::playFocusSound";
       
@@ -519,11 +519,11 @@ package Shared
          {
             if(aTargetMin < aTargetMax)
             {
-               fresult = Math.min(Math.max(fresult,aTargetMin),aTargetMax);
+               fresult = Number(Math.min(Math.max(fresult,aTargetMin),aTargetMax));
             }
             else
             {
-               fresult = Math.min(Math.max(fresult,aTargetMax),aTargetMin);
+               fresult = Number(Math.min(Math.max(fresult,aTargetMax),aTargetMin));
             }
          }
          return fresult;
@@ -682,11 +682,11 @@ package Shared
       {
          var tmpText:TextField = new TextField();
          var remain:Number = 0;
-         var days:Number = Math.floor(aSeconds / 86400);
+         var days:Number = Number(Math.floor(aSeconds / 86400));
          remain = aSeconds % 86400;
-         var hours:Number = Math.floor(remain / 3600);
+         var hours:Number = Number(Math.floor(remain / 3600));
          remain = aSeconds % 3600;
-         var mins:Number = Math.floor(remain / 60);
+         var mins:Number = Number(Math.floor(remain / 60));
          var timeVal:* = 0;
          if(days >= 1)
          {
@@ -711,13 +711,13 @@ package Shared
       {
          var remain:Number = 0;
          var tmpText:TextField = new TextField();
-         var days:Number = Math.floor(aSeconds / 86400);
+         var days:Number = Number(Math.floor(aSeconds / 86400));
          remain = aSeconds % 86400;
-         var hours:Number = Math.floor(remain / 3600);
+         var hours:Number = Number(Math.floor(remain / 3600));
          remain = aSeconds % 3600;
-         var mins:Number = Math.floor(remain / 60);
+         var mins:Number = Number(Math.floor(remain / 60));
          remain = aSeconds % 60;
-         var secs:Number = Math.floor(remain);
+         var secs:Number = Number(Math.floor(remain));
          var timeVal:* = 0;
          if(days >= 1)
          {
@@ -756,13 +756,13 @@ package Shared
       {
          var remain:Number = 0;
          var tmpText:TextField = new TextField();
-         var days:Number = Math.floor(aSeconds / 86400);
+         var days:Number = Number(Math.floor(aSeconds / 86400));
          remain = aSeconds % 86400;
-         var hours:Number = Math.floor(remain / 3600);
+         var hours:Number = Number(Math.floor(remain / 3600));
          remain = aSeconds % 3600;
-         var mins:Number = Math.floor(remain / 60);
+         var mins:Number = Number(Math.floor(remain / 60));
          remain = aSeconds % 60;
-         var secs:Number = Math.floor(remain);
+         var secs:Number = Number(Math.floor(remain));
          var timeVal:* = 0;
          if(days > 1)
          {
@@ -815,15 +815,15 @@ package Shared
       public static function FormatTimeString(aSeconds:Number) : String
       {
          var remain:Number = 0;
-         var days:Number = Math.floor(aSeconds / 86400);
+         var days:Number = Number(Math.floor(aSeconds / 86400));
          remain = aSeconds % 86400;
-         var hours:Number = Math.floor(remain / 3600);
+         var hours:Number = Number(Math.floor(remain / 3600));
          remain = aSeconds % 3600;
-         var minutes:Number = Math.floor(remain / 60);
+         var minutes:Number = Number(Math.floor(remain / 60));
          remain = aSeconds % 60;
-         var seconds:Number = Math.floor(remain);
+         var seconds:Number = Number(Math.floor(remain));
          var hasTime:Boolean = false;
-         var output:* = "";
+         var output:String = "";
          if(days > 0)
          {
             output = PadNumber(days,2);
@@ -893,7 +893,7 @@ package Shared
       
       public static function RoundDecimal(aNumber:Number, aPrecision:Number) : Number
       {
-         var decimal:Number = Math.pow(10,aPrecision);
+         var decimal:Number = Number(Math.pow(10,aPrecision));
          return Math.round(decimal * aNumber) / decimal;
       }
       
@@ -924,7 +924,7 @@ package Shared
             var format:TextFormat = this.getTextFormat();
             if(abHTMLText)
             {
-               oldSpacing = Number(format.letterSpacing);
+               oldSpacing = Number(Number(format.letterSpacing));
                oldKerning = Boolean(format.kerning);
                this.htmlText = aText;
                format = this.getTextFormat();
@@ -947,7 +947,7 @@ package Shared
          var lastVisibleIndex:int = 0;
          if(aTextField.text.length > 3)
          {
-            lastVisibleIndex = aTextField.getCharIndexAtPoint(aTextField.width,0);
+            lastVisibleIndex = int(aTextField.getCharIndexAtPoint(aTextField.width,0));
             if(lastVisibleIndex > 0)
             {
                aTextField.replaceText(lastVisibleIndex - 1,aTextField.length,"…");
@@ -957,7 +957,7 @@ package Shared
       
       public static function SetTruncatedMultilineText(aTextField:TextField, aText:String, abUpperCase:Boolean = false) : *
       {
-         var stringToDisplay:* = null;
+         var stringToDisplay:String = null;
          var lastLineTextStartsAt:int = 0;
          var truncateAt:* = undefined;
          var metrics:TextLineMetrics = aTextField.getLineMetrics(0);
@@ -965,11 +965,11 @@ package Shared
          aTextField.text = "W";
          var maxCharactersPerLine:int = aTextField.width / aTextField.textWidth;
          GlobalFunc.SetText(aTextField,aText,false,abUpperCase);
-         var numVisibleLines:int = Math.min(maxVisibleLines,aTextField.numLines);
+         var numVisibleLines:int = int(Math.min(maxVisibleLines,aTextField.numLines));
          if(aTextField.numLines > maxVisibleLines)
          {
             stringToDisplay = aText;
-            lastLineTextStartsAt = aTextField.getLineOffset(maxVisibleLines - 1);
+            lastLineTextStartsAt = int(aTextField.getLineOffset(maxVisibleLines - 1));
             truncateAt = lastLineTextStartsAt + maxCharactersPerLine - 1;
             if(stringToDisplay.charAt(truncateAt - 1) == " ")
             {
@@ -996,7 +996,7 @@ package Shared
          if(abHTMLText)
          {
             format = aTextField.getTextFormat();
-            oldSpacing = Number(format.letterSpacing);
+            oldSpacing = Number(Number(format.letterSpacing));
             oldKerning = Boolean(format.kerning);
             aTextField.htmlText = aText;
             format = aTextField.getTextFormat();
@@ -1087,7 +1087,7 @@ package Shared
       public static function TraceFunction(bShowCallstack:Boolean = false, ... args) : *
       {
          var functionLine:Array = null;
-         var paramString:* = null;
+         var paramString:String = null;
          var i:* = undefined;
          var callstackString:String = null;
          var callStack:String = new Error().getStackTrace();
@@ -1322,7 +1322,7 @@ package Shared
          var thisTextFormat:TextFormat = aField.getTextFormat();
          if(aBaseSize == 0)
          {
-            aBaseSize = thisTextFormat.size as Number;
+            aBaseSize = Number(thisTextFormat.size as Number);
          }
          thisTextFormat.size = aBaseSize;
          thisTextFormat.leading = aBaseLeading;
@@ -1348,7 +1348,7 @@ package Shared
          var thisTextFormat:TextFormat = aField.getTextFormat();
          if(aBaseSize == 0)
          {
-            aBaseSize = thisTextFormat.size as Number;
+            aBaseSize = Number(thisTextFormat.size as Number);
          }
          var curSize:Number = aBaseSize;
          thisTextFormat.size = curSize;
@@ -1364,7 +1364,7 @@ package Shared
       public static function shrinkMultilineToFitLines(aTextField:TextField, aText:String, abUpperCase:Boolean = false) : *
       {
          var thisTextFormat:TextFormat = aTextField.getTextFormat();
-         var curSize:Number = thisTextFormat.size as Number;
+         var curSize:Number = Number(thisTextFormat.size as Number);
          var metrics:TextLineMetrics = aTextField.getLineMetrics(0);
          var maxVisibleLines:int = aTextField.height / metrics.height;
          GlobalFunc.SetText(aTextField,aText,false,abUpperCase);
@@ -1380,7 +1380,7 @@ package Shared
       public static function shrinkToFitText(aTextField:TextField) : *
       {
          var textFormat:TextFormat = aTextField.getTextFormat();
-         var currentSize:Number = textFormat.size as Number;
+         var currentSize:Number = Number(textFormat.size as Number);
          while(aTextField.textWidth > aTextField.width && currentSize >= MINIMUM_FONT_SIZE)
          {
             currentSize--;
@@ -1446,14 +1446,14 @@ package Shared
          var curItem:Object = null;
          var itemSizes:Array = null;
          var itemCount:uint = 0;
-         var itemLength:uint = aItems.length;
+         var itemLength:uint = uint(aItems.length);
          var totalDistance:Number = 0;
          if(itemLength > 0)
          {
             positionOrigin = 0;
             offsetMultiplier = aReverse ? -1 : 1;
             itemSizes = [];
-            itemCount = aItems.length;
+            itemCount = uint(aItems.length);
             for(itemIndex = 0; itemIndex < itemCount; itemIndex++)
             {
                if(itemIndex > 0)
@@ -1498,7 +1498,7 @@ package Shared
          var strResult:String = null;
          var startIndex:Number = 0;
          var endIndex:Number = 0;
-         var strLength:Number = astrText.length;
+         var strLength:Number = Number(astrText.length);
          while(astrText.charAt(startIndex) == " " || astrText.charAt(startIndex) == "\n" || astrText.charAt(startIndex) == "\r" || astrText.charAt(startIndex) == "\t")
          {
             startIndex++;
@@ -1593,25 +1593,30 @@ package Shared
          return resultString;
       }
       
-      public static function BuildLegendaryStarsGlyphString(aEntryObject:Object) : String
+      public static function BuildStarsGlyphString(aEntryObject:Object) : String
       {
+         var starGlyph:String = null;
          var legendaryModIndex:* = undefined;
-         var textFieldTemp:TextField = null;
          var isLegendary:Boolean = false;
          var numLegendaryStars:Number = 0;
          var starsText:String = "";
-         if(aEntryObject != null && Boolean(aEntryObject.hasOwnProperty("isLegendary")))
+         if(aEntryObject != null)
          {
-            isLegendary = Boolean(aEntryObject.isLegendary);
-            if(isLegendary && Boolean(aEntryObject.hasOwnProperty("numLegendaryStars")))
+            if(Boolean(aEntryObject.hasOwnProperty("isLegendary") && aEntryObject.hasOwnProperty("numLegendaryStars")) && Boolean(aEntryObject.isLegendary) && aEntryObject.numLegendaryStars > 0)
             {
+               starGlyph = LocalizeFormattedString("$LegendaryModGlyph");
                numLegendaryStars = Number(aEntryObject.numLegendaryStars);
                for(legendaryModIndex = 0; legendaryModIndex < numLegendaryStars; legendaryModIndex++)
                {
-                  textFieldTemp = new TextField();
-                  textFieldTemp.text = "$LegendaryModGlyph";
-                  starsText += textFieldTemp.text;
+                  starsText += starGlyph;
                }
+            }
+            if(Boolean(aEntryObject.hasOwnProperty("hasUniqueEffect")) && Boolean(aEntryObject.hasUniqueEffect))
+            {
+               starsText += LocalizeFormattedString("$UniqueModGlyph");
+            }
+            if(starsText.length > 0)
+            {
                starsText = " " + starsText;
             }
          }

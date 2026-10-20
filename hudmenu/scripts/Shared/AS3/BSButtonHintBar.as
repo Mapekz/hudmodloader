@@ -225,7 +225,7 @@ package Shared.AS3
       public function HideAllButtonsExcept(... aButtonHintArgs) : void
       {
          var button:BSButtonHintData = null;
-         var bshouldHide:* = false;
+         var bshouldHide:Boolean = false;
          var i:int = 0;
          for each(button in this._buttonHintDataV)
          {
@@ -326,7 +326,7 @@ package Shared.AS3
             ourBounds.width = this.ButtonPoolV[lastEntry].x + this.ButtonPoolV[lastEntry].Sizer_mc.width;
             ourBounds.height = this.ButtonPoolV[lastEntry].y + this.ButtonPoolV[lastEntry].Sizer_mc.height;
          }
-         if(Boolean(this.Sizer_mc) && this.ButtonHintBarInternal_mc.contains(this.Sizer_mc))
+         if(Boolean(this.Sizer_mc) && Boolean(this.ButtonHintBarInternal_mc.contains(this.Sizer_mc)))
          {
             this.ButtonHintBarInternal_mc.removeChild(this.Sizer_mc);
          }

@@ -40,9 +40,9 @@ package aze.motion.specials
             this.fvalue.reverse();
          }
          var p2:Number = Number(this.fvalue[0]);
-         var last:int = int(this.fvalue.length - 1);
+         var last:int = this.fvalue.length - 1;
          var index:int = 1;
-         var auto:Number = NaN;
+         var auto:Number = Number(NaN);
          this.segments = [];
          this.length = 0;
          while(index < last)
@@ -55,7 +55,7 @@ package aze.motion.specials
                if(!this.length)
                {
                   auto = (p2 - p0) / 4;
-                  var _loc9_:*;
+                  var _loc9_:Number;
                   this.segments[_loc9_ = this.length++] = new BezierSegment(p0,p1 - auto,p1);
                }
                this.segments[_loc9_ = this.length++] = new BezierSegment(p1,p1 + auto,p2);
@@ -80,7 +80,7 @@ package aze.motion.specials
       override public function update(ke:Number, isComplete:Boolean) : void
       {
          var segment:BezierSegment = null;
-         var index:* = 0;
+         var index:int = 0;
          var last:int = this.length - 1;
          if(isComplete)
          {

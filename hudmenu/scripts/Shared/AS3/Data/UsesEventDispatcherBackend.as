@@ -60,7 +60,7 @@ package Shared.AS3.Data
          {
             this._cachedEvents.push(event.clone());
          }
-         return this.m_Dispatcher.dispatchEvent(event);
+         return Boolean(this.m_Dispatcher.dispatchEvent(event));
       }
       
       public function hasEventListener(type:String) : Boolean

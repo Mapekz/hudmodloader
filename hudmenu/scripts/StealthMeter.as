@@ -6,7 +6,7 @@ package
    import flash.text.TextField;
    import flash.text.TextFieldAutoSize;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol1109")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol1113")]
    public class StealthMeter extends MovieClip
    {
       
@@ -74,7 +74,7 @@ package
       {
          var newPercent:* = aPercent - this.LastPercent;
          var speed:Number = Math.floor(Math.abs(newPercent) / 5) + 1;
-         speed = Math.min(speed,4);
+         speed = Number(Math.min(speed,4));
          if(Math.abs(newPercent) < 1 || abForce)
          {
             newPercent = aPercent;

@@ -369,9 +369,9 @@ package Mobile.ScrollList
          {
             return;
          }
-         var scrollDim:Number = this._direction == HORIZONTAL ? this._scrollList.width : this._scrollList.height;
-         var boundsDim:Number = this._direction == HORIZONTAL ? this._bounds.width : this._bounds.height;
-         var scrollPos:Number = this._direction == HORIZONTAL ? this._scrollList.x : this._scrollList.y;
+         var scrollDim:Number = this._direction == HORIZONTAL ? Number(this._scrollList.width) : Number(this._scrollList.height);
+         var boundsDim:Number = this._direction == HORIZONTAL ? Number(this._bounds.width) : Number(this._bounds.height);
+         var scrollPos:Number = this._direction == HORIZONTAL ? Number(this._scrollList.x) : Number(this._scrollList.y);
          if(isNaN(this.position))
          {
             if(this.selectedIndex == -1)
@@ -387,7 +387,7 @@ package Mobile.ScrollList
                this.setDataOnVisibleRenderers();
                return;
             }
-            selectedRendererPos = this._direction == HORIZONTAL ? this.selectedRenderer.x : this.selectedRenderer.y;
+            selectedRendererPos = this._direction == HORIZONTAL ? Number(this.selectedRenderer.x) : Number(this.selectedRenderer.y);
             if(this.canScroll)
             {
                if(scrollDim - selectedRendererPos < boundsDim)
@@ -533,7 +533,7 @@ package Mobile.ScrollList
          {
             renderer = e.params.renderer as MobileListItemRenderer;
             rendererId = int(renderer.data.id);
-            this._mousePressPos = this._direction == MobileScrollList.HORIZONTAL ? stage.mouseX : stage.mouseY;
+            this._mousePressPos = this._direction == MobileScrollList.HORIZONTAL ? Number(stage.mouseX) : Number(stage.mouseY);
             this._tempSelectedIndex = rendererId;
             renderer.pressItem();
          }
@@ -602,9 +602,9 @@ package Mobile.ScrollList
          {
             velocityFactor = this._mouseDown ? this.VELOCITY_MOUSE_DOWN_FACTOR : this.VELOCITY_MOUSE_UP_FACTOR;
             this._velocity *= velocityFactor;
-            scrollDim = this._direction == HORIZONTAL ? this._scrollList.width : this._scrollList.height;
-            maxDim = this._direction == HORIZONTAL ? this._bounds.width : this._bounds.height;
-            scrollPos = this._direction == HORIZONTAL ? this._scrollList.x : this._scrollList.y;
+            scrollDim = this._direction == HORIZONTAL ? Number(this._scrollList.width) : Number(this._scrollList.height);
+            maxDim = this._direction == HORIZONTAL ? Number(this._bounds.width) : Number(this._bounds.height);
+            scrollPos = this._direction == HORIZONTAL ? Number(this._scrollList.x) : Number(this._scrollList.y);
             if(!this._mouseDown)
             {
                bouncing = 0;
@@ -667,7 +667,7 @@ package Mobile.ScrollList
             this._mouseDownPoint = new Point(e.stageX,e.stageY);
             this._prevMouseDownPoint = new Point(e.stageX,e.stageY);
             this._mouseDown = true;
-            this._mouseDownPos = this._direction == HORIZONTAL ? this._scrollList.x : this._scrollList.y;
+            this._mouseDownPos = this._direction == HORIZONTAL ? Number(this._scrollList.x) : Number(this._scrollList.y);
             this._scrollList.stage.addEventListener(MouseEvent.MOUSE_UP,this.mouseUpHandler,false,0,true);
             this._scrollList.stage.addEventListener(MouseEvent.MOUSE_MOVE,this.mouseMoveHandler,false,0,true);
             BGSExternalInterface.call(null,"OnScrollingStarted");
@@ -737,7 +737,7 @@ package Mobile.ScrollList
                }
                this._prevMouseDownPoint = point;
             }
-            if(isNaN(this.mouseX) || isNaN(this.mouseY) || this.mouseY < this._bounds.y || this.mouseY > this._bounds.height + this._bounds.y || this.mouseX < this._bounds.x || this.mouseX > this._bounds.width + this._bounds.x)
+            if(Boolean(isNaN(this.mouseX)) || Boolean(isNaN(this.mouseY)) || this.mouseY < this._bounds.y || this.mouseY > this._bounds.height + this._bounds.y || this.mouseX < this._bounds.x || this.mouseX > this._bounds.width + this._bounds.x)
             {
                this.mouseUpHandler(null);
             }

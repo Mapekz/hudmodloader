@@ -2,7 +2,7 @@ package
 {
    import flash.display.MovieClip;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol352")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol356")]
    public class HUDMessageItemCasino extends HUDMessageItemBase
    {
       
@@ -27,7 +27,7 @@ package
       
       override public function get endAnimFrame() : int
       {
-         return this.useCasinoHUDWidget() ? this.CasinoHUDWidget_mc.totalFrames : int(this.CasinoFanfare_mc.endAnimFrame);
+         return this.useCasinoHUDWidget() ? int(this.CasinoHUDWidget_mc.totalFrames) : int(this.CasinoFanfare_mc.endAnimFrame);
       }
       
       override public function redrawUIComponent() : void

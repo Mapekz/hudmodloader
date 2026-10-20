@@ -182,7 +182,7 @@ package aze.motion
       
       private static function updateTweens(time:int) : void
       {
-         var isComplete:* = false;
+         var isComplete:Boolean = false;
          var k:Number = NaN;
          var ke:Number = NaN;
          var target:Object = null;
@@ -544,7 +544,7 @@ package aze.motion
          var t:Number = NaN;
          if(this._started)
          {
-            t = Math.max(this.startTime,getTimer());
+            t = Number(Math.max(this.startTime,getTimer()));
             this.update(t);
          }
          else
@@ -738,6 +738,8 @@ package aze.motion
       }
    }
 }
+
+import aze.motion.EazeTween;
 
 final class EazeProperty
 {

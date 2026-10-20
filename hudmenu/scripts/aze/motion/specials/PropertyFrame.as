@@ -44,7 +44,7 @@ package aze.motion.specials
          }
          else
          {
-            index = int(value);
+            index = int(int(value));
             if(index <= 0)
             {
                index += mc.totalFrames;
@@ -108,7 +108,7 @@ package aze.motion.specials
       public function getPreferredDuration() : Number
       {
          var mc:MovieClip = MovieClip(target);
-         var fps:Number = mc.stage ? mc.stage.frameRate : 30;
+         var fps:Number = mc.stage ? Number(mc.stage.frameRate) : 30;
          return Math.abs(Number(this.delta) / fps);
       }
    }

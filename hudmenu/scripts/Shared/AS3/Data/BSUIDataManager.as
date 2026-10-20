@@ -80,7 +80,7 @@ package Shared.AS3.Data
       public static function Flush(providerList:Array) : *
       {
          var dataFromClient:UIDataFromClient = null;
-         var len:Number = providerList.length;
+         var len:Number = Number(providerList.length);
          var instance:BSUIDataManager = GetInstance();
          for(var i:uint = 0; i < len; i++)
          {

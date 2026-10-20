@@ -13,7 +13,7 @@ package
    import scaleform.gfx.Extensions;
    import scaleform.gfx.TextFieldEx;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol1710")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol1714")]
    public dynamic class QuickContainerWidget extends BSUIComponent
    {
       
@@ -39,11 +39,11 @@ package
       
       private var _ConditionMeterEnabled:Boolean;
       
-      public var AButton:BSButtonHintData;
+      public var AButton:BSButtonHintData = new BSButtonHintData("$TAKE","E","PSN_A","Xenon_A",1,null);
       
-      public var XButton:BSButtonHintData;
+      public var XButton:BSButtonHintData = new BSButtonHintData("$QuickContainerTransfer","R","PSN_X","Xenon_X",1,null);
       
-      public var YButton:BSButtonHintData;
+      public var YButton:BSButtonHintData = new BSButtonHintData("Special Action","$SPACEBAR","PSN_Y","Xenon_Y",1,null);
       
       private var ItemClipsA:Vector.<QuickContainerItem>;
       
@@ -57,9 +57,6 @@ package
       {
          var curFrame:FrameLabel = null;
          var clip:QuickContainerItem = null;
-         this.AButton = new BSButtonHintData("$TAKE","E","PSN_A","Xenon_A",1,null);
-         this.XButton = new BSButtonHintData("$QuickContainerTransfer","R","PSN_X","Xenon_X",1,null);
-         this.YButton = new BSButtonHintData("Special Action","$SPACEBAR","PSN_Y","Xenon_Y",1,null);
          super();
          addFrameScript(0,this.frame1,1,this.frame2,2,this.frame3,11,this.frame12,12,this.frame13,21,this.frame22,22,this.frame23,28,this.frame29);
          Extensions.enabled = true;
@@ -106,9 +103,9 @@ package
       
       private function onCharacterInfoUpdate(arEvent:FromClientDataEvent) : void
       {
-         var weightCur:Number = Math.floor(arEvent.data.currWeight);
-         var weightMax:Number = Math.floor(arEvent.data.maxWeight);
-         var weightLimit:Number = Math.floor(arEvent.data.absoluteWeightLimit);
+         var weightCur:Number = Number(Math.floor(arEvent.data.currWeight));
+         var weightMax:Number = Number(Math.floor(arEvent.data.maxWeight));
+         var weightLimit:Number = Number(Math.floor(arEvent.data.absoluteWeightLimit));
          if(weightCur >= weightLimit)
          {
             this.WeightIcon_mc.gotoAndStop("warning");

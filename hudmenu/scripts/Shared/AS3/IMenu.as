@@ -225,13 +225,13 @@ package Shared.AS3
          }
          textFormat.size = this.textFieldSizeMap[textField];
          textField.setTextFormat(textFormat);
-         var maxVScroll:int = textField.maxScrollV;
+         var maxVScroll:int = int(textField.maxScrollV);
          while(maxVScroll > amaxScrollV && textFormat.size > 4)
          {
-            tfSize = textFormat.size as int;
+            tfSize = int(textFormat.size as int);
             textFormat.size = tfSize - 1;
             textField.setTextFormat(textFormat);
-            maxVScroll = textField.maxScrollV;
+            maxVScroll = int(textField.maxScrollV);
          }
       }
    }

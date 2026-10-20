@@ -3,7 +3,7 @@ package
    import flash.display.MovieClip;
    import scaleform.gfx.Extensions;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol779")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol783")]
    public class PingMarker extends MovieClip
    {
       
@@ -67,8 +67,8 @@ package
       
       private function RotateAroundPoint(aCx:Number, aCy:Number, aAngle:Number, aObj:MovieClip) : void
       {
-         var s:Number = Math.sin(aAngle * Math.PI / 180);
-         var c:Number = Math.cos(aAngle * Math.PI / 180);
+         var s:Number = Number(Math.sin(aAngle * Math.PI / 180));
+         var c:Number = Number(Math.cos(aAngle * Math.PI / 180));
          aObj.x -= aCx;
          aObj.y -= aCy;
          var xnew:Number = aObj.x * c - aObj.y * s;

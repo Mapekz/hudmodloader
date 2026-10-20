@@ -10,7 +10,7 @@ package
    import scaleform.gfx.Extensions;
    import scaleform.gfx.TextFieldEx;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol211")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol215")]
    public class TeammateNameplate extends BSUIComponent
    {
       
@@ -242,7 +242,7 @@ package
       
       public function set HPPct(aVal:Number) : void
       {
-         var newHPPct:Number = Math.min(Math.max(aVal,0),1);
+         var newHPPct:Number = Number(Math.min(Math.max(aVal,0),1));
          if(newHPPct != this._HPPercent)
          {
             this._HPPercent = newHPPct;
@@ -504,7 +504,7 @@ package
             case "hostileGroup":
                arrowAlly = false;
                nameColor = GlobalFunc.COLOR_TEXT_ENEMY;
-               if(this._inLOS && (this._Distance <= NON_ALLY_MAX_DISTANCE || this._isNuclearWinterMode))
+               if(this._inLOS && (Boolean(this._Distance <= NON_ALLY_MAX_DISTANCE) || Boolean(this._isNuclearWinterMode)))
                {
                   showArrow = true;
                }
@@ -550,7 +550,7 @@ package
             this.Title_tf.textColor = nameColor;
          }
          var alertText:String = "";
-         var mostWanted:* = this._WantedState == "mostWanted";
+         var mostWanted:Boolean = this._WantedState == "mostWanted";
          if(!this._IsLocalPlayer && this._inLOS && this._Distance <= NON_ALLY_MAX_DISTANCE)
          {
             if(this._IsRevengeTarget)
@@ -660,11 +660,11 @@ package
          {
             nameParts.push(this.Arrow_mc);
          }
-         if(this.NamePlateNameGroup_mc.visible && Boolean(this.Title_tf))
+         if(Boolean(this.NamePlateNameGroup_mc.visible) && Boolean(this.Title_tf))
          {
             nameParts.push(this.Title_tf.textWidth > this.Name_tf.textWidth ? this.Title_tf : this.Name_tf);
          }
-         this.SpeakerIcon_mc.visible = (this.NamePlateNameGroup_mc.visible || showArrow && (arrowAlly || this._inLOS)) && this._voiceChatStatus != GlobalFunc.VOICE_STATUS_UNAVAILABLE;
+         this.SpeakerIcon_mc.visible = (Boolean(this.NamePlateNameGroup_mc.visible) || showArrow && (arrowAlly || this._inLOS)) && this._voiceChatStatus != GlobalFunc.VOICE_STATUS_UNAVAILABLE;
          if(this.SpeakerIcon_mc.visible)
          {
             GlobalFunc.updateVoiceIndicator(this.SpeakerIcon_mc,this._voiceChatStatus > GlobalFunc.VOICE_STATUS_UNAVAILABLE,this._voiceChatStatus == GlobalFunc.VOICE_STATUS_SPEAKING,this._isSpeakingInSameChannel,nameColor == GlobalFunc.COLOR_TEXT_HEADER,nameColor == GlobalFunc.COLOR_TEXT_ENEMY);
@@ -692,7 +692,7 @@ package
          }
          nameParts.push(this.SpeakerIcon_mc);
          GlobalFunc.arrangeItems(nameParts,false,GlobalFunc.ALIGN_CENTER,NAME_LEVEL_SPACING);
-         if(this.NamePlateNameGroup_mc.visible && Boolean(this.Title_tf))
+         if(Boolean(this.NamePlateNameGroup_mc.visible) && Boolean(this.Title_tf))
          {
             if(this.Title_tf.textWidth > this.Name_tf.textWidth)
             {
@@ -752,7 +752,7 @@ package
             }
             this.PTNameplate_mc.visible = true;
             this.PTNameplate_mc.x = this.NamePlateNameGroup_mc.Level_mc.x - PT_NAMEPLATE_OFFSET;
-            maxPlateWidth = Math.max(this.Name_tf.textWidth,this.Title_tf ? this.Title_tf.textWidth : 0);
+            maxPlateWidth = Number(Math.max(this.Name_tf.textWidth,this.Title_tf ? Number(this.Title_tf.textWidth) : 0));
             if(maxPlateWidth + PT_NAMEPLATE_WIDTH_OFFSET > PT_NAMEPLATE_MIN_WIDTH)
             {
                this.PTNameplate_mc.PTNameplateBG_mc.width = maxPlateWidth + PT_NAMEPLATE_WIDTH_OFFSET;

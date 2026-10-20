@@ -4,7 +4,7 @@ package
    import flash.display.MovieClip;
    import flash.events.Event;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol1091")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol1095")]
    public class DoTIconsManager extends MovieClip
    {
       
@@ -85,13 +85,13 @@ package
       {
          var damageTypes:Array = null;
          var i:* = undefined;
-         var newBatch:* = false;
+         var newBatch:Boolean = false;
          var hasType:Boolean = false;
          var j:* = undefined;
          var x:* = undefined;
          var nextX:* = undefined;
          var newIcon:DoTDamageIcon = null;
-         var activeDOT:* = false;
+         var activeDOT:Boolean = false;
          if(aTypes.length == 0)
          {
             this.visible = false;
@@ -183,7 +183,7 @@ package
                this.IconContainer_mc.x = this.Sizer_mc.width / 2 - this.m_NumIcons * ICON_WIDTH_WITH_GAP / 2;
                break;
             case ALIGNMENT_LEFT:
-               this.IconContainer_mc.x = aIsRealign ? this.IconContainer_mc.x - ICON_WIDTH_WITH_GAP : this.Sizer_mc.x;
+               this.IconContainer_mc.x = aIsRealign ? this.IconContainer_mc.x - ICON_WIDTH_WITH_GAP : Number(this.Sizer_mc.x);
                break;
             case ALIGNMENT_RIGHT:
                this.IconContainer_mc.x = this.Sizer_mc.width - this.m_NumIcons * ICON_WIDTH_WITH_GAP;

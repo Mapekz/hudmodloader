@@ -180,7 +180,7 @@ package Shared.AS3
                this.Marker_mc.width = this._fFillLength * valueRangePercentClamped;
                this.Marker_mc.height = this._MarkerBaseSizePos.height;
             }
-            this._fHandleSize = this._bVertical ? this.Marker_mc.height : this.Marker_mc.width;
+            this._fHandleSize = this._bVertical ? Number(this.Marker_mc.height) : Number(this.Marker_mc.width);
          }
       }
       
@@ -329,8 +329,8 @@ package Shared.AS3
             {
                this.Marker_mc.x = GlobalFunc.Clamp(mouseX - this._HandleDragStartPosOffset,this._SliderMarkerBoundBox.x,this._SliderMarkerBoundBox.x + this.sliderLength);
             }
-            markerPos = this._bVertical ? this.Marker_mc.y : this.Marker_mc.x;
-            markerMin = this._bVertical ? this._SliderMarkerBoundBox.y : this._SliderMarkerBoundBox.x;
+            markerPos = this._bVertical ? Number(this.Marker_mc.y) : Number(this.Marker_mc.x);
+            markerMin = this._bVertical ? Number(this._SliderMarkerBoundBox.y) : Number(this._SliderMarkerBoundBox.x);
             markerMax = this._bVertical ? this._SliderMarkerBoundBox.y + this.sliderLength : this._SliderMarkerBoundBox.x + this.sliderLength;
             lerpValue = (markerPos - markerMin) / (markerMax - markerMin);
             this.value = this._iMinValue + Math.round(lerpValue * (this._iMaxValue - this._iMinValue));
@@ -389,7 +389,7 @@ package Shared.AS3
       
       public function onSliderBarMouseClickHandler(event:MouseEvent) : *
       {
-         var clickPos:Number = this._bVertical ? mouseY : mouseX;
+         var clickPos:Number = this._bVertical ? Number(mouseY) : Number(mouseX);
          var newValue:uint = clickPos / this.sliderLength * (this._iMaxValue - this._iMinValue);
          this.value = newValue;
       }

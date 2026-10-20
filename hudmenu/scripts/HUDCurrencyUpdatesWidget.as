@@ -11,7 +11,7 @@ package
    import flash.display.MovieClip;
    import flash.events.Event;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol810")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol814")]
    public class HUDCurrencyUpdatesWidget extends MovieClip
    {
       
@@ -200,7 +200,7 @@ package
          {
             if(!this.m_CurTransaction.isMaxEnd)
             {
-               newValue = Math.floor(this.m_CurTransaction.startingAmount + this.m_CurTransaction.currencyChange * ((currentFrame - this.m_RollAnimStart) / (this.m_RollAnimEnd - this.m_RollAnimStart)));
+               newValue = Number(Math.floor(this.m_CurTransaction.startingAmount + this.m_CurTransaction.currencyChange * ((currentFrame - this.m_RollAnimStart) / (this.m_RollAnimEnd - this.m_RollAnimStart))));
                this.CurrencyBase_mc.CurrencyBase_tf.text = String(newValue);
             }
             else

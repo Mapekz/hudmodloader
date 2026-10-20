@@ -15,8 +15,8 @@ package Shared.AS3
       {
          var item:XML = null;
          var key:String = null;
-         var sourceType:* = null;
-         var targType:* = null;
+         var sourceType:String = null;
+         var targType:String = null;
          var sheetName:String = getQualifiedClassName(aSheetObj);
          var classInfo:XML = describeType(aSheetObj);
          var propertyList:XMLList = classInfo..variable;

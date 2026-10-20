@@ -161,7 +161,7 @@ package
                   posX /= 2;
                }
             }
-            childCount = this.numChildren;
+            childCount = int(this.numChildren);
             posChildCount = 0;
             for(i = 0; i < childCount; i++)
             {

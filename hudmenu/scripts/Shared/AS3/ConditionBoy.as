@@ -7,7 +7,7 @@ package Shared.AS3
    import flash.net.URLRequest;
    import flash.utils.setTimeout;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol1115")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol1119")]
    public dynamic class ConditionBoy extends BSUIComponent
    {
       
@@ -135,7 +135,7 @@ package Shared.AS3
          {
             headFrame = isHeadDamaged ? "DruggedDamaged" : "Drugged";
          }
-         else if(data.isAddicted || isHeadDamaged || data.bodyFlags != 0)
+         else if(Boolean(data.isAddicted) || Boolean(isHeadDamaged) || data.bodyFlags != 0)
          {
             headFrame = isHeadDamaged ? "NegativeDamaged" : "Negative";
          }
@@ -209,7 +209,7 @@ package Shared.AS3
          }
          if(conditionData)
          {
-            showingPersistentCondition = this.IsShowingCondition(conditionData) && Boolean(conditionData.isPersistent);
+            showingPersistentCondition = Boolean(this.IsShowingCondition(conditionData)) && Boolean(conditionData.isPersistent);
             if(!showingPersistentCondition)
             {
                this.UnloadBody();

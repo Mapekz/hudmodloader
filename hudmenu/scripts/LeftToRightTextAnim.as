@@ -49,7 +49,7 @@ package
       
       public function RemoveLetter() : *
       {
-         var bstopBlink:* = this["textField"].text.length - 1 == 0;
+         var bstopBlink:Boolean = this["textField"].text.length - 1 == 0;
          this["textField"].SetText(this.DisplayText.substr(0,this["textField"].text.length - 1),true);
          var metrics:TextLineMetrics = this["textField"].getLineMetrics(0);
          this["BlinkCursor_mc"].x = this["textField"].x + metrics.width + 5;

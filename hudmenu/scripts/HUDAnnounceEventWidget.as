@@ -21,7 +21,7 @@ package
    import scaleform.gfx.Extensions;
    import scaleform.gfx.TextFieldEx;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol1003")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol1007")]
    public class HUDAnnounceEventWidget extends MovieClip
    {
       
@@ -274,10 +274,10 @@ package
                this.EventHUDNotification_mc.gotoAndStop("off");
                BSUIDataManager.dispatchEvent(new CustomEvent(EVENT_LISTENFORACCEPT,{"isPlaying":false}));
                this.onClearModel(null);
-               if(this.m_CurEvent && this.m_CurEvent.markedAsDisplay && Boolean(this.m_CurEvent.isCompletionRewards) && this.m_CurEvent.fanfareEventType == FANFARE_TYPE_QUESTCOMPLETE)
+               if(Boolean(this.m_CurEvent) && Boolean(this.m_CurEvent.markedAsDisplay) && Boolean(this.m_CurEvent.isCompletionRewards) && this.m_CurEvent.fanfareEventType == FANFARE_TYPE_QUESTCOMPLETE)
                {
                   eventArray = this.m_EventData.data.fanfareEvents;
-                  eventsLen = eventArray.length;
+                  eventsLen = uint(eventArray.length);
                   for(i = 0; i < eventsLen; i++)
                   {
                      event = eventArray[i];
@@ -321,7 +321,7 @@ package
          if(questData.active)
          {
             qIndex = 0;
-            while(questData.quests != null && qIndex < questData.quests.length)
+            for(; questData.quests != null && qIndex < questData.quests.length; qIndex++)
             {
                curQuest = questData.quests[qIndex];
                if(curQuest.questBaseID == aQuestID)
@@ -332,11 +332,11 @@ package
                      if(curQuest.objectives[oIndex].isDisplayed)
                      {
                         return true;
+                        break;
                      }
                      oIndex++;
                   }
                }
-               qIndex++;
             }
          }
          else if(newQuestData.active)
@@ -521,7 +521,7 @@ package
       private function ShouldCloneEvent(aEvent:Object) : Boolean
       {
          var shouldClone:Boolean = true;
-         if(this.m_CurEvent && aEvent && this.m_CurEvent.fanfareEventID == aEvent.fanfareEventID && Boolean(this.m_CurEvent.isDLOPComplete))
+         if(Boolean(this.m_CurEvent && aEvent) && Boolean(this.m_CurEvent.fanfareEventID == aEvent.fanfareEventID) && Boolean(this.m_CurEvent.isDLOPComplete))
          {
             shouldClone = false;
          }
@@ -957,7 +957,7 @@ package
                   pairedRewardsFanfare = null;
                   for each(fanfareEvent in this.m_EventData.data.fanfareEvents)
                   {
-                     if(fanfareEvent.isCompletionRewards && fanfareEvent.fanfareEventType == FANFARE_TYPE_ITEMREWARD && fanfareEvent.questInstanceId == this.m_CurEvent.questInstanceId)
+                     if(Boolean(fanfareEvent.isCompletionRewards) && Boolean(fanfareEvent.fanfareEventType == FANFARE_TYPE_ITEMREWARD) && fanfareEvent.questInstanceId == this.m_CurEvent.questInstanceId)
                      {
                         pairedRewardsFanfare = fanfareEvent;
                         break;
@@ -1155,7 +1155,7 @@ package
       private function clearDOFanfareEvents() : void
       {
          var fanfareEvent:Object = null;
-         if(Boolean(this.m_CurEvent) && (this.m_CurEvent.isDLOPComplete || this.m_CurEvent.fanfareEventID == this.m_DOCompleteID))
+         if(Boolean(this.m_CurEvent) && (Boolean(this.m_CurEvent.isDLOPComplete) || Boolean(this.m_CurEvent.fanfareEventID == this.m_DOCompleteID)))
          {
             this.OpsComplete_mc.gotoAndStop("off");
             this.isBusy = false;

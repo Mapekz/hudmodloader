@@ -162,7 +162,7 @@ package fl.motion
                }
                if(_loc5_ >= param2.spanStart && _loc5_ <= param2.spanEnd)
                {
-                  _loc6_ = param2.motionArray ? _loc5_ : _loc5_ - param2.spanStart;
+                  _loc6_ = param2.motionArray ? _loc5_ : int(_loc5_ - param2.spanStart);
                   if(!param2.isPlaying)
                   {
                      param2.play(_loc6_,param3);
@@ -427,7 +427,7 @@ package fl.motion
             {
                _loc6_ = this._targetParent.getChildByName(this._placeholderName);
             }
-            if(_loc6_ && _loc6_.parent == this._targetParent && this._target.parent == this._targetParent)
+            if(Boolean(_loc6_) && Boolean(_loc6_.parent == this._targetParent) && this._target.parent == this._targetParent)
             {
                this._targetParent.addChildAt(this._target,this._targetParent.getChildIndex(_loc6_) + 1);
             }
@@ -515,7 +515,7 @@ package fl.motion
                this._target.transform.colorTransform = _loc8_;
             }
             _loc9_ = _loc2_.getFilters(param1);
-            if(_loc3_ && !_loc9_ && this._filtersApplied)
+            if(Boolean(_loc3_) && Boolean(!_loc9_) && this._filtersApplied)
             {
                this._target.filters = null;
                this._filtersApplied = false;
@@ -754,7 +754,7 @@ package fl.motion
       
       public function nextFrame(param1:Boolean = false, param2:Boolean = true) : void
       {
-         if(this.motionArray && this.time >= this.spanEnd || !this.motionArray && this.time >= this.motion.duration - 1)
+         if(Boolean(this.motionArray) && Boolean(this.time >= this.spanEnd) || !this.motionArray && this.time >= this.motion.duration - 1)
          {
             this.handleLastFrame(param1,param2);
          }
@@ -771,7 +771,7 @@ package fl.motion
          var _loc5_:DisplayObject = null;
          if(!this._isPlaying)
          {
-            if(this._target == null && this._targetParent && this._targetName != "")
+            if(Boolean(this._target == null) && Boolean(this._targetParent) && this._targetName != "")
             {
                _loc3_ = this._targetParent.hasOwnProperty(this._targetName) ? this._targetParent[this._targetName] : this._targetParent.getChildByName(this._targetName);
                if(this.instanceFactory == null || Boolean(this.instanceFactory["isTargetForFrame"](_loc3_,param1,this.sceneName)))
@@ -785,7 +785,7 @@ package fl.motion
                   {
                      this.target = _loc3_;
                   }
-                  if(!this.target && this._placeholderName && Boolean(this.instanceFactory))
+                  if(Boolean(!this.target) && Boolean(this._placeholderName) && Boolean(this.instanceFactory))
                   {
                      _loc4_ = this.instanceFactory["getInstance"](this._targetParent,this._targetName,param1,this.sceneName);
                      if(_loc4_)
@@ -857,7 +857,7 @@ package fl.motion
          {
             if(Boolean(this._targetParent) && this._targetName != "")
             {
-               if(this._target && this.instanceFactory && this._targetParent is MovieClip && this._targetParent == this._target.parent)
+               if(Boolean(this._target && this.instanceFactory) && Boolean(this._targetParent is MovieClip) && this._targetParent == this._target.parent)
                {
                   if(param3)
                   {

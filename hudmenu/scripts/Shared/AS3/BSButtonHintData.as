@@ -251,7 +251,7 @@ package Shared.AS3
             {
                BSUIDataManager.Subscribe(EVENT_CONTROL_MAP_DATA,this.onControlMapData);
                controlMapData = BSUIDataManager.GetDataFromClient(EVENT_CONTROL_MAP_DATA);
-               if(controlMapData && controlMapData.data && Boolean(controlMapData.data.buttonMappings) && controlMapData.data.uiController != null)
+               if(Boolean(controlMapData) && Boolean(controlMapData.data) && Boolean(controlMapData.data.buttonMappings) && controlMapData.data.uiController != null)
                {
                   this.updateButtonsFromMapping(controlMapData.data.uiController,controlMapData.data.buttonMappings);
                }
@@ -479,7 +479,7 @@ package Shared.AS3
       
       private function onControlMapData(aEvent:FromClientDataEvent) : void
       {
-         if(this.userEventMapping != "" && aEvent && aEvent.data && Boolean(aEvent.data.buttonMappings) && aEvent.data.uiController != null)
+         if(Boolean(this.userEventMapping != "" && aEvent) && Boolean(aEvent.data) && Boolean(aEvent.data.buttonMappings) && aEvent.data.uiController != null)
          {
             this.updateButtonsFromMapping(aEvent.data.uiController,aEvent.data.buttonMappings);
          }

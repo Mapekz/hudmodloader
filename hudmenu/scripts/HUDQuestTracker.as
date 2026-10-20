@@ -13,7 +13,7 @@ package
    import flash.utils.clearTimeout;
    import flash.utils.setTimeout;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol1114")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol1118")]
    public class HUDQuestTracker extends MovieClip
    {
       
@@ -234,7 +234,7 @@ package
       {
          this.m_CurrentHUDMode = arEvent.data.hudMode;
          this.m_IsValidHudMode = this.m_ValidHudModes.indexOf(arEvent.data.hudMode) != -1;
-         var tmp:* = this.m_CurrentHUDMode == HUDModes.DIALOGUE_MODE;
+         var tmp:Boolean = this.m_CurrentHUDMode == HUDModes.DIALOGUE_MODE;
          if(tmp != this.m_ShouldAllQuestsBeTemp)
          {
             this.m_ShouldAllQuestsBeTemp = tmp;
@@ -270,7 +270,6 @@ package
                   case "NPCVendingMenu":
                   case "ContainerMenu":
                      invalidMenuFound = true;
-                     break;
                }
             }
             if(invalidMenuFound)
@@ -410,24 +409,28 @@ package
          var questData:Object = null;
          var trackerObjective:HUDQuestTrackerObjective = null;
          var objectiveData:Object = null;
+         loop0:
          for each(trackerQuest in this.m_DisplayedQuests)
          {
-            for each(questData in this.m_QuestData)
+            var _loc7_:int = 0;
+            var _loc8_:* = this.m_QuestData;
+            do
             {
-               if(trackerQuest.questID == questData.questID)
+               for each(questData in _loc8_)
                {
-                  trackerQuest.title = questData.title;
-                  for each(trackerObjective in trackerQuest.objectives)
+               }
+               continue loop0;
+            }
+            while(trackerQuest.questID != questData.questID);
+            trackerQuest.title = questData.title;
+            for each(trackerObjective in trackerQuest.objectives)
+            {
+               for each(objectiveData in questData.objectives)
+               {
+                  if(trackerObjective.objectiveID == objectiveData.objectiveID && (trackerQuest.questDisplayType != GlobalFunc.QUEST_DISPLAY_TYPE_MISC || trackerObjective.contextQuestID == objectiveData.contextQuestID))
                   {
-                     for each(objectiveData in questData.objectives)
-                     {
-                        if(trackerObjective.objectiveID == objectiveData.objectiveID && (trackerQuest.questDisplayType != GlobalFunc.QUEST_DISPLAY_TYPE_MISC || trackerObjective.contextQuestID == objectiveData.contextQuestID))
-                        {
-                           trackerObjective.title = objectiveData.title;
-                        }
-                     }
+                     trackerObjective.title = objectiveData.title;
                   }
-                  break;
                }
             }
          }
@@ -442,7 +445,7 @@ package
             if(this.isActive)
             {
                shouldSync = Boolean(arEvent.data.shouldSyncQuestTracker);
-               if(arEvent.data.questTrackerSyncDelay && this.m_QuestSyncTimer && arEvent.data.questTrackerSyncDelay * 1000 != this.m_QuestSyncTimer.delay)
+               if(Boolean(arEvent.data.questTrackerSyncDelay) && Boolean(this.m_QuestSyncTimer) && arEvent.data.questTrackerSyncDelay * 1000 != this.m_QuestSyncTimer.delay)
                {
                   this.m_QuestSyncTimer.delay = arEvent.data.questTrackerSyncDelay * 1000;
                }
@@ -452,7 +455,7 @@ package
                   this.m_QuestSyncTimer.start();
                   this.m_QuestSyncTimer.addEventListener(TimerEvent.TIMER,this.syncQuestTracker);
                }
-               else if(!shouldSync && this.m_QuestSyncTimer.running)
+               else if(!shouldSync && Boolean(this.m_QuestSyncTimer.running))
                {
                   this.m_QuestSyncTimer.stop();
                   this.m_QuestSyncTimer.removeEventListener(TimerEvent.TIMER,this.syncQuestTracker);
@@ -681,7 +684,7 @@ package
          for(objectiveKey in aQuestData.objectives)
          {
             objectiveData = aQuestData.objectives[objectiveKey];
-            if(objectiveData.state == QUEST_STATE_INPROGRESS && objectiveData.isDisplayed && Boolean(objectiveData.isActive))
+            if(Boolean(objectiveData.state == QUEST_STATE_INPROGRESS) && Boolean(objectiveData.isDisplayed) && Boolean(objectiveData.isActive))
             {
                newObjective = this.initializeObjective(objectiveData);
                newObjective.questID = newQuest.questID;
@@ -787,7 +790,7 @@ package
       
       private function fadeDeletedQuests() : void
       {
-         for(var i:int = int(this.m_DisplayedQuests.length - 1); i >= 0; i--)
+         for(var i:* = int(this.m_DisplayedQuests.length - 1); i >= 0; i--)
          {
             if(this.m_DisplayedQuests[i].toRemove)
             {
@@ -806,7 +809,7 @@ package
       
       private function removeDeletedQuests() : void
       {
-         for(var i:int = int(this.m_DisplayedQuests.length - 1); i >= 0; i--)
+         for(var i:* = int(this.m_DisplayedQuests.length - 1); i >= 0; i--)
          {
             if(this.m_DisplayedQuests[i].toRemove)
             {
@@ -1045,15 +1048,15 @@ package
             "contextQuestID":0,
             "matchIndex":uint.MAX_VALUE
          };
-         questEventIdx = uint.MAX_VALUE;
-         objEventIdx = uint.MAX_VALUE;
+         questEventIdx = uint(uint.MAX_VALUE);
+         objEventIdx = uint(uint.MAX_VALUE);
          for each(questEvent in sortedEvents.quests)
          {
             tempQuestData = this.getQuestDataByID(questEvent.questID);
             updateMatchObj.ID = questEvent.questID;
             if(!updateEventInfo.some(findQuestEventByID,updateMatchObj))
             {
-               questEventIdx = updateEventInfo.length;
+               questEventIdx = uint(updateEventInfo.length);
                updateEventInfo.push(this.initializeUpdateEventInfo(questEvent.questID,tempQuestData));
             }
             else
@@ -1070,6 +1073,7 @@ package
                   updateEventInfo[questEventIdx].failed = true;
                case QUEST_EVENT_COMPLETE:
                   updateEventInfo[questEventIdx].completed = true;
+                  updateEventInfo[questEventIdx].updated = true;
                   break;
                case QUEST_EVENT_INACTIVE:
                   updateEventInfo[questEventIdx].updated = tempQuestData == null || tempQuestData.isActive == true;
@@ -1077,9 +1081,7 @@ package
                case QUEST_EVENT_DISPLAYEDTOTEAM:
                case QUEST_EVENT_UNDISPLAYEDTOTEAM:
                   updateEventInfo[questEventIdx].updated = tempQuestData == null || tempQuestData.isDisplayedToTeam == true;
-                  break;
             }
-            updateEventInfo[questEventIdx].updated = true;
          }
          for each(objectiveEvent in sortedEvents.objectives)
          {
@@ -1088,7 +1090,7 @@ package
             updateMatchObj.ID = objectiveEvent.questID;
             if(!updateEventInfo.some(findQuestEventByID,updateMatchObj))
             {
-               questEventIdx = updateEventInfo.length;
+               questEventIdx = uint(updateEventInfo.length);
                updateEventInfo.push(this.initializeUpdateEventInfo(objectiveEvent.questID,tempQuestData));
             }
             else
@@ -1118,6 +1120,7 @@ package
                case OBJECTIVE_EVENT_COMPLETE:
                   updateEventInfo[questEventIdx].objectiveUpdates[objEventIdx].completed = true;
                   updateEventInfo[questEventIdx].objectiveUpdates[objEventIdx].remove = true;
+                  updateEventInfo[questEventIdx].updated = true;
                   break;
                case OBJECTIVE_EVENT_UPDATE:
                   updateEventInfo[questEventIdx].updated = true;
@@ -1130,9 +1133,7 @@ package
                case OBJECTIVE_MERGE_LEADER_CHANGE:
                   updateEventInfo[questEventIdx].updated = true;
                   updateEventInfo[questEventIdx].objectiveUpdates[objEventIdx].mergeChange = true;
-                  break;
             }
-            updateEventInfo[questEventIdx].updated = true;
          }
          for each(questEventData in updateEventInfo)
          {
@@ -1140,7 +1141,7 @@ package
             trackerQuest = this.getDisplayedQuestByID(questEventData.questID);
             if(tempQuestData != null && !tempQuestData.isPending)
             {
-               if(trackerQuest == null && (questEventData.updated || questEventData.tracked || this.m_ShouldAllQuestsBeTemp))
+               if(trackerQuest == null && (Boolean(questEventData.updated || questEventData.tracked) || Boolean(this.m_ShouldAllQuestsBeTemp)))
                {
                   if(Boolean(questEventData.tracked) && !this.m_ShouldAllQuestsBeTemp)
                   {
@@ -1210,7 +1211,7 @@ package
                            objectivesMergeChanged.push(trackerObjective);
                         }
                      }
-                     else if(tempObjectiveData != null && (tempObjectiveData.state == QUEST_STATE_INPROGRESS || objectiveEventData.completed) && Boolean(tempObjectiveData.isDisplayed) && Boolean(tempObjectiveData.isActive))
+                     else if(Boolean(tempObjectiveData != null) && (Boolean(tempObjectiveData.state == QUEST_STATE_INPROGRESS || objectiveEventData.completed)) && Boolean(tempObjectiveData.isDisplayed) && Boolean(tempObjectiveData.isActive))
                      {
                         trackerObjective = this.initializeObjective(tempObjectiveData);
                         trackerQuest.addObjective(trackerObjective);
@@ -1380,7 +1381,7 @@ package
             for(i = 0; i < this.m_DisplayedQuests.length; i++)
             {
                questData = this.getQuestDataByID(this.m_DisplayedQuests[i].questID);
-               if(!questData || questData && !this.questDataValidForDisplay(questData))
+               if(!questData || Boolean(questData) && Boolean(!this.questDataValidForDisplay(questData)))
                {
                   questEvents.push({
                      "questID":this.m_DisplayedQuests[i].questID,
@@ -1754,8 +1755,8 @@ package
       
       private function test_createObjective() : Object
       {
-         var objectiveCountMax:uint = Math.floor(1 + Math.random() * 19);
-         var hasCount:* = Math.random() > 0.5;
+         var objectiveCountMax:uint = uint(Math.floor(1 + Math.random() * 19));
+         var hasCount:Boolean = Math.random() > 0.5;
          var newState:Number = QUEST_STATE_INPROGRESS;
          return {
             "title":"Test objective " + Math.floor(Math.random() * 256),
@@ -1821,7 +1822,7 @@ package
          try
          {
             removedQuest = false;
-            for(i = int(this.m_QuestData.length - 1); i >= 0; i--)
+            for(i = this.m_QuestData.length - 1; i >= 0; i--)
             {
                quest = this.m_QuestData[i];
                if(this.questDataValidForDisplay(quest) && this.getDisplayedQuestByID(quest.questID) != null)
@@ -2024,7 +2025,7 @@ package
                   newState = aFailed ? QUEST_STATE_FAILED : QUEST_STATE_COMPLETE;
                   for(oIndex = 0; oIndex < quest.objectives.length; oIndex++)
                   {
-                     if(quest.objectives[oIndex].state == QUEST_STATE_INPROGRESS && quest.objectives[oIndex].isDisplayed && Boolean(quest.objectives[oIndex].isActive))
+                     if(Boolean(quest.objectives[oIndex].state == QUEST_STATE_INPROGRESS) && Boolean(quest.objectives[oIndex].isDisplayed) && Boolean(quest.objectives[oIndex].isActive))
                      {
                         foundQuest = true;
                         trace("TEST | state changed " + quest.objectives[oIndex].state + " -> " + newState);

@@ -398,17 +398,17 @@ package Shared.AS3
             this.m_NavChangeFromInput = true;
             this.bMouseDrivenNav = true;
             scrollDistance = MOUSEWHEEL_SCROLL_DISTANCE_BASE;
-            if(event.ctrlKey && event.shiftKey)
+            if(Boolean(event.ctrlKey) && Boolean(event.shiftKey))
             {
-               scrollDistance = Math.min(MOUSEWHEEL_SCROLL_DISTANCE_CTRLSHIFT,this.numListItems_Inspectable);
+               scrollDistance = uint(Math.min(MOUSEWHEEL_SCROLL_DISTANCE_CTRLSHIFT,this.numListItems_Inspectable));
             }
             else if(event.ctrlKey)
             {
-               scrollDistance = Math.min(MOUSEWHEEL_SCROLL_DISTANCE_CTRL,this.numListItems_Inspectable);
+               scrollDistance = uint(Math.min(MOUSEWHEEL_SCROLL_DISTANCE_CTRL,this.numListItems_Inspectable));
             }
             else if(event.shiftKey)
             {
-               scrollDistance = Math.min(MOUSEWHEEL_SCROLL_DISTANCE_SHIFT,this.numListItems_Inspectable);
+               scrollDistance = uint(Math.min(MOUSEWHEEL_SCROLL_DISTANCE_SHIFT,this.numListItems_Inspectable));
             }
             prevScrollPos = this.scrollPosition;
             newScrollPos = prevScrollPos;
@@ -562,7 +562,7 @@ package Shared.AS3
          var currTopIndex:int = 0;
          var currBottomIndex:int = 0;
          var currIndex:int = 0;
-         var ioffset:int = 0;
+         var ioffset:* = 0;
          var loopIndex:uint = 0;
          var index:int = 0;
          var i:uint = 0;
@@ -619,7 +619,6 @@ package Shared.AS3
                            ioffset--;
                         }
                         while(currIndex != this.iSelectedIndex && currIndex != -1 && currIndex != int.MAX_VALUE);
-                        
                      }
                      else if(this.iSelectedIndex > currBottomIndex)
                      {
@@ -630,7 +629,6 @@ package Shared.AS3
                            ioffset++;
                         }
                         while(currIndex != this.iSelectedIndex && currIndex != -1 && currIndex != int.MAX_VALUE);
-                        
                      }
                      this.scrollPosition += ioffset;
                   }
@@ -1004,7 +1002,7 @@ package Shared.AS3
          var clip:BSScrollingListEntry = null;
          var ientryCt:int = 0;
          var faccumHeight:Number = 0;
-         var forigY:Number = this.border.y;
+         var forigY:Number = Number(this.border.y);
          var direction:Number = 1;
          if(this.reverseOrder)
          {
@@ -1183,16 +1181,16 @@ package Shared.AS3
                this.SetEntry(tempClip,this.EntriesA[aiEntryIndex]);
                if(tempClip.Sizer_mc)
                {
-                  returnHeight = tempClip.Sizer_mc.height;
+                  returnHeight = Number(tempClip.Sizer_mc.height);
                }
                else
                {
-                  returnHeight = tempClip.height;
+                  returnHeight = Number(tempClip.height);
                }
             }
             else
             {
-               returnHeight = tempClip.Sizer_mc ? tempClip.Sizer_mc.height : tempClip.defaultHeight;
+               returnHeight = tempClip.Sizer_mc ? Number(tempClip.Sizer_mc.height) : tempClip.defaultHeight;
             }
          }
          return returnHeight;
@@ -1204,7 +1202,7 @@ package Shared.AS3
          var prevScrollPos:* = undefined;
          if(!this.bDisableSelection)
          {
-            iprevFilterMatch = int.MAX_VALUE;
+            iprevFilterMatch = Number(int.MAX_VALUE);
             if(this.selectedIndex > 0)
             {
                iprevFilterMatch = this._filterer.GetPrevFilterMatch(this.selectedIndex);
@@ -1253,7 +1251,7 @@ package Shared.AS3
          var prevScrollPos:* = undefined;
          if(!this.bDisableSelection)
          {
-            inextFilterMatch = int.MAX_VALUE;
+            inextFilterMatch = Number(int.MAX_VALUE);
             if(this.selectedIndex < this.EntriesA.length - 1)
             {
                inextFilterMatch = this._filterer.GetNextFilterMatch(this.selectedIndex);

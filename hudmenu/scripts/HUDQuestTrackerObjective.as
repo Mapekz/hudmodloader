@@ -11,7 +11,7 @@ package
    import scaleform.gfx.Extensions;
    import scaleform.gfx.TextFieldEx;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol746")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol750")]
    public class HUDQuestTrackerObjective extends BSDisplayObject
    {
       
@@ -158,6 +158,7 @@ package
                      this.alertMessage = objectiveData.announce;
                      this.isMergedLeaderObjective = objectiveData.isMergedLeaderObj;
                      return;
+                     break;
                   }
                   obIndex++;
                }
@@ -182,7 +183,7 @@ package
       private function onProximityTrackersData(aEvent:FromClientDataEvent) : *
       {
          var i:uint = 0;
-         if(this.isProximityTracker && aEvent && aEvent.data && Boolean(aEvent.data.proximityTrackers))
+         if(Boolean(this.isProximityTracker && aEvent) && Boolean(aEvent.data) && Boolean(aEvent.data.proximityTrackers))
          {
             for(i = 0; i < aEvent.data.proximityTrackers.length; i++)
             {
@@ -455,8 +456,8 @@ package
       
       private function updateTitlePrefixSuffix() : void
       {
-         var countSuffix:* = "";
-         var timerPrefix:* = "";
+         var countSuffix:String = "";
+         var timerPrefix:String = "";
          if(this.m_Timer > 0)
          {
             timerPrefix = GlobalFunc.FormatTimeString(this.m_Timer) + " ";
@@ -673,7 +674,7 @@ package
       public function setYPos(aPos:Number, aAnimate:Boolean = false) : void
       {
          this.clearTween();
-         if(aAnimate && visible)
+         if(aAnimate && Boolean(visible))
          {
             this.m_posTween = new Tween(this,"y",Regular.easeInOut,this.y,aPos,HUDQuestTracker.EVENT_DURATION_REARRANGE / 1000,true);
          }

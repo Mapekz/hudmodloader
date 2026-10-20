@@ -115,7 +115,7 @@ package fl.transitions
       
       public function set duration(param1:Number) : void
       {
-         this._duration = param1 <= 0 ? Infinity : param1;
+         this._duration = param1 <= 0 ? Number(Infinity) : param1;
       }
       
       public function get FPS() : Number

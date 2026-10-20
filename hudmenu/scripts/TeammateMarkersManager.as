@@ -4,7 +4,7 @@ package
    import Shared.AS3.Data.BSUIDataManager;
    import Shared.AS3.Data.FromClientDataEvent;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol1983")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol1987")]
    public class TeammateMarkersManager extends BSDisplayObject
    {
       
@@ -81,7 +81,7 @@ package
          var teamMarkerData:Array = null;
          var marker:Object = null;
          var numNameplates:int = 0;
-         var iNameplate:int = 0;
+         var iNameplate:* = 0;
          var item:TeammateNameplate = null;
          var newNamePlate:TeammateNameplate = null;
          var plate:TeammateNameplate = null;
@@ -123,7 +123,7 @@ package
             }
          }
          var plateCount:int = int(this.TeamNameplates.length);
-         for(iNameplate = plateCount - 1; iNameplate >= 0; iNameplate--)
+         for(iNameplate = int(plateCount - 1); iNameplate >= 0; iNameplate--)
          {
             plate = this.TeamNameplates[iNameplate];
             found = false;

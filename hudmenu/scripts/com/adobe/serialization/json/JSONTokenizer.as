@@ -129,7 +129,7 @@ package com.adobe.serialization.json
       final private function readString() : JSONToken
       {
          var backspaceCount:int = 0;
-         var backspaceIndex:int = 0;
+         var backspaceIndex:* = 0;
          var quoteIndex:int = this.loc;
          while(true)
          {
@@ -137,7 +137,7 @@ package com.adobe.serialization.json
             if(quoteIndex >= 0)
             {
                backspaceCount = 0;
-               backspaceIndex = quoteIndex - 1;
+               backspaceIndex = int(quoteIndex - 1);
                while(this.jsonString.charAt(backspaceIndex) == "\\")
                {
                   backspaceCount++;
@@ -172,10 +172,10 @@ package com.adobe.serialization.json
          {
             this.parseError("String contains unescaped control character (0x00-0x1F)");
          }
-         var result:* = "";
+         var result:String = "";
          var backslashIndex:int = 0;
          nextSubstringStartPosition = 0;
-         var len:int = input.length;
+         var len:int = int(input.length);
          do
          {
             backslashIndex = int(input.indexOf("\\",nextSubstringStartPosition));
@@ -234,17 +234,15 @@ package com.adobe.serialization.json
                   break;
                default:
                   result += "\\" + escapedChar;
-                  break;
             }
          }
          while(nextSubstringStartPosition < len);
-         
          return result;
       }
       
       final private function readNumber() : JSONToken
       {
-         var input:* = "";
+         var input:String = "";
          if(this.ch == "-")
          {
             input += "-";
@@ -323,8 +321,8 @@ package com.adobe.serialization.json
                this.nextChar();
             }
          }
-         var num:Number = Number(input);
-         if(isFinite(num) && !isNaN(num))
+         var num:Number = Number(Number(input));
+         if(Boolean(isFinite(num)) && !isNaN(num))
          {
             return JSONToken.create(JSONTokenType.NUMBER,num);
          }
@@ -347,7 +345,6 @@ package com.adobe.serialization.json
             this.skipComments();
          }
          while(originalLoc != this.loc);
-         
       }
       
       private function skipComments() : void
@@ -363,7 +360,6 @@ package com.adobe.serialization.json
                      this.nextChar();
                   }
                   while(this.ch != "\n" && this.ch != "");
-                  
                   this.nextChar();
                   break;
                case "*":

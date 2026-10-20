@@ -373,7 +373,7 @@ package
       public function onImageFixtureManagerData(aEvent:FromClientDataEvent) : void
       {
          var i:int = 0;
-         if(aEvent && aEvent.data && aEvent.data.completedDownloads && this.fixtureType == FT_ASSOC_MEDIA && this.m_FixtureState == ASSOC_MEDIA_PENDING)
+         if(Boolean(aEvent && aEvent.data && aEvent.data.completedDownloads) && Boolean(this.fixtureType == FT_ASSOC_MEDIA) && this.m_FixtureState == ASSOC_MEDIA_PENDING)
          {
             for(i = 0; i < aEvent.data.completedDownloads.length; i++)
             {

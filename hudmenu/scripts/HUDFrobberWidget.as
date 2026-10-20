@@ -286,7 +286,7 @@ package
       {
          var curButton:HUDFrobberButtonData = null;
          var i:uint = 0;
-         var bhandled:* = false;
+         var bhandled:Boolean = false;
          var buttonType:int = this.getButtonTypeFromEvent(strEventName);
          if(buttonType >= 0)
          {

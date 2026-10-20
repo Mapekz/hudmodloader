@@ -44,7 +44,7 @@ package Shared.AS3
       {
          var currTime:Number = Number(new Date().getTime());
          var percentComplete:* = (currTime - this.startTime) / this.holdTime;
-         return percentComplete > 1 ? 1 : percentComplete;
+         return percentComplete > 1 ? 1 : Number(percentComplete);
       }
       
       public function get timeElapsed() : Number

@@ -46,7 +46,7 @@ package
       
       public function SetText(acText:String) : *
       {
-         var uiimage:uint = Math.floor(Math.random() * this.numberOfHeads_Inspectable);
+         var uiimage:uint = uint(Math.floor(Math.random() * this.numberOfHeads_Inspectable));
          this.TutorialHeads_mc.gotoAndPlay("Head_0" + uiimage);
          this.TutorialText_tf.autoSize = TextFieldAutoSize.LEFT;
          GlobalFunc.SetText(this.TutorialText_tf,acText,true);
