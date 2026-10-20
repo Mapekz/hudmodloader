@@ -409,28 +409,24 @@ package
          var questData:Object = null;
          var trackerObjective:HUDQuestTrackerObjective = null;
          var objectiveData:Object = null;
-         loop0:
          for each(trackerQuest in this.m_DisplayedQuests)
          {
-            var _loc7_:int = 0;
-            var _loc8_:* = this.m_QuestData;
-            do
+            for each(questData in this.m_QuestData)
             {
-               for each(questData in _loc8_)
+               if(trackerQuest.questID == questData.questID)
                {
-               }
-               continue loop0;
-            }
-            while(trackerQuest.questID != questData.questID);
-            trackerQuest.title = questData.title;
-            for each(trackerObjective in trackerQuest.objectives)
-            {
-               for each(objectiveData in questData.objectives)
-               {
-                  if(trackerObjective.objectiveID == objectiveData.objectiveID && (trackerQuest.questDisplayType != GlobalFunc.QUEST_DISPLAY_TYPE_MISC || trackerObjective.contextQuestID == objectiveData.contextQuestID))
+                  trackerQuest.title = questData.title;
+                  for each(trackerObjective in trackerQuest.objectives)
                   {
-                     trackerObjective.title = objectiveData.title;
+                     for each(objectiveData in questData.objectives)
+                     {
+                        if(trackerObjective.objectiveID == objectiveData.objectiveID && (trackerQuest.questDisplayType != GlobalFunc.QUEST_DISPLAY_TYPE_MISC || trackerObjective.contextQuestID == objectiveData.contextQuestID))
+                        {
+                           trackerObjective.title = objectiveData.title;
+                        }
+                     }
                   }
+                  break;
                }
             }
          }

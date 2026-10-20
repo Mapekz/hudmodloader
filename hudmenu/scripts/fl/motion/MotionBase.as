@@ -393,6 +393,7 @@ package fl.motion
                case "rotationY":
                case "z":
                   this._is3D = true;
+               default:
                   _loc13_ = _loc11_;
                   if(!_loc7_)
                   {
