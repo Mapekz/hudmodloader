@@ -113,11 +113,11 @@ mkdir -p $W/import/_assets
 cp $W/merged/HUDMenu.as $W/merged/HUDRightMeters.as $W/import/
 cp $W/merged/_assets/assets.swf $W/import/_assets/
 java -cp "/usr/share/java/ffdec/ffdec.jar:/usr/share/java/ffdec/lib/*" $REPO/tools/AddClass.java $PG $W/new/hudmenu.swf $W/merged/HUDModUserEvent.as $W/step1.swf
-ffdec -config playerLibLocation=$PG -importScript $W/step1.swf $W/hudmenu.swf $W/import
+and ffdec -config playerLibLocation=$PG -importScript $W/step1.swf $W/hudmenu.swf $W/import
 ```
 
 - Import only the three mod classes, never the whole tree. The rest of the SWF stays as vanilla bytecode.
-- `ffdec -importScript` replaces existing classes but skips new ones without reporting it. That's why `HUDModUserEvent` is added first with `AddClass.java`, which makes the same FFDec library call as the GUI's "Add class" action. Adding it first also means `HUDMenu` compiles against a class that exists. `AddClass.java` exits non-zero and writes nothing unless the SWF gains exactly one new class, so running it twice or on the wrong file can't leave a duplicate or partial output.
+- `ffdec -importScript` replaces existing classes but skips new ones without reporting it. That's why `HUDModUserEvent` is added first with `AddClass.java`, which makes the same FFDec library call as the GUI's "Add class" action. Adding it first also means `HUDMenu` compiles against a class that exists. `AddClass.java` exits non-zero and writes nothing unless the SWF gains exactly one new class definition that isn't an interface, so running it twice or on the wrong file can't leave a duplicate or partial output. The `and` stops the import when it fails, so a leftover `step1.swf` from an earlier run is never used.
 - If you see "Boolean is not an existing type", FFDec can't find `playerglobal.swc`. Passing `-config` together with a command applies the setting to that run only and does not save it.
 
 ## 7. Verify the build

@@ -1,8 +1,10 @@
 import com.jpexs.decompiler.flash.SWF;
 import com.jpexs.decompiler.flash.abc.ABC;
-import com.jpexs.decompiler.flash.abc.ScriptPack;
+import com.jpexs.decompiler.flash.abc.avm2.AVM2ConstantPool;
 import com.jpexs.decompiler.flash.abc.avm2.parser.script.ActionScript3Parser;
-import com.jpexs.decompiler.flash.abc.types.traits.Trait;
+import com.jpexs.decompiler.flash.abc.types.InstanceInfo;
+import com.jpexs.decompiler.flash.abc.types.Multiname;
+import com.jpexs.decompiler.flash.abc.types.Namespace;
 import com.jpexs.decompiler.flash.configuration.Configuration;
 import com.jpexs.decompiler.flash.tags.ABCContainerTag;
 import com.jpexs.decompiler.flash.tags.Tag;
@@ -12,23 +14,29 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.nio.file.attribute.PosixFilePermission;
+import java.nio.file.attribute.PosixFilePermissions;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
+import java.util.Set;
 
 /**
  * Adds a new AS3 class to the SWF's single ABC, the same way FFDec's GUI
  * "Add class" action does (ActionScript3Parser.addScript on the existing ABC).
  *
- * Fails without writing anything unless the SWF ends up with exactly one new
- * class that it didn't already contain. The output is written to a temporary
- * file next to it and moved into place, so a failed save never leaves a
- * partial file at the output path.
+ * Fails without writing anything unless the ABC ends up with exactly one new
+ * class definition (not an interface) that it didn't already contain. File-
+ * private helper classes count as definitions. The output is written to a
+ * temporary file next to it and moved into place, so a failed save never
+ * leaves a partial file at the output path. An existing output keeps its
+ * permissions; a symlink at the output path is written through.
  *
  * usage: AddClass <playerglobal.swc> <in.swf> <Class.as> <out.swf>
  */
 public class AddClass {
     private static final String USAGE = "usage: AddClass <playerglobal.swc> <in.swf> <Class.as> <out.swf>";
+
+    private record Definition(String key, boolean isInterface) {}
 
     public static void main(String[] args) throws Exception {
         if (args.length != 4) {
@@ -48,55 +56,81 @@ public class AddClass {
         Path src = Path.of(args[2]);
         String source = Files.readString(src, StandardCharsets.UTF_8);
 
-        List<String> before = classNames(swf);
+        List<Definition> before = definitions(abc);
         swf.getAbcIndex().selectAbc(abc);
         ActionScript3Parser parser = new ActionScript3Parser(swf.getAbcIndex());
         parser.addScript(source, src.getFileName().toString(), 0, 0, swf.getDocumentClass(), abc);
         ((Tag) container).setModified(true);
         swf.clearAllCache();
         swf.setModified(true);
-        String added = singleAddedClass(before, classNames(swf), src);
+        String added = singleAddedClass(before, definitions(abc), src);
 
-        Path out = Path.of(args[3]).toAbsolutePath();
-        Path tmp = Files.createTempFile(out.getParent(), out.getFileName().toString(), ".tmp");
+        write(swf, Path.of(args[3]));
+        System.out.println("added " + added + " from " + src.getFileName() + " -> " + args[3]);
+    }
+
+    /**
+     * Every class and interface definition in the ABC, keyed by namespace kind,
+     * namespace name and local name. Private namespaces are distinct per
+     * constant-pool entry, so their key also carries the namespace index; the
+     * indices of existing entries don't change when a script is appended.
+     */
+    private static List<Definition> definitions(ABC abc) {
+        AVM2ConstantPool pool = abc.constants;
+        List<Definition> defs = new ArrayList<>();
+        for (InstanceInfo info : abc.instance_info) {
+            Multiname name = pool.getMultiname(info.name_index);
+            Namespace ns = name.getNamespace(pool);
+            String key = ns.getKindStr() + ":" + ns.getRawName(pool)
+                    + (ns.kind == Namespace.KIND_PRIVATE ? "#" + name.namespace_index : "")
+                    + "::" + pool.getString(name.name_index);
+            defs.add(new Definition(key, info.isInterface()));
+        }
+        return defs;
+    }
+
+    /** Returns the one class the add introduced, or exits with an error. */
+    private static String singleAddedClass(List<Definition> before, List<Definition> after, Path src) {
+        List<Definition> added = new ArrayList<>(after);
+        for (Definition def : before) {
+            added.remove(def);
+        }
+        if (after.size() != before.size() + 1 || added.size() != 1) {
+            fail(src + " must define exactly one new class; definitions went from "
+                    + before.size() + " to " + after.size() + ", new entries: " + added);
+        }
+        Definition def = added.get(0);
+        if (def.isInterface()) {
+            fail(src + " defines interface " + def.key() + ", not a class");
+        }
+        for (Definition existing : before) {
+            if (existing.key().equals(def.key())) {
+                fail("class " + def.key() + " from " + src + " already exists in the SWF");
+            }
+        }
+        return def.key();
+    }
+
+    /** Saves through a sibling temporary file so a failed save leaves the output untouched. */
+    private static void write(SWF swf, Path requested) throws Exception {
+        Path out = Files.isSymbolicLink(requested) ? requested.toRealPath() : requested.toAbsolutePath();
+        Path tmp = Files.createTempFile(out.getParent(), ".AddClass-", ".tmp");
         try {
             try (OutputStream os = Files.newOutputStream(tmp)) {
                 swf.saveTo(os);
+            }
+            try {
+                Set<PosixFilePermission> perms = Files.exists(out)
+                        ? Files.getPosixFilePermissions(out)
+                        : PosixFilePermissions.fromString("rw-r--r--");
+                Files.setPosixFilePermissions(tmp, perms);
+            } catch (UnsupportedOperationException e) {
+                // Not a POSIX filesystem; keep the temporary file's default permissions.
             }
             Files.move(tmp, out, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
         } finally {
             Files.deleteIfExists(tmp);
         }
-        System.out.println("added " + added + " from " + src.getFileName() + " -> " + args[3]);
-    }
-
-    /** Names of the script packs that define a class; empty scripts and namespaces don't count. */
-    private static List<String> classNames(SWF swf) {
-        List<String> names = new ArrayList<>();
-        for (ScriptPack pack : swf.getAS3Packs()) {
-            Trait trait = pack.getPublicTrait();
-            if (trait != null && trait.kindType == Trait.TRAIT_CLASS) {
-                names.add(pack.getClassPath().toRawString());
-            }
-        }
-        return names;
-    }
-
-    /** Returns the one class the add introduced, or exits with an error. */
-    private static String singleAddedClass(List<String> before, List<String> after, Path src) {
-        List<String> remaining = new ArrayList<>(after);
-        for (String name : before) {
-            remaining.remove(name);
-        }
-        if (after.size() != before.size() + 1 || remaining.size() != 1) {
-            fail(src + " must define exactly one new class; class count went from "
-                    + before.size() + " to " + after.size() + ", new entries: " + remaining);
-        }
-        String added = remaining.get(0);
-        if (before.contains(added) || Collections.frequency(after, added) != 1) {
-            fail("class " + added + " from " + src + " already exists in the SWF");
-        }
-        return added;
     }
 
     private static void fail(String message) {
