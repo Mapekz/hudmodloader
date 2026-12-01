@@ -2,7 +2,7 @@ package
 {
    import Shared.AS3.BSUIComponent;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol1561")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol1592")]
    public dynamic class BracketPairFadeHolder extends BSUIComponent
    {
       

@@ -4,7 +4,7 @@ package
    import Shared.AS3.Data.BSUIDataManager;
    import Shared.AS3.Data.FromClientDataEvent;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol1987")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol2026")]
    public class TeammateMarkersManager extends BSDisplayObject
    {
       
@@ -19,9 +19,9 @@ package
          super();
       }
       
-      public function set hideMarkers(aVal:Boolean) : void
+      public function set hideMarkers(param1:Boolean) : void
       {
-         this.m_HideMarkers = aVal;
+         this.m_HideMarkers = param1;
       }
       
       override public function onAddedToStage() : void
@@ -30,118 +30,123 @@ package
          BSUIDataManager.Subscribe("TeamMarkers",this.onTeamMarkersUpdate);
       }
       
-      private function UpdateTeammate(namePlate:TeammateNameplate, marker:Object) : void
+      private function UpdateTeammate(param1:TeammateNameplate, param2:Object) : void
       {
-         namePlate.isLeader = marker.isLeader;
-         namePlate.displayName = marker.displayName;
-         namePlate.playerState = marker.playerState;
-         namePlate.wantedState = marker.wantedState;
-         namePlate.entityID = marker.entityID;
-         namePlate.isLocalPlayer = marker.isLocalPlayer;
-         namePlate.rads = marker.rads;
-         namePlate.HPPct = marker.HPPct;
-         namePlate.isFriend = marker.isFriend;
-         namePlate.isFriendInvitePending = marker.isFriendInvitePending;
-         namePlate.deadState = marker.deadState;
-         namePlate.isTeammate = marker.isTeammate;
-         namePlate.isEventGroup = marker.isEventGroup;
-         namePlate.isHostile = marker.isHostile;
-         namePlate.isPvPFlagged = marker.isPvPFlagged;
-         namePlate.isNuclearWinterMode = marker.isNuclearWinterMode;
-         namePlate.isInConversation = marker.isInConversation;
-         namePlate.teamType = marker.teamType;
-         namePlate.isPublicTeamLeader = marker.isPublicTeamLeader;
-         if(marker.voiceChatStatus !== null)
+         param1.isLeader = param2.isLeader;
+         param1.displayName = param2.displayName;
+         param1.playerState = param2.playerState;
+         param1.wantedState = param2.wantedState;
+         param1.entityID = param2.entityID;
+         param1.isLocalPlayer = param2.isLocalPlayer;
+         param1.rads = param2.rads;
+         param1.HPPct = param2.HPPct;
+         param1.isFriend = param2.isFriend;
+         param1.isFriendInvitePending = param2.isFriendInvitePending;
+         param1.deadState = param2.deadState;
+         param1.isTeammate = param2.isTeammate;
+         param1.isEventGroup = param2.isEventGroup;
+         param1.isHostile = param2.isHostile;
+         param1.isPvPFlagged = param2.isPvPFlagged;
+         param1.isNuclearWinterMode = param2.isNuclearWinterMode;
+         param1.isInConversation = param2.isInConversation;
+         param1.teamType = param2.teamType;
+         param1.isPublicTeamLeader = param2.isPublicTeamLeader;
+         if(param2.voiceChatStatus !== null)
          {
-            namePlate.voiceChatStatus = marker.voiceChatStatus;
+            param1.voiceChatStatus = param2.voiceChatStatus;
          }
-         if(marker.isSpeakingInSameChannel !== null)
+         if(param2.isSpeakingInSameChannel !== null)
          {
-            namePlate.isSpeakingInSameChannel = marker.isSpeakingInSameChannel;
+            param1.isSpeakingInSameChannel = param2.isSpeakingInSameChannel;
          }
-         namePlate.bounty = marker.bounty;
-         if(marker.level != null)
+         param1.bounty = param2.bounty;
+         if(param2.level != null)
          {
-            namePlate.level = marker.level;
+            param1.level = param2.level;
          }
-         if(marker.isOnScreen != null)
+         if(param2.isOnScreen != null)
          {
-            namePlate.isOnScreen = marker.isOnScreen;
+            param1.isOnScreen = param2.isOnScreen;
          }
-         if(marker.isBeyondRailLimits != null)
+         if(param2.isBeyondRailLimits != null)
          {
-            namePlate.isBeyondRailLimits = marker.isBeyondRailLimits;
+            param1.isBeyondRailLimits = param2.isBeyondRailLimits;
          }
-         namePlate.inLOS = marker.inLOS;
-         namePlate.revengeTarget = marker.revengeTarget;
+         param1.inLOS = param2.inLOS;
+         param1.revengeTarget = param2.revengeTarget;
       }
       
-      private function onTeamMarkersUpdate(event:FromClientDataEvent) : void
+      private function onTeamMarkersUpdate(param1:FromClientDataEvent) : void
       {
-         var teamMarkerData:Array = null;
-         var marker:Object = null;
-         var numNameplates:int = 0;
-         var iNameplate:* = 0;
-         var item:TeammateNameplate = null;
-         var newNamePlate:TeammateNameplate = null;
-         var plate:TeammateNameplate = null;
-         var found:Boolean = false;
-         var markerIndex:int = 0;
-         teamMarkerData = event.data.Markers;
-         var markerCount:int = int(teamMarkerData.length);
-         for(var iMarker:int = 0; iMarker < markerCount; iMarker++)
+         var _loc2_:Array = null;
+         var _loc6_:Object = null;
+         var _loc7_:int = 0;
+         var _loc8_:* = 0;
+         var _loc9_:TeammateNameplate = null;
+         var _loc10_:TeammateNameplate = null;
+         var _loc11_:TeammateNameplate = null;
+         var _loc12_:Boolean = false;
+         var _loc13_:int = 0;
+         _loc2_ = param1.data.Markers;
+         var _loc3_:int = int(_loc2_.length);
+         var _loc4_:int = 0;
+         while(_loc4_ < _loc3_)
          {
-            marker = teamMarkerData[iMarker];
-            numNameplates = int(this.TeamNameplates.length);
-            for(iNameplate = 0; iNameplate < numNameplates; )
+            _loc6_ = _loc2_[_loc4_];
+            _loc7_ = int(this.TeamNameplates.length);
+            _loc8_ = 0;
+            while(_loc8_ < _loc7_)
             {
-               item = this.TeamNameplates[iNameplate];
-               if(item.entityID == marker.entityID)
+               _loc9_ = this.TeamNameplates[_loc8_];
+               if(_loc9_.entityID == _loc6_.entityID)
                {
-                  if(marker.isMarkerDirty)
+                  if(_loc6_.isMarkerDirty)
                   {
-                     this.UpdateTeammate(item,marker);
+                     this.UpdateTeammate(_loc9_,_loc6_);
                   }
                   break;
                }
-               iNameplate++;
+               _loc8_++;
             }
-            if(iNameplate == numNameplates)
+            if(_loc8_ == _loc7_)
             {
                if(this.UnusedTeamNameplates.length == 0)
                {
-                  newNamePlate = new TeammateNameplate();
-                  addChild(newNamePlate);
+                  _loc10_ = new TeammateNameplate();
+                  addChild(_loc10_);
                }
                else
                {
-                  newNamePlate = this.UnusedTeamNameplates.shift();
+                  _loc10_ = this.UnusedTeamNameplates.shift();
                }
-               newNamePlate.visible = !this.m_HideMarkers;
-               this.UpdateTeammate(newNamePlate,marker);
-               this.TeamNameplates.push(newNamePlate);
+               _loc10_.visible = !this.m_HideMarkers;
+               this.UpdateTeammate(_loc10_,_loc6_);
+               this.TeamNameplates.push(_loc10_);
             }
+            _loc4_++;
          }
-         var plateCount:int = int(this.TeamNameplates.length);
-         for(iNameplate = int(plateCount - 1); iNameplate >= 0; iNameplate--)
+         var _loc5_:int = int(this.TeamNameplates.length);
+         _loc8_ = int(_loc5_ - 1);
+         while(_loc8_ >= 0)
          {
-            plate = this.TeamNameplates[iNameplate];
-            found = false;
-            markerIndex = 0;
-            while(!found && markerIndex < markerCount)
+            _loc11_ = this.TeamNameplates[_loc8_];
+            _loc12_ = false;
+            _loc13_ = 0;
+            while(!_loc12_ && _loc13_ < _loc3_)
             {
-               if(teamMarkerData[markerIndex].entityID == plate.entityID)
+               if(_loc2_[_loc13_].entityID == _loc11_.entityID)
                {
-                  found = true;
-                  plate.visible = !this.m_HideMarkers;
+                  _loc12_ = true;
+                  _loc11_.visible = !this.m_HideMarkers;
                }
-               markerIndex++;
+               _loc13_++;
             }
-            if(!found)
+            if(!_loc12_)
             {
-               this.UnusedTeamNameplates.push(this.TeamNameplates.splice(iNameplate,1)[0]);
+               this.UnusedTeamNameplates.push(this.TeamNameplates.splice(_loc8_,1)[0]);
                this.UnusedTeamNameplates[this.UnusedTeamNameplates.length - 1].visible = false;
             }
+            _loc8_--;
          }
       }
    }

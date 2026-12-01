@@ -9,7 +9,7 @@ package
    import flash.events.Event;
    import flash.utils.getTimer;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol793")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol815")]
    public dynamic class Messages extends BSUIComponent
    {
       
@@ -57,15 +57,17 @@ package
       {
          var processEvent:Function;
          super();
-         processEvent = function(data:Object, cb:Function):*
+         processEvent = function(param1:Object, param2:Function):*
          {
-            var event:* = undefined;
-            var events:* = data.events;
-            var numEvents:* = events.length;
-            for(var eventIndex:* = 0; eventIndex < numEvents; eventIndex++)
+            var _loc6_:* = undefined;
+            var _loc3_:* = param1.events;
+            var _loc4_:* = _loc3_.length;
+            var _loc5_:* = 0;
+            while(_loc5_ < _loc4_)
             {
-               event = events[eventIndex];
-               cb(event);
+               _loc6_ = _loc3_[_loc5_];
+               param2(_loc6_);
+               _loc5_++;
             }
          };
          this.MessageArray = new Vector.<HUDMessageItemData>();
@@ -74,63 +76,68 @@ package
          this.bAnimating = false;
          this.alpha = 1;
          this.MessagePayload = BSUIDataManager.GetDataFromClient("HUDMessageProvider");
-         BSUIDataManager.Subscribe("MessageEvents",function(arEvent:FromClientDataEvent):*
+         BSUIDataManager.Subscribe("MessageEvents",function(param1:FromClientDataEvent):*
          {
+            var arEvent:FromClientDataEvent = param1;
             var messages:* = MessagePayload.data.messages;
-            processEvent(arEvent.data,function(messageEvent:Object):*
+            processEvent(arEvent.data,function(param1:Object):*
             {
-               var msg:* = undefined;
-               var isThrottled:* = undefined;
-               var alreadyShow:Boolean = false;
-               var index:* = undefined;
-               var throttleIndex:* = undefined;
-               var msgIndex:* = messageEvent.eventIndex;
-               switch(messageEvent.eventType)
+               var _loc3_:* = undefined;
+               var _loc4_:* = undefined;
+               var _loc5_:Boolean = false;
+               var _loc6_:* = undefined;
+               var _loc7_:* = undefined;
+               var _loc2_:* = param1.eventIndex;
+               switch(param1.eventType)
                {
                   case "new":
-                     msg = MessagePayload.data.messages[msgIndex];
-                     isThrottled = false;
-                     if(msg.canBeThrottled)
+                     _loc3_ = MessagePayload.data.messages[_loc2_];
+                     _loc4_ = false;
+                     if(_loc3_.canBeThrottled)
                      {
-                        for(throttleIndex = 0; throttleIndex < ThrottledMessages.length; throttleIndex++)
+                        _loc7_ = 0;
+                        while(_loc7_ < ThrottledMessages.length)
                         {
-                           if(ThrottledMessages[throttleIndex].msg == msg.messageText && ThrottledMessages[throttleIndex].title == msg.titleText && ThrottledMessages[throttleIndex].header == msg.headerText)
+                           if(ThrottledMessages[_loc7_].msg == _loc3_.messageText && ThrottledMessages[_loc7_].title == _loc3_.titleText && ThrottledMessages[_loc7_].header == _loc3_.headerText)
                            {
-                              isThrottled = true;
+                              _loc4_ = true;
                               break;
                            }
+                           _loc7_++;
                         }
-                        if(!isThrottled)
+                        if(!_loc4_)
                         {
                            ThrottledMessages.push({
-                              "msg":msg.messageText,
-                              "title":msg.titleText,
-                              "header":msg.headerText,
+                              "msg":_loc3_.messageText,
+                              "title":_loc3_.titleText,
+                              "header":_loc3_.headerText,
                               "throttledTime":THROTTLE_DURATION
                            });
                         }
                      }
-                     alreadyShow = false;
-                     for(index = 0; index < MessageArray.length; index++)
+                     _loc5_ = false;
+                     _loc6_ = 0;
+                     while(_loc6_ < MessageArray.length)
                      {
-                        if(MessageArray[index].messageID == msg.messageId && MessageArray[index].type == msg.type && MessageArray[index].data == msg)
+                        if(MessageArray[_loc6_].messageID == _loc3_.messageId && MessageArray[_loc6_].type == _loc3_.type && MessageArray[_loc6_].data == _loc3_)
                         {
-                           alreadyShow = true;
+                           _loc5_ = true;
                            break;
                         }
+                        _loc6_++;
                      }
-                     if(!isThrottled && !alreadyShow)
+                     if(!_loc4_ && !_loc5_)
                      {
-                        MessageArray.push(new HUDMessageItemData(msg.messageId,msg.type,msg,msg.sound));
+                        MessageArray.push(new HUDMessageItemData(_loc3_.messageId,_loc3_.type,_loc3_,_loc3_.sound));
                      }
                      else
                      {
-                        DiscardMessage(msg.messageId);
+                        DiscardMessage(_loc3_.messageId);
                      }
                      break;
                   case "remove":
-                     msg = MessagePayload.data.messages[msgIndex];
-                     DiscardMessage(msg.messageId);
+                     _loc3_ = MessagePayload.data.messages[_loc2_];
+                     DiscardMessage(_loc3_.messageId);
                      break;
                   case "clear":
                      RemoveMessages(false);
@@ -146,16 +153,16 @@ package
          return this._maxClipHeight;
       }
       
-      public function set maxClipHeight_Inspectable(aMaxClipHeight:Number) : void
+      public function set maxClipHeight_Inspectable(param1:Number) : void
       {
-         this._maxClipHeight = aMaxClipHeight;
+         this._maxClipHeight = param1;
       }
       
-      public function set showBottomRight(aVal:Boolean) : void
+      public function set showBottomRight(param1:Boolean) : void
       {
-         if(this.m_ShowBottomRight != aVal)
+         if(this.m_ShowBottomRight != param1)
          {
-            this.m_ShowBottomRight = aVal;
+            this.m_ShowBottomRight = param1;
             this.RedrawElements();
          }
       }
@@ -165,22 +172,23 @@ package
          return this.bPauseUpdates;
       }
       
-      private function set pauseUpdates(aBool:Boolean) : void
+      private function set pauseUpdates(param1:Boolean) : void
       {
-         var i:uint = 0;
-         if(this.bPauseUpdates != aBool)
+         var _loc2_:uint = 0;
+         if(this.bPauseUpdates != param1)
          {
-            for(this.bPauseUpdates = aBool; i < this.ShownMessageArray.length; )
+            this.bPauseUpdates = param1;
+            while(_loc2_ < this.ShownMessageArray.length)
             {
                if(this.bPauseUpdates)
                {
-                  this.ShownMessageArray[i].OnPause();
+                  this.ShownMessageArray[_loc2_].OnPause();
                }
                else
                {
-                  this.ShownMessageArray[i].OnResume();
+                  this.ShownMessageArray[_loc2_].OnResume();
                }
-               i++;
+               _loc2_++;
             }
          }
       }
@@ -200,14 +208,14 @@ package
          this.m_CurrentPressAndHoldMessage = null;
       }
       
-      public function set TutorialShowing(aShowing:Boolean) : *
+      public function set TutorialShowing(param1:Boolean) : *
       {
-         if(this.pauseUpdates && !aShowing)
+         if(this.pauseUpdates && !param1)
          {
             this.lastTime = getTimer();
          }
-         this.pauseUpdates = aShowing;
-         this.visible = !aShowing;
+         this.pauseUpdates = param1;
+         this.visible = !param1;
       }
       
       public function get ShownCount() : int
@@ -217,81 +225,78 @@ package
       
       private function RedrawElements() : void
       {
-         var newY:Number = 0;
-         for(var i:* = this.ShownCount - 1; i >= 0; i--)
+         var _loc1_:Number = 0;
+         var _loc2_:* = this.ShownCount - 1;
+         while(_loc2_ >= 0)
          {
-            if(this.ShownMessageArray[i].data.type != "")
+            if(this.ShownMessageArray[_loc2_].data.type != "")
             {
-               this.ShownMessageArray[i].redrawDisplayObject();
+               this.ShownMessageArray[_loc2_].redrawDisplayObject();
             }
             else
             {
-               this.ShownMessageArray[i].y = newY;
+               this.ShownMessageArray[_loc2_].y = _loc1_;
                if(this.m_ShowBottomRight)
                {
-                  newY -= this.ShownMessageArray[i].height - this.MessageSpacing;
+                  _loc1_ -= this.ShownMessageArray[_loc2_].height - this.MessageSpacing;
                }
                else
                {
-                  newY += this.ShownMessageArray[i].height + this.MessageSpacing;
+                  _loc1_ += this.ShownMessageArray[_loc2_].height + this.MessageSpacing;
                }
             }
+            _loc2_--;
          }
       }
       
-      private function HasHoldButton(newMessage:HUDFadingListItem) : Boolean
+      private function StartMessage(param1:HUDFadingListItem) : void
       {
-         return newMessage.data.type == HUDMessageItemData.TYPE_INFESTATION;
-      }
-      
-      private function StartMessage(newMessage:HUDFadingListItem) : void
-      {
-         newMessage.FadeIn();
+         param1.FadeIn();
          dispatchEvent(new CustomEvent(EVENT_MESSAGE_VISIBILITY_UPDATE,{
-            "messageType":newMessage.data.type,
+            "messageType":param1.data.type,
             "fadedIn":true
          },true));
-         this.m_TotalHeight += newMessage.height + this.MessageSpacing;
-         BSUIDataManager.dispatchEvent(new CustomEvent(GlobalFunc.PLAY_MENU_SOUND,{"soundID":newMessage.data.sound}));
-         if(this.HasHoldButton(newMessage))
+         this.m_TotalHeight += param1.height + this.MessageSpacing;
+         BSUIDataManager.dispatchEvent(new CustomEvent(GlobalFunc.PLAY_MENU_SOUND,{"soundID":param1.data.sound}));
+         if(HUDMessageItemData.IsTeamEvent(param1.data.type))
          {
             this.m_PressAndHoldActive = true;
             BSUIDataManager.dispatchEvent(new CustomEvent(HUDMenu.EVENT_QUICK_HOLD_TOGGLE,{"flyoutHasHold":true}));
             if(this.m_CurrentPressAndHoldMessage == null)
             {
-               this.m_CurrentPressAndHoldMessage = newMessage as HUDMessageItemRecentActivity;
+               this.m_CurrentPressAndHoldMessage = param1 as HUDMessageItemRecentActivity;
             }
          }
       }
       
       public function UpdatePositions() : void
       {
-         var onlyMessage:HUDFadingListItem = null;
-         var msgIdx:int = 0;
-         var remainingDistanceToAnimate:int = 0;
-         var newMessage:HUDMessageItemBase = null;
-         var newMessageStartingPoint:uint = 0;
-         var prevMessage:HUDMessageItemBase = null;
-         var prevMessageStartingPoint:uint = 0;
-         var prevMessageTargetY:int = 0;
-         var canFadeIn:Boolean = false;
-         var amountToDip:* = undefined;
-         var removableIndex:Number = NaN;
-         var fadableIndex:int = 0;
-         var numClips:int = this.ShownCount;
-         if(numClips == 1)
+         var _loc2_:HUDFadingListItem = null;
+         var _loc3_:int = 0;
+         var _loc4_:int = 0;
+         var _loc5_:HUDMessageItemBase = null;
+         var _loc6_:uint = 0;
+         var _loc7_:HUDMessageItemBase = null;
+         var _loc8_:uint = 0;
+         var _loc9_:int = 0;
+         var _loc10_:Boolean = false;
+         var _loc11_:* = undefined;
+         var _loc12_:Number = NaN;
+         var _loc13_:int = 0;
+         var _loc1_:int = this.ShownCount;
+         if(_loc1_ == 1)
          {
-            onlyMessage = this.ShownMessageArray[0];
-            if(!onlyMessage.fadeInStarted)
+            _loc2_ = this.ShownMessageArray[0];
+            if(!_loc2_.fadeInStarted)
             {
-               if(onlyMessage.CanFadeIn())
+               if(_loc2_.CanFadeIn())
                {
                   this.bAnimating = true;
-                  this.StartMessage(onlyMessage);
+                  this.StartMessage(_loc2_);
                }
                this.fadingOutMessage = false;
             }
-            else if(this.MessageArray.length == 0 && !this.fadingOutMessage && onlyMessage.CanFadeOut())
+            else if(this.MessageArray.length == 0 && !this.fadingOutMessage && _loc2_.CanFadeOut())
             {
                this.FadeOutMessage(this.ShownMessageArray[0]);
                this.bAnimating = false;
@@ -303,105 +308,111 @@ package
                this.fadingOutMessage = false;
             }
          }
-         else if(numClips > 1)
+         else if(_loc1_ > 1)
          {
-            for(msgIdx = 0; msgIdx < this.ShownMessageArray.length; msgIdx++)
+            _loc3_ = 0;
+            while(_loc3_ < this.ShownMessageArray.length)
             {
-               remainingDistanceToAnimate = 0;
-               newMessage = this.ShownMessageArray[msgIdx];
-               newMessageStartingPoint = this.m_ShowBottomRight ? uint(newMessage.y) : uint(newMessage.height);
-               if(msgIdx > 0)
+               _loc4_ = 0;
+               _loc5_ = this.ShownMessageArray[_loc3_];
+               _loc6_ = this.m_ShowBottomRight ? uint(_loc5_.y) : uint(_loc5_.height);
+               if(_loc3_ > 0)
                {
-                  prevMessage = this.ShownMessageArray[msgIdx - 1];
-                  prevMessageStartingPoint = this.m_ShowBottomRight ? uint(prevMessage.height) : uint(prevMessage.y);
-                  prevMessageTargetY = this.m_ShowBottomRight ? int(newMessageStartingPoint - this.MessageSpacing - prevMessageStartingPoint) : int(newMessageStartingPoint + this.MessageSpacing);
-                  remainingDistanceToAnimate = this.m_ShowBottomRight ? int(prevMessage.y - prevMessageTargetY) : int(prevMessageTargetY - prevMessageStartingPoint);
+                  _loc7_ = this.ShownMessageArray[_loc3_ - 1];
+                  _loc8_ = this.m_ShowBottomRight ? uint(_loc7_.height) : uint(_loc7_.y);
+                  _loc9_ = this.m_ShowBottomRight ? int(_loc6_ - this.MessageSpacing - _loc8_) : int(_loc6_ + this.MessageSpacing);
+                  _loc4_ = this.m_ShowBottomRight ? int(_loc7_.y - _loc9_) : int(_loc9_ - _loc8_);
                }
-               this.bAnimating = remainingDistanceToAnimate > 0 || newMessage.bIsDirty;
-               if(!newMessage.bIsDirty)
+               this.bAnimating = _loc4_ > 0 || _loc5_.bIsDirty;
+               if(!_loc5_.bIsDirty)
                {
-                  canFadeIn = !newMessage.fadeInStarted && newMessage.CanFadeIn() && this.m_TotalHeight + this.MessageSpacing + newMessage.height <= this._maxClipHeight;
-                  if(canFadeIn)
+                  _loc10_ = !_loc5_.fadeInStarted && _loc5_.CanFadeIn() && this.m_TotalHeight + this.MessageSpacing + _loc5_.height <= this._maxClipHeight;
+                  if(_loc10_)
                   {
-                     this.StartMessage(newMessage);
+                     this.StartMessage(_loc5_);
                   }
-                  if(this.bAnimating && newMessage.fadeInStarted)
+                  if(this.bAnimating && _loc5_.fadeInStarted)
                   {
-                     amountToDip = 1;
-                     for(removableIndex = 0; removableIndex < msgIdx; removableIndex++)
+                     _loc11_ = 1;
+                     _loc12_ = 0;
+                     while(_loc12_ < _loc3_)
                      {
-                        if(this.ShownMessageArray[removableIndex].fadeInStarted)
+                        if(this.ShownMessageArray[_loc12_].fadeInStarted)
                         {
                            if(this.m_ShowBottomRight)
                            {
-                              this.ShownMessageArray[removableIndex].y -= amountToDip;
+                              this.ShownMessageArray[_loc12_].y -= _loc11_;
                            }
                            else
                            {
-                              this.ShownMessageArray[removableIndex].y += amountToDip;
+                              this.ShownMessageArray[_loc12_].y += _loc11_;
                            }
                         }
+                        _loc12_++;
                      }
                   }
                   else if(!this.fadingOutMessage)
                   {
-                     if(!this.bqueuedMessage || numClips == MAX_SHOWN || !canFadeIn && newMessage.CanFadeIn())
+                     if(!this.bqueuedMessage || _loc1_ == MAX_SHOWN || !_loc10_ && _loc5_.CanFadeIn())
                      {
-                        for(fadableIndex = 0; fadableIndex < this.ShownMessageArray.length; fadableIndex++)
+                        _loc13_ = 0;
+                        while(_loc13_ < this.ShownMessageArray.length)
                         {
-                           if(this.ShownMessageArray[fadableIndex].CanFadeOut())
+                           if(this.ShownMessageArray[_loc13_].CanFadeOut())
                            {
-                              this.FadeOutMessage(this.ShownMessageArray[fadableIndex]);
+                              this.FadeOutMessage(this.ShownMessageArray[_loc13_]);
                               break;
                            }
+                           _loc13_++;
                         }
                      }
                   }
                }
-               if(!newMessage.fadeInStarted)
+               if(!_loc5_.fadeInStarted)
                {
                   return;
                }
+               _loc3_++;
             }
          }
       }
       
-      private function FadeOutMessage(aMessage:HUDMessageItemBase) : void
+      private function FadeOutMessage(param1:HUDMessageItemBase) : void
       {
-         var fadeOutLength:* = HUDMessageItemData.GetMessageFadeOutLength(aMessage.data.type);
-         if(fadeOutLength != HUDMessageItemData.INVALID_FADE_TIME)
+         var _loc2_:* = HUDMessageItemData.GetMessageFadeOutLength(param1.data.type);
+         if(_loc2_ != HUDMessageItemData.INVALID_FADE_TIME)
          {
-            aMessage.FadeOutCustomLength(fadeOutLength);
+            param1.FadeOutCustomLength(_loc2_);
          }
          else
          {
-            aMessage.FadeOut();
+            param1.FadeOut();
          }
          this.fadingOutMessage = true;
       }
       
-      public function RemoveMessages(abConditional:Boolean) : *
+      public function RemoveMessages(param1:Boolean) : *
       {
-         var removedMessageArray:Vector.<HUDMessageItemBase> = null;
-         var i:* = int(this.ShownMessageArray.length - 1);
-         while(i >= 0 && this.ShownMessageArray.length > 0)
+         var _loc3_:Vector.<HUDMessageItemBase> = null;
+         var _loc2_:* = int(this.ShownMessageArray.length - 1);
+         while(_loc2_ >= 0 && this.ShownMessageArray.length > 0)
          {
-            if(!abConditional || this.ShownMessageArray[i].currentFrame >= this.ShownMessageArray[i].endAnimFrame || this.ShownMessageArray[i].fullyFadedOut)
+            if(!param1 || this.ShownMessageArray[_loc2_].currentFrame >= this.ShownMessageArray[_loc2_].endAnimFrame || this.ShownMessageArray[_loc2_].fullyFadedOut)
             {
-               removedMessageArray = this.ShownMessageArray.splice(i,1);
-               this.m_TotalHeight -= removedMessageArray[0].height + this.MessageSpacing;
-               this.removeChild(removedMessageArray[0]);
+               _loc3_ = this.ShownMessageArray.splice(_loc2_,1);
+               this.m_TotalHeight -= _loc3_[0].height + this.MessageSpacing;
+               this.removeChild(_loc3_[0]);
                this.fadingOutMessage = false;
                BSUIDataManager.dispatchEvent(new CustomEvent(HUDMenu.EVENT_QUICK_HOLD_TOGGLE,{"flyoutHasHold":false}));
                this.m_CurrentPressAndHoldMessage = null;
                this.m_PressAndHoldActive = false;
                dispatchEvent(new CustomEvent(EVENT_MESSAGE_VISIBILITY_UPDATE,{
-                  "messageType":removedMessageArray[0].data.type,
+                  "messageType":_loc3_[0].data.type,
                   "fadedIn":false
                },true));
-               this.DiscardMessage(removedMessageArray[0].data.messageID);
+               this.DiscardMessage(_loc3_[0].data.messageID);
             }
-            i--;
+            _loc2_--;
          }
          if(this.ShownMessageArray.length == 0)
          {
@@ -409,86 +420,89 @@ package
          }
       }
       
-      private function DiscardMessage(messageId:Number) : *
+      private function DiscardMessage(param1:Number) : *
       {
-         BSUIDataManager.dispatchEvent(new CustomEvent("HUDMessages::DiscardMessage",{"id":messageId}));
+         BSUIDataManager.dispatchEvent(new CustomEvent("HUDMessages::DiscardMessage",{"id":param1}));
       }
       
-      public function Update(e:Event) : *
+      public function Update(param1:Event) : *
       {
-         var frameTime:* = undefined;
-         var deltaTime:* = undefined;
-         var numThrottled:* = undefined;
-         var showingAtStart:Boolean = false;
-         var showingAtEnd:Boolean = false;
-         var throttleIndex:* = undefined;
-         var itemData:HUDMessageItemData = null;
-         var messageItem:HUDMessageItemBase = null;
+         var _loc2_:* = undefined;
+         var _loc3_:* = undefined;
+         var _loc4_:* = undefined;
+         var _loc5_:Boolean = false;
+         var _loc6_:Boolean = false;
+         var _loc7_:* = undefined;
+         var _loc8_:HUDMessageItemData = null;
+         var _loc9_:HUDMessageItemBase = null;
          if(!this.pauseUpdates)
          {
-            frameTime = getTimer();
-            deltaTime = frameTime - this.lastTime;
-            numThrottled = this.ThrottledMessages.length;
-            if(numThrottled > 0)
+            _loc2_ = getTimer();
+            _loc3_ = _loc2_ - this.lastTime;
+            _loc4_ = this.ThrottledMessages.length;
+            if(_loc4_ > 0)
             {
-               for(throttleIndex = 0; throttleIndex < numThrottled; throttleIndex++)
+               _loc7_ = 0;
+               while(_loc7_ < _loc4_)
                {
-                  this.ThrottledMessages[throttleIndex].throttledTime -= deltaTime;
+                  this.ThrottledMessages[_loc7_].throttledTime -= _loc3_;
+                  _loc7_++;
                }
-               while(numThrottled > 0 && this.ThrottledMessages[0].throttledTime <= 0)
+               while(_loc4_ > 0 && this.ThrottledMessages[0].throttledTime <= 0)
                {
                   this.ThrottledMessages.shift();
-                  numThrottled--;
+                  _loc4_--;
                }
             }
             this.bqueuedMessage = this.MessageArray.length > 0;
-            showingAtStart = this.ShownCount > 0;
+            _loc5_ = this.ShownCount > 0;
             this.RemoveMessages(true);
             if(this.bqueuedMessage && !this.bAnimating && !this.fadingOutMessage && this.ShownCount < MAX_SHOWN)
             {
-               itemData = this.MessageArray.shift();
-               switch(itemData.type)
+               _loc8_ = this.MessageArray.shift();
+               switch(_loc8_.type)
                {
                   case HUDMessageItemData.TYPE_EVENT:
-                     messageItem = new HUDMessageItemBox();
+                     _loc9_ = new HUDMessageItemBox();
                      break;
                   case HUDMessageItemData.TYPE_KILL_SINGLE:
-                     messageItem = new HUDMessageItemKill();
+                     _loc9_ = new HUDMessageItemKill();
                      break;
                   case HUDMessageItemData.TYPE_KILL_TEAM:
-                     messageItem = new HUDMessageItemTeamKill();
+                     _loc9_ = new HUDMessageItemTeamKill();
                      break;
                   case HUDMessageItemData.TYPE_UNDER_ATTACK:
-                     messageItem = new HUDMessageItemUnderAttack();
+                     _loc9_ = new HUDMessageItemUnderAttack();
                      break;
                   case HUDMessageItemData.TYPE_COMEBACK:
-                     messageItem = new HUDMessageItemRevenge();
+                     _loc9_ = new HUDMessageItemRevenge();
                      break;
                   case HUDMessageItemData.TYPE_KILL_GROUP:
-                     messageItem = new HUDMessageItemGroupKill();
+                     _loc9_ = new HUDMessageItemGroupKill();
                      break;
                   case HUDMessageItemData.TYPE_MUTATED_EVENT:
                   case HUDMessageItemData.TYPE_DAILY_OPS:
                   case HUDMessageItemData.TYPE_INFESTATION:
-                     messageItem = new HUDMessageItemRecentActivity(uiPlatform);
+                  case HUDMessageItemData.TYPE_HIDEOUT:
+                     _loc9_ = new HUDMessageItemRecentActivity(uiPlatform);
                      break;
                   case HUDMessageItemData.TYPE_CASINO:
-                     messageItem = new HUDMessageItemCasino();
+                     _loc9_ = new HUDMessageItemCasino();
                      break;
                   default:
-                     messageItem = new HUDMessageItem();
+                     _loc9_ = new HUDMessageItem();
                }
-               messageItem.data = itemData;
-               this.addChild(messageItem);
-               this.ShownMessageArray.push(messageItem as HUDMessageItemBase);
+               _loc9_.data = _loc8_;
+               this.addChild(_loc9_);
+               this.ShownMessageArray.push(_loc9_ as HUDMessageItemBase);
             }
             this.UpdatePositions();
-            showingAtEnd = this.ShownCount > 0;
-            if(showingAtStart || showingAtEnd)
+            _loc6_ = this.ShownCount > 0;
+            if(_loc5_ || _loc6_)
             {
                SetIsDirty();
             }
-            this.lastTime = frameTime;
+            this.lastTime = _loc2_;
          }
       }
    }

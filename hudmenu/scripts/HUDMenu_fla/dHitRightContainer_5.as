@@ -2,7 +2,7 @@ package HUDMenu_fla
 {
    import flash.display.MovieClip;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol1981")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol2020")]
    public dynamic class dHitRightContainer_5 extends MovieClip
    {
       

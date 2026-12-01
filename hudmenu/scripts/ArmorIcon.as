@@ -2,7 +2,7 @@ package
 {
    import flash.display.MovieClip;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol605")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol625")]
    public dynamic class ArmorIcon extends MovieClip
    {
       

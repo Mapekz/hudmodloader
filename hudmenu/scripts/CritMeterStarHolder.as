@@ -3,7 +3,7 @@ package
    import Shared.AS3.BSUIComponent;
    import flash.display.MovieClip;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol1721")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol1752")]
    public class CritMeterStarHolder extends BSUIComponent
    {
       
@@ -21,41 +21,43 @@ package
          this._starClips = new Vector.<MovieClip>();
       }
       
-      public function SetCritStars(aCurrCount:uint, aMaxCount:uint) : *
+      public function SetCritStars(param1:uint, param2:uint) : *
       {
-         if(this._numStarsFilled != aCurrCount)
+         if(this._numStarsFilled != param1)
          {
-            this._numStarsFilled = aCurrCount;
+            this._numStarsFilled = param1;
             SetIsDirty();
          }
-         if(this._numStarsShown != aMaxCount)
+         if(this._numStarsShown != param2)
          {
-            this._numStarsShown = aMaxCount;
+            this._numStarsShown = param2;
             SetIsDirty();
          }
       }
       
       override public function redrawUIComponent() : void
       {
-         var newStar:CritMeterStar = null;
-         var oldStar:* = undefined;
+         var _loc2_:CritMeterStar = null;
+         var _loc3_:* = undefined;
          super.redrawUIComponent();
          while(this._starClips.length < this._numStarsShown)
          {
-            newStar = new CritMeterStar();
-            addChild(newStar);
-            newStar.x = this._starClips.length * this._starSpacingX;
-            newStar.visible = true;
-            this._starClips.push(newStar);
+            _loc2_ = new CritMeterStar();
+            addChild(_loc2_);
+            _loc2_.x = this._starClips.length * this._starSpacingX;
+            _loc2_.visible = true;
+            this._starClips.push(_loc2_);
          }
          while(this._starClips.length > this._numStarsShown)
          {
-            oldStar = this._starClips.pop();
-            removeChild(oldStar);
+            _loc3_ = this._starClips.pop();
+            removeChild(_loc3_);
          }
-         for(var i:uint = 0; i < this._starClips.length; i++)
+         var _loc1_:uint = 0;
+         while(_loc1_ < this._starClips.length)
          {
-            this._starClips[i].gotoAndStop(this._numStarsFilled > i ? "full" : "empty");
+            this._starClips[_loc1_].gotoAndStop(this._numStarsFilled > _loc1_ ? "full" : "empty");
+            _loc1_++;
          }
       }
    }

@@ -2,7 +2,7 @@ package HUDMenu_fla
 {
    import flash.display.MovieClip;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol1898")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol1937")]
    public dynamic class pvpStrokeColor_mc_13 extends MovieClip
    {
       

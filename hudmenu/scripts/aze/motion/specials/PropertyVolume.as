@@ -15,10 +15,10 @@ package aze.motion.specials
       
       private var targetVolume:Boolean;
       
-      public function PropertyVolume(target:Object, property:*, value:*, next:EazeSpecial)
+      public function PropertyVolume(param1:Object, param2:*, param3:*, param4:EazeSpecial)
       {
-         super(target,property,value,next);
-         this.vvalue = value;
+         super(param1,param2,param3,param4);
+         this.vvalue = param3;
       }
       
       public static function register() : void
@@ -26,35 +26,35 @@ package aze.motion.specials
          EazeTween.specialProperties.volume = PropertyVolume;
       }
       
-      override public function init(reverse:Boolean) : void
+      override public function init(param1:Boolean) : void
       {
-         var end:Number = NaN;
+         var _loc3_:Number = NaN;
          this.targetVolume = "soundTransform" in target;
-         var st:SoundTransform = this.targetVolume ? target.soundTransform : SoundMixer.soundTransform;
-         if(reverse)
+         var _loc2_:SoundTransform = this.targetVolume ? target.soundTransform : SoundMixer.soundTransform;
+         if(param1)
          {
             this.start = this.vvalue;
-            end = Number(st.volume);
+            _loc3_ = Number(_loc2_.volume);
          }
          else
          {
-            end = this.vvalue;
-            this.start = st.volume;
+            _loc3_ = this.vvalue;
+            this.start = _loc2_.volume;
          }
-         this.delta = end - this.start;
+         this.delta = _loc3_ - this.start;
       }
       
-      override public function update(ke:Number, isComplete:Boolean) : void
+      override public function update(param1:Number, param2:Boolean) : void
       {
-         var st:SoundTransform = this.targetVolume ? target.soundTransform : SoundMixer.soundTransform;
-         st.volume = this.start + this.delta * ke;
+         var _loc3_:SoundTransform = this.targetVolume ? target.soundTransform : SoundMixer.soundTransform;
+         _loc3_.volume = this.start + this.delta * param1;
          if(this.targetVolume)
          {
-            target.soundTransform = st;
+            target.soundTransform = _loc3_;
          }
          else
          {
-            SoundMixer.soundTransform = st;
+            SoundMixer.soundTransform = _loc3_;
          }
       }
    }

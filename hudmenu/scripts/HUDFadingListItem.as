@@ -36,21 +36,22 @@ package
       
       public function HUDFadingListItem()
       {
-         var i:int = 0;
+         var _loc1_:int = 0;
          super();
          this._fadeInStarted = false;
          this._fullyFadedIn = false;
          this._fastFadeOutStarted = false;
          this._fadeOutStarted = false;
          this._fullyFadedOut = false;
-         for(this.m_EndAnimFrame = this.totalFrames; i < this.currentLabels.length; )
+         this.m_EndAnimFrame = this.totalFrames;
+         while(_loc1_ < this.currentLabels.length)
          {
-            if(this.currentLabels[i].name == "endAnim")
+            if(this.currentLabels[_loc1_].name == "endAnim")
             {
-               this.m_EndAnimFrame = this.currentLabels[i].frame;
+               this.m_EndAnimFrame = this.currentLabels[_loc1_].frame;
                break;
             }
-            i++;
+            _loc1_++;
          }
          addEventListener(HUDFadingListItem.EVENT_FADE_IN_COMPLETE,this.OnFadeInComplete);
          addEventListener(HUDFadingListItem.EVENT_FADE_OUT_COMPLETE,this.OnFadeOutComplete);
@@ -61,18 +62,18 @@ package
          return this.m_EndAnimFrame;
       }
       
-      public function FadeOutCustomLength(aFadeLengthInSeconds:uint) : *
+      public function FadeOutCustomLength(param1:uint) : *
       {
          if(!this.m_FadeTimer)
          {
             this._fadeOutStarted = true;
-            this.m_FadeTimer = new Timer(this.MILLISECOND_CONVERSION * aFadeLengthInSeconds,0);
+            this.m_FadeTimer = new Timer(this.MILLISECOND_CONVERSION * param1,0);
             this.m_FadeTimer.addEventListener(TimerEvent.TIMER,this.onFadeTick);
             this.m_FadeTimer.start();
          }
       }
       
-      private function onFadeTick(aEvent:Event) : void
+      private function onFadeTick(param1:Event) : void
       {
          if(this.m_FadeTimer)
          {
@@ -160,17 +161,17 @@ package
          return this._fullyFadedIn && !this._fadeOutStarted && !bIsDirty;
       }
       
-      protected function OnFastFadeOutStarted(aEvent:Event = null) : *
+      protected function OnFastFadeOutStarted(param1:Event = null) : *
       {
          this._fastFadeOutStarted = true;
       }
       
-      protected function OnFadeInComplete(aEvent:Event = null) : *
+      protected function OnFadeInComplete(param1:Event = null) : *
       {
          this._fullyFadedIn = true;
       }
       
-      protected function OnFadeOutComplete(aEvent:Event = null) : *
+      protected function OnFadeOutComplete(param1:Event = null) : *
       {
          visible = false;
          this._fullyFadedOut = true;

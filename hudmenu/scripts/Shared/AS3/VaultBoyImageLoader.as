@@ -44,9 +44,9 @@ package Shared.AS3
          return this._bUseFixedQuestStageSize;
       }
       
-      public function set bUseFixedQuestStageSize_Inspectable(abUseFixedQuestStageSize:Boolean) : *
+      public function set bUseFixedQuestStageSize_Inspectable(param1:Boolean) : *
       {
-         this._bUseFixedQuestStageSize = abUseFixedQuestStageSize;
+         this._bUseFixedQuestStageSize = param1;
       }
       
       public function get bPlayClipOnce_Inspectable() : Boolean
@@ -54,9 +54,9 @@ package Shared.AS3
          return this._bPlayClipOnce;
       }
       
-      public function set bPlayClipOnce_Inspectable(abPlayClipOnce:Boolean) : *
+      public function set bPlayClipOnce_Inspectable(param1:Boolean) : *
       {
-         this._bPlayClipOnce = abPlayClipOnce;
+         this._bPlayClipOnce = param1;
       }
       
       public function get ClipAlignment_Inspectable() : String
@@ -64,9 +64,9 @@ package Shared.AS3
          return this._clipAlignment;
       }
       
-      public function set ClipAlignment_Inspectable(aClipAlignment:String) : *
+      public function set ClipAlignment_Inspectable(param1:String) : *
       {
-         this._clipAlignment = aClipAlignment;
+         this._clipAlignment = param1;
       }
       
       public function get DefaultBoySwfName_Inspectable() : String
@@ -74,9 +74,9 @@ package Shared.AS3
          return this._defaultBoySwfName;
       }
       
-      public function set DefaultBoySwfName_Inspectable(aDefaultBoySwfName:String) : *
+      public function set DefaultBoySwfName_Inspectable(param1:String) : *
       {
-         this._defaultBoySwfName = aDefaultBoySwfName;
+         this._defaultBoySwfName = param1;
       }
       
       public function get questAnimStageWidth_Inspectable() : Number
@@ -84,9 +84,9 @@ package Shared.AS3
          return this._questAnimStageWidth;
       }
       
-      public function set questAnimStageWidth_Inspectable(aQuestAnimStageWidth:Number) : void
+      public function set questAnimStageWidth_Inspectable(param1:Number) : void
       {
-         this._questAnimStageWidth = aQuestAnimStageWidth;
+         this._questAnimStageWidth = param1;
       }
       
       public function get questAnimStageHeight_Inspectable() : Number
@@ -94,9 +94,9 @@ package Shared.AS3
          return this._questAnimStageHeight;
       }
       
-      public function set questAnimStageHeight_Inspectable(aQuestAnimStageHeight:Number) : void
+      public function set questAnimStageHeight_Inspectable(param1:Number) : void
       {
-         this._questAnimStageHeight = aQuestAnimStageHeight;
+         this._questAnimStageHeight = param1;
       }
       
       public function get maxClipHeight_Inspectable() : Number
@@ -104,24 +104,25 @@ package Shared.AS3
          return this._maxClipHeight;
       }
       
-      public function set maxClipHeight_Inspectable(aMaxClipHeight:Number) : void
+      public function set maxClipHeight_Inspectable(param1:Number) : void
       {
-         this._maxClipHeight = aMaxClipHeight;
+         this._maxClipHeight = param1;
       }
       
-      public function SWFLoad(aSwfLoaderURL:String) : void
+      public function SWFLoad(param1:String) : void
       {
          var loadCompleteCallback:Function;
          var menuLoadRequest:URLRequest;
+         var aSwfLoaderURL:String = param1;
          this.VaultBoyImageInternal_mc.visible = false;
          if(this.menuLoader)
          {
             this.menuLoader.close();
          }
          this.SWFUnload();
-         loadCompleteCallback = function(loadCompleteEvent:Event):*
+         loadCompleteCallback = function(param1:Event):*
          {
-            onMenuLoadComplete(loadCompleteEvent,aSwfLoaderURL);
+            onMenuLoadComplete(param1,aSwfLoaderURL);
          };
          menuLoadRequest = new URLRequest(aSwfLoaderURL ? aSwfLoaderURL : this.DefaultBoySwfName_Inspectable);
          this.menuLoader = new Loader();
@@ -130,14 +131,14 @@ package Shared.AS3
          SetIsDirty();
       }
       
-      public function onMenuLoadComplete(loadCompleteEvent:Event, aSwfLoaderURL:String) : void
+      public function onMenuLoadComplete(param1:Event, param2:String) : void
       {
-         var nextQuestClip:MovieClip = null;
-         if(Boolean(loadCompleteEvent) && Boolean(loadCompleteEvent.currentTarget) && Boolean(loadCompleteEvent.currentTarget.content))
+         var _loc3_:MovieClip = null;
+         if(Boolean(param1) && Boolean(param1.currentTarget) && Boolean(param1.currentTarget.content))
          {
-            nextQuestClip = loadCompleteEvent.currentTarget.content as MovieClip;
-            nextQuestClip.SwfLoaderURL = aSwfLoaderURL;
-            this.SetQuestMovieClip(nextQuestClip);
+            _loc3_ = param1.currentTarget.content as MovieClip;
+            _loc3_.SwfLoaderURL = param2;
+            this.SetQuestMovieClip(_loc3_);
          }
          else
          {
@@ -145,11 +146,11 @@ package Shared.AS3
          }
       }
       
-      public function SetQuestMovieClip(nextQuestMovieClip:MovieClip) : void
+      public function SetQuestMovieClip(param1:MovieClip) : void
       {
-         var bgGraphics:Graphics = null;
+         var _loc4_:Graphics = null;
          this.VaultBoyImageInternal_mc.visible = true;
-         this.SWF = nextQuestMovieClip;
+         this.SWF = param1;
          this.VaultBoyImageInternal_mc.addChild(this.SWF);
          if(this.bPlayClipOnce_Inspectable)
          {
@@ -157,30 +158,30 @@ package Shared.AS3
          }
          if(this.bUseFixedQuestStageSize_Inspectable)
          {
-            bgGraphics = this.SWF.graphics;
-            bgGraphics.clear();
-            bgGraphics.beginFill(0,0);
-            bgGraphics.drawRect(0,0,this.questAnimStageWidth_Inspectable,this.questAnimStageHeight_Inspectable);
-            bgGraphics.endFill();
+            _loc4_ = this.SWF.graphics;
+            _loc4_.clear();
+            _loc4_.beginFill(0,0);
+            _loc4_.drawRect(0,0,this.questAnimStageWidth_Inspectable,this.questAnimStageHeight_Inspectable);
+            _loc4_.endFill();
          }
-         var allowedHeight:Number = this._maxClipHeight;
-         var scaleToFit:Number = allowedHeight / this.SWF.height;
-         this.SWF.scaleX = scaleToFit;
-         this.SWF.scaleY = scaleToFit;
+         var _loc2_:Number = this._maxClipHeight;
+         var _loc3_:Number = _loc2_ / this.SWF.height;
+         this.SWF.scaleX = _loc3_;
+         this.SWF.scaleY = _loc3_;
          if(this.ClipAlignment_Inspectable == "Center")
          {
-            this.SWF.x = -this.questAnimStageWidth_Inspectable * 0.5 * scaleToFit;
-            this.SWF.y = -this.questAnimStageHeight_Inspectable * 0.5 * scaleToFit;
+            this.SWF.x = -this.questAnimStageWidth_Inspectable * 0.5 * _loc3_;
+            this.SWF.y = -this.questAnimStageHeight_Inspectable * 0.5 * _loc3_;
          }
          this.menuLoader = null;
          SetIsDirty();
       }
       
-      public function onLastFrame_Impl(aSwfName:String) : *
+      public function onLastFrame_Impl(param1:String) : *
       {
       }
       
-      public function onSWFEnterFrame(aEvent:Event) : *
+      public function onSWFEnterFrame(param1:Event) : *
       {
          if(Boolean(this.bPlayClipOnce_Inspectable) && Boolean(this.SWF) && this.SWF.currentFrame == this.SWF.totalFrames)
          {

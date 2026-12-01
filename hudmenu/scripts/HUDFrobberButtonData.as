@@ -39,15 +39,15 @@ package
          return this.m_CanTap;
       }
       
-      public function setInfo(aHold:Boolean, aInfo:Object, aHintData:BSButtonHintData) : *
+      public function setInfo(param1:Boolean, param2:Object, param3:BSButtonHintData) : *
       {
-         if(aHold)
+         if(param1)
          {
-            this.m_HintDataHold = aHintData;
+            this.m_HintDataHold = param3;
             this.m_CanHold = true;
-            if(aInfo.holdDuration > 0)
+            if(param2.holdDuration > 0)
             {
-               this.m_HoldTime = aInfo.holdDuration;
+               this.m_HoldTime = param2.holdDuration;
             }
             else
             {
@@ -57,7 +57,7 @@ package
          else
          {
             this.m_CanTap = true;
-            this.m_HintDataTap = aHintData;
+            this.m_HintDataTap = param3;
          }
       }
       
@@ -71,21 +71,21 @@ package
       
       public function get heldPercent() : Number
       {
-         var timeHeld:Number = this.holdTimeElapsed;
-         if(timeHeld > 0)
+         var _loc1_:Number = this.holdTimeElapsed;
+         if(_loc1_ > 0)
          {
-            return timeHeld / this.m_HoldTime;
+            return _loc1_ / this.m_HoldTime;
          }
          return 0;
       }
       
       public function get holdTimeElapsed() : Number
       {
-         var curTime:* = undefined;
+         var _loc1_:* = undefined;
          if(this.m_CanHold && this.m_IsHolding)
          {
-            curTime = new Date().getTime();
-            return curTime - this.m_HoldTimeStart;
+            _loc1_ = new Date().getTime();
+            return _loc1_ - this.m_HoldTimeStart;
          }
          return 0;
       }
@@ -99,11 +99,11 @@ package
          return false;
       }
       
-      public function set isHolding(aHolding:Boolean) : void
+      public function set isHolding(param1:Boolean) : void
       {
-         if(aHolding != this.m_IsHolding)
+         if(param1 != this.m_IsHolding)
          {
-            if(aHolding)
+            if(param1)
             {
                this.m_HoldTimeStart = new Date().getTime();
             }
@@ -112,7 +112,7 @@ package
                this.m_HoldTimeStart = 0;
             }
          }
-         this.m_IsHolding = aHolding;
+         this.m_IsHolding = param1;
       }
       
       public function get isHolding() : Boolean

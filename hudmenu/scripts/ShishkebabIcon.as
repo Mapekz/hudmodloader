@@ -2,7 +2,7 @@ package
 {
    import flash.display.MovieClip;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol559")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol579")]
    public dynamic class ShishkebabIcon extends MovieClip
    {
       

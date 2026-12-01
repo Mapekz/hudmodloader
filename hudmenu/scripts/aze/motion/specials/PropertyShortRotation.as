@@ -13,11 +13,11 @@ package aze.motion.specials
       
       private var delta:Number;
       
-      public function PropertyShortRotation(target:Object, property:*, value:*, next:EazeSpecial)
+      public function PropertyShortRotation(param1:Object, param2:*, param3:*, param4:EazeSpecial)
       {
-         super(target,property,value,next);
-         this.fvalue = value[0];
-         this.radius = value[1] ? Number(Math.PI) : 180;
+         super(param1,param2,param3,param4);
+         this.fvalue = param3[0];
+         this.radius = param3[1] ? Number(Math.PI) : 180;
       }
       
       public static function register() : void
@@ -25,33 +25,33 @@ package aze.motion.specials
          EazeTween.specialProperties["__short"] = PropertyShortRotation;
       }
       
-      override public function init(reverse:Boolean) : void
+      override public function init(param1:Boolean) : void
       {
-         var end:Number = NaN;
+         var _loc2_:Number = NaN;
          this.start = target[property];
-         if(reverse)
+         if(param1)
          {
-            end = this.start;
+            _loc2_ = this.start;
             target[property] = this.start = this.fvalue;
          }
          else
          {
-            end = this.fvalue;
+            _loc2_ = this.fvalue;
          }
-         while(end - this.start > this.radius)
+         while(_loc2_ - this.start > this.radius)
          {
             this.start += this.radius * 2;
          }
-         while(end - this.start < -this.radius)
+         while(_loc2_ - this.start < -this.radius)
          {
             this.start -= this.radius * 2;
          }
-         this.delta = end - this.start;
+         this.delta = _loc2_ - this.start;
       }
       
-      override public function update(ke:Number, isComplete:Boolean) : void
+      override public function update(param1:Number, param2:Boolean) : void
       {
-         target[property] = this.start + ke * this.delta;
+         target[property] = this.start + param1 * this.delta;
       }
    }
 }

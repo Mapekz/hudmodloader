@@ -17,10 +17,10 @@ package Shared.AS3
       
       private var m_Owner:IMenu = null;
       
-      public function BSButtonHintHoldProcessor(aOwner:IMenu)
+      public function BSButtonHintHoldProcessor(param1:IMenu)
       {
          super();
-         this.m_Owner = aOwner;
+         this.m_Owner = param1;
       }
       
       public function reset() : void
@@ -30,10 +30,11 @@ package Shared.AS3
          this.m_ButtonHolding = false;
       }
       
-      public function processButtonHold(aData:Object) : BSButtonHintData
+      public function processButtonHold(param1:Object) : BSButtonHintData
       {
          var button:BSButtonHintData;
          var func:Function = null;
+         var aData:Object = param1;
          if(!(this.m_Owner is IHoldHandler))
          {
             trace("ERROR: BSButtonHintHoldProcessor requires",this.m_Owner.name,"to implement IHoldHandler to process the completion of a hold.");
@@ -97,7 +98,7 @@ package Shared.AS3
          this.m_Owner.removeEventListener(Event.ENTER_FRAME,this.onEnterFrame);
       }
       
-      private function onEnterFrame(a:Event) : void
+      private function onEnterFrame(param1:Event) : void
       {
          if(this.m_ButtonHolding && Boolean(this.m_CurrentHoldButton))
          {
@@ -113,30 +114,34 @@ package Shared.AS3
          }
       }
       
-      public function findButtonHintDataForUserEvent(aButtons:Vector.<BSButtonHintData>, aUserEvent:String, abExcludeHoldButtons:Boolean) : BSButtonHintData
+      public function findButtonHintDataForUserEvent(param1:Vector.<BSButtonHintData>, param2:String, param3:Boolean) : BSButtonHintData
       {
-         var j:*;
+         var aButtons:Vector.<BSButtonHintData> = param1;
+         var aUserEvent:String = param2;
+         var abExcludeHoldButtons:Boolean = param3;
          var buttonData:BSButtonHintData = null;
-         var sortByHold:Function = function(x:BSButtonHintData, y:BSButtonHintData):Number
+         var sortByHold:Function = function(param1:BSButtonHintData, param2:BSButtonHintData):Number
          {
-            if(x.canHold && !y.canHold)
+            if(param1.canHold && !param2.canHold)
             {
                return abExcludeHoldButtons ? 1 : -1;
             }
-            if(!x.canHold && y.canHold)
+            if(!param1.canHold && param2.canHold)
             {
                return abExcludeHoldButtons ? -1 : 1;
             }
             return 0;
          };
          var sortedVec:Vector.<BSButtonHintData> = aButtons.concat().sort(sortByHold);
-         for(j = 0; j < aButtons.length; j++)
+         var j:* = 0;
+         while(j < aButtons.length)
          {
             if(sortedVec[j].UserEvent == aUserEvent && (!abExcludeHoldButtons || !sortedVec[j].canHold))
             {
                buttonData = sortedVec[j];
                break;
             }
+            j++;
          }
          return buttonData;
       }

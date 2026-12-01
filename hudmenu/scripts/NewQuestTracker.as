@@ -16,15 +16,9 @@ package
       
       private static const REMOVE_TIMEOUT_MS:Number = 500;
       
-      public static const QUEST_STATE_INVALID:Number = 0;
-      
-      public static const QUEST_STATE_INPROGRESS:Number = 1;
-      
-      public static const QUEST_STATE_COMPLETE:Number = 2;
-      
-      public static const QUEST_STATE_FAILED:Number = 3;
-      
       public static const QUEST_SPACING:Number = 16;
+      
+      public static const EVENT_DURATION_REARRANGE:Number = 350;
       
       public var EventQuestDivider_mc:MovieClip;
       
@@ -45,8 +39,6 @@ package
       private var m_ShouldDisplay:Boolean = false;
       
       private var m_EventQuestDividerVisible:Boolean = false;
-      
-      private var m_IsActive:Boolean = true;
       
       private var m_BusyAnimating:Boolean = false;
       
@@ -69,34 +61,10 @@ package
          this.setDisplayed(false);
       }
       
-      public function get isActive() : Boolean
+      public function setDisplayed(param1:Boolean) : void
       {
-         return this.m_IsActive;
-      }
-      
-      public function set isActive(aBool:Boolean) : void
-      {
-         var questDataA:Array = null;
-         if(aBool != this.m_IsActive)
-         {
-            this.m_IsActive = aBool;
-            if(this.m_IsActive)
-            {
-               questDataA = BSUIDataManager.GetDataFromClient(QUEST_TRACKER_PROVIDER).data.quests;
-               this.initializeQuestTracker(questDataA);
-               this.setDisplayed(true);
-            }
-            else
-            {
-               this.setDisplayed(false);
-            }
-         }
-      }
-      
-      public function setDisplayed(aDisplayed:Boolean) : void
-      {
-         this.m_ShouldDisplay = aDisplayed;
-         if(this.m_IsValidHudMode && this.isActive && this.m_ShouldDisplay)
+         this.m_ShouldDisplay = param1;
+         if(this.m_IsValidHudMode && this.m_ShouldDisplay)
          {
             this.m_Displayed = true;
             this.visible = true;
@@ -109,9 +77,9 @@ package
          }
       }
       
-      private function eventQuestDividerVisible(aVisible:Boolean) : *
+      private function eventQuestDividerVisible(param1:Boolean) : *
       {
-         if(aVisible)
+         if(param1)
          {
             if(!this.m_EventQuestDividerVisible)
             {
@@ -122,83 +90,89 @@ package
          {
             this.EventQuestDivider_mc.gotoAndPlay("rollOff");
          }
-         this.m_EventQuestDividerVisible = aVisible;
+         this.m_EventQuestDividerVisible = param1;
       }
       
-      private function updateQuestTracker(aQuestDataA:Array) : void
+      private function updateQuestTracker(param1:Array) : void
       {
-         var questId:String = null;
-         var newQuestData:Object = null;
-         var questEntry:HUDQuestTrackerEntry = null;
-         var updatedObjectives:Dictionary = null;
-         var it:uint = 0;
-         var j:uint = 0;
-         var foundIndex:uint = 0;
-         var foundObjective:HUDQuestTrackerObjective = null;
-         var newObjective:HUDQuestTrackerObjective = null;
-         var objectiveToRemove:HUDQuestTrackerObjective = null;
-         var questToRemove:HUDQuestTrackerEntry = null;
-         var obj:HUDQuestTrackerObjective = null;
-         var updatedQuests:Dictionary = new Dictionary();
-         for(var i:uint = 0; i < aQuestDataA.length; i++)
+         var _loc4_:String = null;
+         var _loc5_:Object = null;
+         var _loc6_:HUDQuestTrackerEntry = null;
+         var _loc7_:Dictionary = null;
+         var _loc8_:uint = 0;
+         var _loc9_:uint = 0;
+         var _loc10_:uint = 0;
+         var _loc11_:HUDQuestTrackerObjective = null;
+         var _loc12_:HUDQuestTrackerObjective = null;
+         var _loc13_:HUDQuestTrackerObjective = null;
+         var _loc14_:HUDQuestTrackerEntry = null;
+         var _loc15_:HUDQuestTrackerObjective = null;
+         var _loc2_:Dictionary = new Dictionary();
+         var _loc3_:uint = 0;
+         while(_loc3_ < param1.length)
          {
-            newQuestData = aQuestDataA[i];
-            questEntry = this.m_DisplayedQuests[newQuestData.questId];
-            if(questEntry)
+            _loc5_ = param1[_loc3_];
+            _loc6_ = this.m_DisplayedQuests[_loc5_.questId];
+            if(_loc6_)
             {
-               this.initializeQuest(newQuestData,questEntry,false);
-               questEntry.stateUpdate();
-               updatedObjectives = new Dictionary();
-               for(it = 0; it < newQuestData.objectives.length; it++)
+               this.initializeQuest(_loc5_,_loc6_,false);
+               _loc6_.stateUpdate();
+               _loc7_ = new Dictionary();
+               _loc8_ = 0;
+               while(_loc8_ < _loc5_.objectives.length)
                {
-                  foundIndex = questEntry.getObjectiveIndexById(newQuestData.objectives[it].objectiveId);
-                  if(foundIndex < questEntry.objectives.length)
+                  _loc10_ = _loc6_.getObjectiveIndexById(_loc5_.objectives[_loc8_].objectiveId);
+                  if(_loc10_ < _loc6_.objectives.length)
                   {
-                     foundObjective = questEntry.objectives[foundIndex];
-                     this.initializeObjective(newQuestData.objectives[it],foundObjective);
-                     foundObjective.displayIndex = it;
-                     updatedObjectives[foundObjective.objectiveID] = foundObjective;
+                     _loc11_ = _loc6_.objectives[_loc10_];
+                     this.initializeObjective(_loc5_.objectives[_loc8_],_loc11_);
+                     _loc11_.displayIndex = _loc8_;
+                     _loc7_[_loc11_.objectiveID] = _loc11_;
                   }
                   else
                   {
-                     newObjective = new HUDQuestTrackerObjective();
-                     questEntry.addObjective(newObjective);
-                     this.initializeObjective(newQuestData.objectives[it],newObjective);
-                     newObjective.displayIndex = it;
-                     newObjective.fadeIn();
-                     updatedObjectives[newObjective.objectiveID] = newObjective;
+                     _loc12_ = new HUDQuestTrackerObjective();
+                     _loc6_.addObjective(_loc12_);
+                     this.initializeObjective(_loc5_.objectives[_loc8_],_loc12_);
+                     _loc12_.displayIndex = _loc8_;
+                     _loc12_.fadeIn();
+                     _loc7_[_loc12_.objectiveID] = _loc12_;
                   }
+                  _loc8_++;
                }
-               for(j = 0; j < questEntry.objectives.length; j++)
+               _loc9_ = 0;
+               while(_loc9_ < _loc6_.objectives.length)
                {
-                  if(!updatedObjectives[questEntry.objectives[j].objectiveID])
+                  if(!_loc7_[_loc6_.objectives[_loc9_].objectiveID])
                   {
-                     objectiveToRemove = questEntry.objectives[j];
-                     objectiveToRemove.fadeOut(true);
-                     this.m_ObjectivesToRemove.push(new RemoveObjectiveData(objectiveToRemove,questEntry));
+                     _loc13_ = _loc6_.objectives[_loc9_];
+                     _loc13_.fadeOut(true);
+                     this.m_ObjectivesToRemove.push(new RemoveObjectiveData(_loc13_,_loc6_));
                   }
+                  _loc9_++;
                }
-               questEntry.newArrangeObjectives();
+               _loc6_.newArrangeObjectives();
             }
             else
             {
-               questEntry = this.addQuest(newQuestData,true);
+               _loc6_ = this.addQuest(_loc5_,true);
             }
-            updatedQuests[newQuestData.questId] = questEntry;
+            _loc2_[_loc5_.questId] = _loc6_;
+            _loc3_++;
          }
-         for(questId in this.m_DisplayedQuests)
+         for(_loc4_ in this.m_DisplayedQuests)
          {
-            if(!updatedQuests[questId])
+            if(!_loc2_[_loc4_])
             {
-               questToRemove = this.m_DisplayedQuests[questId];
-               if(questToRemove)
+               _loc14_ = this.m_DisplayedQuests[_loc4_];
+               if(_loc14_)
                {
-                  questToRemove.fadeOut(true);
-                  for each(obj in questToRemove.objectives)
+                  _loc14_.fadeOut(true);
+                  for each(_loc15_ in _loc14_.objectives)
                   {
-                     obj.fadeOut(true);
+                     _loc15_.fadeOut(true);
                   }
-                  this.m_QuestsToRemove.push(questToRemove);
+                  this.m_QuestsToRemove.push(_loc14_);
                }
             }
          }
@@ -211,89 +185,93 @@ package
          this.m_DataUpdateQueued = false;
       }
       
-      private function initializeQuestTracker(aQuestDataA:Array) : void
+      private function initializeQuestTracker(param1:Array) : void
       {
          this.m_BusyAnimating = false;
          this.clearQuestTracker();
          this.setDisplayed(true);
-         for(var i:uint = 0; i < aQuestDataA.length; i++)
+         var _loc2_:uint = 0;
+         while(_loc2_ < param1.length)
          {
-            this.addQuest(aQuestDataA[i]);
+            this.addQuest(param1[_loc2_]);
+            _loc2_++;
          }
          this.arrangeQuests();
          this.m_Initialized = true;
       }
       
-      private function addQuest(aQuestData:Object, aAnimate:Boolean = false) : HUDQuestTrackerEntry
+      private function addQuest(param1:Object, param2:Boolean = false) : HUDQuestTrackerEntry
       {
-         var newQuest:HUDQuestTrackerEntry = new HUDQuestTrackerEntry();
-         this.initializeQuest(aQuestData,newQuest,true);
-         newQuest.isNew = true;
-         newQuest.stateUpdate();
-         this.m_DisplayedQuests[aQuestData.questId] = newQuest;
-         addChild(newQuest);
-         if(aAnimate)
+         var _loc3_:HUDQuestTrackerEntry = new HUDQuestTrackerEntry();
+         this.initializeQuest(param1,_loc3_,true);
+         _loc3_.isNew = true;
+         _loc3_.stateUpdate();
+         this.m_DisplayedQuests[param1.questId] = _loc3_;
+         addChild(_loc3_);
+         if(param2)
          {
-            newQuest.fadeIn();
+            _loc3_.fadeIn();
          }
-         return newQuest;
+         return _loc3_;
       }
       
       private function clearQuestTracker() : void
       {
-         var questId:String = null;
-         for(questId in this.m_DisplayedQuests)
+         var _loc1_:String = null;
+         for(_loc1_ in this.m_DisplayedQuests)
          {
-            this.removeQuest(this.m_DisplayedQuests[questId]);
+            this.removeQuest(this.m_DisplayedQuests[_loc1_]);
          }
       }
       
-      private function removeQuest(aQuest:HUDQuestTrackerEntry) : void
+      private function removeQuest(param1:HUDQuestTrackerEntry) : void
       {
-         if(aQuest)
+         if(param1)
          {
-            removeChild(aQuest);
-            delete this.m_DisplayedQuests[aQuest.questID];
+            removeChild(param1);
+            delete this.m_DisplayedQuests[param1.questID];
          }
       }
       
-      private function arrangeQuests(aAnimate:Boolean = false) : void
+      private function arrangeQuests(param1:Boolean = false) : void
       {
-         var questClip:HUDQuestTrackerEntry = null;
-         var showDivider:Boolean = false;
-         var eventSection:Boolean = false;
-         var posY:Number = 0;
-         var questDataA:Array = BSUIDataManager.GetDataFromClient("QuestTrackerProvider").data.quests;
-         for(var i:uint = 0; i < questDataA.length; i++)
+         var _loc7_:HUDQuestTrackerEntry = null;
+         var _loc2_:Boolean = false;
+         var _loc3_:Boolean = false;
+         var _loc4_:Number = 0;
+         var _loc5_:Array = BSUIDataManager.GetDataFromClient("QuestTrackerProvider").data.quests;
+         var _loc6_:uint = 0;
+         while(_loc6_ < _loc5_.length)
          {
-            questClip = this.m_DisplayedQuests[questDataA[i].questId];
-            if(questClip)
+            _loc7_ = this.m_DisplayedQuests[_loc5_[_loc6_].questId];
+            if(_loc7_)
             {
-               if(questClip.isEvent)
+               if(_loc7_.isEvent)
                {
-                  eventSection = true;
+                  _loc3_ = true;
                }
                else
                {
-                  if(eventSection)
+                  if(_loc3_)
                   {
-                     this.EventQuestDivider_mc.y = posY + QUEST_SPACING;
-                     posY += this.EventQuestDivider_mc.Sizer_mc.height + QUEST_SPACING;
-                     showDivider = true;
+                     this.EventQuestDivider_mc.y = _loc4_ + QUEST_SPACING;
+                     _loc4_ += this.EventQuestDivider_mc.Sizer_mc.height + QUEST_SPACING;
+                     _loc2_ = true;
                   }
-                  eventSection = false;
+                  _loc3_ = false;
                }
-               questClip.setYPos(posY,aAnimate && !questClip.isNew);
-               posY = posY + questClip.fullHeight + QUEST_SPACING;
-               questClip.isNew = false;
+               _loc7_.setYPos(_loc4_,param1 && !_loc7_.isNew);
+               _loc4_ = _loc4_ + _loc7_.fullHeight + QUEST_SPACING;
+               _loc7_.isNew = false;
             }
+            _loc6_++;
          }
-         this.eventQuestDividerVisible(showDivider);
+         this.eventQuestDividerVisible(_loc2_);
       }
       
-      private function addTimer(aTime:Number, aUseCountdownTimer:Boolean) : *
+      private function addTimer(param1:Number, param2:Boolean) : *
       {
-         if(aTime > 0 && aUseCountdownTimer || !aUseCountdownTimer)
+         if(param1 > 0 && param2 || !param2)
          {
             if(!this.m_HasTimers)
             {
@@ -304,96 +282,92 @@ package
          }
       }
       
-      private function initializeObjective(aObjectiveData:Object, aHUDObjective:HUDQuestTrackerObjective) : void
+      private function initializeObjective(param1:Object, param2:HUDQuestTrackerObjective) : void
       {
-         aHUDObjective.title = aObjectiveData.title;
-         aHUDObjective.state = aObjectiveData.state;
-         aHUDObjective.isOptional = aObjectiveData.isOptional;
-         aHUDObjective.objectiveID = aObjectiveData.objectiveId;
-         aHUDObjective.questID = aObjectiveData.questId;
-         aHUDObjective.isOrObjective = aObjectiveData.isOrObjective;
-         aHUDObjective.isOffMap = aObjectiveData.isOffMap;
-         aHUDObjective.useProvider = false;
-         aHUDObjective.useCountdownTimer = aObjectiveData.timer.count_down;
-         aHUDObjective.isTimerPaused = aObjectiveData.timer.is_paused;
-         aHUDObjective.progress = aObjectiveData.progress;
-         aHUDObjective.alertMessage = aObjectiveData.announce;
-         aHUDObjective.alertState = aObjectiveData.announceState;
-         aHUDObjective.contextQuestID = aObjectiveData.contextQuestID;
-         aHUDObjective.meterType = aObjectiveData.isTwoWayProgressMeter ? HUDQuestTrackerObjective.METER_TYPE_TWO_WAY : HUDQuestTrackerObjective.METER_TYPE_DEFAULT;
-         aHUDObjective.isProximityTracker = aObjectiveData.isProximityTracker;
-         if(!aHUDObjective.isProximityTracker)
+         param2.title = param1.title;
+         param2.state = param1.state;
+         param2.isOptional = param1.isOptional;
+         param2.objectiveID = param1.objectiveId;
+         param2.questID = param1.questId;
+         param2.isOrObjective = param1.isOrObjective;
+         param2.isOffMap = param1.isOffMap;
+         param2.useCountdownTimer = param1.timer.count_down;
+         param2.isTimerPaused = param1.timer.is_paused;
+         param2.progress = param1.progress;
+         param2.alertMessage = param1.announce;
+         param2.alertState = param1.announceState;
+         param2.contextQuestID = param1.contextQuestID;
+         param2.meterType = param1.isTwoWayProgressMeter ? HUDQuestTrackerObjective.METER_TYPE_TWO_WAY : HUDQuestTrackerObjective.METER_TYPE_DEFAULT;
+         param2.isProximityTracker = param1.isProximityTracker;
+         if(!param2.isProximityTracker)
          {
-            aHUDObjective.progress = aObjectiveData.progress;
+            param2.progress = param1.progress;
          }
-         if(aHUDObjective.m_TimestampLow != aObjectiveData.timer.timestamp_low || aHUDObjective.m_TimestampHigh != aObjectiveData.timer.timestamp_high)
+         if(param2.m_TimestampLow != param1.timer.timestamp_low || param2.m_TimestampHigh != param1.timer.timestamp_high)
          {
-            aHUDObjective.timer = aObjectiveData.timer.total_time;
+            param2.timer = param1.timer.total_time;
          }
-         aHUDObjective.m_TimestampLow = aObjectiveData.timer.timestamp_low;
-         aHUDObjective.m_TimestampHigh = aObjectiveData.timer.timestamp_high;
-         if(!aHUDObjective.isTimerPaused)
+         param2.m_TimestampLow = param1.timer.timestamp_low;
+         param2.m_TimestampHigh = param1.timer.timestamp_high;
+         if(!param2.isTimerPaused)
          {
-            this.addTimer(aHUDObjective.timer,aHUDObjective.useCountdownTimer);
+            this.addTimer(param2.timer,param2.useCountdownTimer);
          }
-         if(aHUDObjective.isOrObjective)
+         if(param2.isOrObjective)
          {
-            aHUDObjective.title = "$$QUEST_TRACKER_OBJECTIVE_OR_PREFIX " + aHUDObjective.title;
+            param2.title = "$$QUEST_TRACKER_OBJECTIVE_OR_PREFIX " + param2.title;
          }
-         aHUDObjective.isMergedLeaderObjective = aObjectiveData.isMergedLeaderObj;
-         aHUDObjective.ProcessTitleUpdates();
-         aHUDObjective.stateUpdate();
+         param2.isMergedLeaderObjective = param1.isMergedLeaderObj;
+         param2.ProcessTitleUpdates();
+         param2.stateUpdate();
       }
       
-      private function initializeQuest(aQuestData:Object, aQuestEntry:HUDQuestTrackerEntry, aInitObjectives:Boolean) : void
+      private function initializeQuest(param1:Object, param2:HUDQuestTrackerEntry, param3:Boolean) : void
       {
-         var objectiveData:Object = null;
-         var objectiveKey:* = undefined;
-         var newObjective:HUDQuestTrackerObjective = null;
-         aQuestEntry.title = aQuestData.title;
-         aQuestEntry.questID = aQuestData.questId;
-         aQuestEntry.state = aQuestData.state;
-         aQuestEntry.isEvent = aQuestData.displayType == GlobalFunc.QUEST_DISPLAY_TYPE_EVENT;
-         aQuestEntry.questDisplayType = aQuestData.displayType;
-         aQuestEntry.isDisplayedToTeam = aQuestData.isDisplayedToTeam;
-         aQuestEntry.isShareable = aQuestData.isShareable;
-         aQuestEntry.useProvider = false;
-         aQuestEntry.useCountdownTimer = aQuestData.startTime.count_down;
-         aQuestEntry.isTimerPaused = aQuestData.startTime.is_paused;
-         if(aQuestEntry.m_TimestampLow != aQuestData.startTime.timestamp_low || aQuestEntry.m_TimestampHigh != aQuestData.startTime.timestamp_high)
+         var _loc4_:Object = null;
+         var _loc5_:* = undefined;
+         var _loc6_:HUDQuestTrackerObjective = null;
+         param2.questID = param1.questId;
+         param2.title = param1.title;
+         param2.questDisplayType = param1.displayType;
+         param2.questTargetStyle = param1.targetStyle;
+         param2.useCountdownTimer = param1.startTime.count_down;
+         param2.isTimerPaused = param1.startTime.is_paused;
+         param2.isEvent = param1.displayType == GlobalFunc.QUEST_DISPLAY_TYPE_EVENT;
+         if(param2.m_TimestampLow != param1.startTime.timestamp_low || param2.m_TimestampHigh != param1.startTime.timestamp_high)
          {
-            aQuestEntry.timer = aQuestData.startTime.total_time;
+            param2.timer = param1.startTime.total_time;
          }
-         aQuestEntry.m_TimestampLow = aQuestData.startTime.timestamp_low;
-         aQuestEntry.m_TimestampHigh = aQuestData.startTime.timestamp_high;
-         if(!aQuestEntry.isTimerPaused)
+         param2.m_TimestampLow = param1.startTime.timestamp_low;
+         param2.m_TimestampHigh = param1.startTime.timestamp_high;
+         if(!param2.isTimerPaused)
          {
-            this.addTimer(aQuestEntry.timer,aQuestEntry.useCountdownTimer);
+            this.addTimer(param2.timer,param2.useCountdownTimer);
          }
-         if(aInitObjectives)
+         if(param3)
          {
-            for(objectiveKey in aQuestData.objectives)
+            for(_loc5_ in param1.objectives)
             {
-               newObjective = new HUDQuestTrackerObjective();
-               objectiveData = aQuestData.objectives[objectiveKey];
-               aQuestEntry.addObjective(newObjective);
-               this.initializeObjective(objectiveData,newObjective);
-               newObjective.displayIndex = objectiveKey;
-               newObjective.stateUpdate();
+               _loc6_ = new HUDQuestTrackerObjective();
+               _loc4_ = param1.objectives[_loc5_];
+               param2.addObjective(_loc6_);
+               this.initializeObjective(_loc4_,_loc6_);
+               _loc6_.displayIndex = _loc5_;
+               _loc6_.stateUpdate();
             }
-            aQuestEntry.arrangeObjectivesNoSort();
+            param2.arrangeObjectivesNoSort();
          }
       }
       
-      private function isValidHUDMode(aHUDMode:String) : Boolean
+      private function isValidHUDMode(param1:String) : Boolean
       {
-         return this.m_ValidHudModes.indexOf(aHUDMode) != -1;
+         return this.m_ValidHudModes.indexOf(param1) != -1;
       }
       
-      private function onHUDModeUpdate(arEvent:FromClientDataEvent) : void
+      private function onHUDModeUpdate(param1:FromClientDataEvent) : void
       {
-         this.m_IsValidHudMode = this.isValidHUDMode(arEvent.data.hudMode);
-         if(arEvent.data.hudMode == HUDModes.ALL)
+         this.m_IsValidHudMode = this.isValidHUDMode(param1.data.hudMode);
+         if(param1.data.hudMode == HUDModes.ALL)
          {
             this.setDisplayed(true);
          }
@@ -403,15 +377,16 @@ package
          }
       }
       
-      private function onMenuStackChange(arEvent:FromClientDataEvent) : void
+      private function onMenuStackChange(param1:FromClientDataEvent) : void
       {
-         var i:* = undefined;
-         var invalidMenuFound:Boolean = false;
-         if(arEvent.data.menuStackA.length > 0)
+         var _loc3_:* = undefined;
+         var _loc2_:Boolean = false;
+         if(param1.data.menuStackA.length > 0)
          {
-            for(i = 0; i < arEvent.data.menuStackA.length; i++)
+            _loc3_ = 0;
+            while(_loc3_ < param1.data.menuStackA.length)
             {
-               switch(arEvent.data.menuStackA[i].menuName)
+               switch(param1.data.menuStackA[_loc3_].menuName)
                {
                   case "PerksMenu":
                   case "WorkshopMenu":
@@ -420,10 +395,11 @@ package
                   case "ContainerMenu":
                   case "MapMenu":
                   case "NewPlayerLoadoutsMenu":
-                     invalidMenuFound = true;
+                     _loc2_ = true;
                }
+               _loc3_++;
             }
-            if(invalidMenuFound)
+            if(_loc2_)
             {
                this.setDisplayed(false);
             }
@@ -434,21 +410,20 @@ package
          }
       }
       
-      private function onQuestTrackerData(arEvent:FromClientDataEvent) : void
+      private function onQuestTrackerData(param1:FromClientDataEvent) : void
       {
-         if(Boolean(arEvent) && Boolean(arEvent.data))
+         if(Boolean(param1) && Boolean(param1.data))
          {
-            this.isActive = arEvent.data.active;
-            if(this.isActive && Boolean(arEvent.data.quests))
+            if(param1.data.quests)
             {
                if(!this.m_Initialized)
                {
-                  this.initializeQuestTracker(arEvent.data.quests);
+                  this.initializeQuestTracker(param1.data.quests);
                   this.m_Initialized = true;
                }
                else if(!this.m_BusyAnimating)
                {
-                  this.updateQuestTracker(arEvent.data.quests);
+                  this.updateQuestTracker(param1.data.quests);
                }
                else
                {
@@ -458,80 +433,84 @@ package
          }
       }
       
-      private function onUpdateTimers(aEvent:Event) : void
+      private function onUpdateTimers(param1:Event) : void
       {
-         var timerCount:uint = 0;
-         var deltaTime:Number = NaN;
-         var quest:HUDQuestTrackerEntry = null;
-         var i:uint = 0;
-         var newFrameTime:Number = new Date().getTime() / 1000;
-         if(newFrameTime - this.m_PreviousTime >= 1)
+         var _loc3_:uint = 0;
+         var _loc4_:Number = NaN;
+         var _loc5_:HUDQuestTrackerEntry = null;
+         var _loc6_:uint = 0;
+         var _loc2_:Number = new Date().getTime() / 1000;
+         if(_loc2_ - this.m_PreviousTime >= 1)
          {
-            timerCount = 0;
-            deltaTime = newFrameTime - this.m_PreviousTime;
+            _loc3_ = 0;
+            _loc4_ = _loc2_ - this.m_PreviousTime;
             if(this.m_HasTimers)
             {
-               for each(quest in this.m_DisplayedQuests)
+               for each(_loc5_ in this.m_DisplayedQuests)
                {
-                  if(!quest.isTimerPaused)
+                  if(!_loc5_.isTimerPaused)
                   {
-                     if(quest.timer > 0 && quest.useCountdownTimer)
+                     if(_loc5_.timer > 0 && _loc5_.useCountdownTimer)
                      {
-                        timerCount++;
-                        quest.timer -= deltaTime;
+                        _loc3_++;
+                        _loc5_.timer -= _loc4_;
                      }
-                     else if(!quest.useCountdownTimer)
+                     else if(!_loc5_.useCountdownTimer)
                      {
-                        timerCount++;
-                        quest.timer += deltaTime;
+                        _loc3_++;
+                        _loc5_.timer += _loc4_;
                      }
                   }
-                  for(i = 0; i < quest.objectives.length; i++)
+                  _loc6_ = 0;
+                  while(_loc6_ < _loc5_.objectives.length)
                   {
-                     if(!quest.objectives[i].isTimerPaused)
+                     if(!_loc5_.objectives[_loc6_].isTimerPaused)
                      {
-                        if(quest.objectives[i].timer > 0 && quest.objectives[i].useCountdownTimer)
+                        if(_loc5_.objectives[_loc6_].timer > 0 && _loc5_.objectives[_loc6_].useCountdownTimer)
                         {
-                           timerCount++;
-                           quest.objectives[i].timer -= deltaTime;
-                           quest.objectives[i].ProcessTitleUpdates();
+                           _loc3_++;
+                           _loc5_.objectives[_loc6_].timer -= _loc4_;
+                           _loc5_.objectives[_loc6_].ProcessTitleUpdates();
                         }
-                        else if(!quest.objectives[i].useCountdownTimer)
+                        else if(!_loc5_.objectives[_loc6_].useCountdownTimer)
                         {
-                           timerCount++;
-                           quest.objectives[i].timer += deltaTime;
-                           quest.objectives[i].ProcessTitleUpdates();
+                           _loc3_++;
+                           _loc5_.objectives[_loc6_].timer += _loc4_;
+                           _loc5_.objectives[_loc6_].ProcessTitleUpdates();
                         }
                      }
+                     _loc6_++;
                   }
                }
             }
-            if(timerCount == 0)
+            if(_loc3_ == 0)
             {
                removeEventListener(Event.ENTER_FRAME,this.onUpdateTimers);
                this.m_HasTimers = false;
             }
-            this.m_PreviousTime = newFrameTime;
+            this.m_PreviousTime = _loc2_;
          }
       }
       
       private function onRemoveTimeout() : void
       {
-         var removeData:RemoveObjectiveData = null;
-         var questEntry:HUDQuestTrackerEntry = null;
-         var i:uint = 0;
+         var _loc1_:RemoveObjectiveData = null;
+         var _loc2_:HUDQuestTrackerEntry = null;
+         var _loc3_:uint = 0;
          while(this.m_ObjectivesToRemove.length > 0)
          {
-            removeData = this.m_ObjectivesToRemove.pop();
-            questEntry = removeData.owningQuest;
-            if(Boolean(removeData) && Boolean(questEntry))
+            _loc1_ = this.m_ObjectivesToRemove.pop();
+            _loc2_ = _loc1_.owningQuest;
+            if(Boolean(_loc1_) && Boolean(_loc2_))
             {
-               questEntry.deleteObjective(removeData.objectiveToRemove);
-               questEntry.arrangeObjectivesNoSort(true);
+               _loc2_.deleteObjective(_loc1_.objectiveToRemove);
+               _loc2_.arrangeObjectivesNoSort(true);
             }
-            for(i = 0; i < questEntry.objectives.length; i++)
+            _loc3_ = 0;
+            while(_loc3_ < _loc2_.objectives.length)
             {
-               questEntry.objectives[i].displayIndex = i;
+               _loc2_.objectives[_loc3_].displayIndex = _loc3_;
+               _loc3_++;
             }
          }
          while(this.m_QuestsToRemove.length > 0)

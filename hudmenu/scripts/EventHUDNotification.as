@@ -3,7 +3,7 @@ package
    import flash.display.MovieClip;
    import scaleform.gfx.TextFieldEx;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol845")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol876")]
    public class EventHUDNotification extends MovieClip
    {
       
@@ -30,47 +30,47 @@ package
          TextFieldEx.setTextAutoSize(this.STWEventType_mc.ENDynamicText_tf,TextFieldEx.TEXTAUTOSZ_SHRINK);
       }
       
-      public function isEventNotification(aText:String) : Boolean
+      public function isEventNotification(param1:String) : Boolean
       {
-         return aText.indexOf(EVENT_STW_COMBAT_TAG) != -1 || aText.indexOf(EVENT_STW_TWIST_TAG) != -1 || aText.indexOf(EVENT_STW_BOSS_TAG) != -1 || aText.indexOf(EVENT_STW_COMPLETE_TAG) != -1 || aText.indexOf(EVENT_STW_FREEBIE_TAG) != -1;
+         return param1.indexOf(EVENT_STW_COMBAT_TAG) != -1 || param1.indexOf(EVENT_STW_TWIST_TAG) != -1 || param1.indexOf(EVENT_STW_BOSS_TAG) != -1 || param1.indexOf(EVENT_STW_COMPLETE_TAG) != -1 || param1.indexOf(EVENT_STW_FREEBIE_TAG) != -1;
       }
       
-      public function setData(aEvent:Object) : void
+      public function setData(param1:Object) : void
       {
-         var markupRemovedCombatText:String = null;
-         var markupRemovedTwistText:String = null;
-         var markupRemovedBossText:String = null;
-         var markupRemovedCompleteText:String = null;
-         var markupRemovedFreebieText:String = null;
-         if(aEvent.messageText.indexOf(EVENT_STW_COMBAT_TAG) != -1)
+         var _loc2_:String = null;
+         var _loc3_:String = null;
+         var _loc4_:String = null;
+         var _loc5_:String = null;
+         var _loc6_:String = null;
+         if(param1.messageText.indexOf(EVENT_STW_COMBAT_TAG) != -1)
          {
             this.STWEventType_mc.gotoAndStop("STW_Combat");
-            markupRemovedCombatText = aEvent.messageText.replace(EVENT_STW_COMBAT_TAG,"");
-            this.STWEventType_mc.ENDynamicText_tf.text = markupRemovedCombatText;
+            _loc2_ = param1.messageText.replace(EVENT_STW_COMBAT_TAG,"");
+            this.STWEventType_mc.ENDynamicText_tf.text = _loc2_;
          }
-         else if(aEvent.messageText.indexOf(EVENT_STW_TWIST_TAG) != -1)
+         else if(param1.messageText.indexOf(EVENT_STW_TWIST_TAG) != -1)
          {
             this.STWEventType_mc.gotoAndStop("STW_Twist");
-            markupRemovedTwistText = aEvent.messageText.replace(EVENT_STW_TWIST_TAG,"");
-            this.STWEventType_mc.ENDynamicText_tf.text = markupRemovedTwistText;
+            _loc3_ = param1.messageText.replace(EVENT_STW_TWIST_TAG,"");
+            this.STWEventType_mc.ENDynamicText_tf.text = _loc3_;
          }
-         else if(aEvent.messageText.indexOf(EVENT_STW_BOSS_TAG) != -1)
+         else if(param1.messageText.indexOf(EVENT_STW_BOSS_TAG) != -1)
          {
             this.STWEventType_mc.gotoAndStop("STW_Boss");
-            markupRemovedBossText = aEvent.messageText.replace(EVENT_STW_BOSS_TAG,"");
-            this.STWEventType_mc.ENDynamicText_tf.text = markupRemovedBossText;
+            _loc4_ = param1.messageText.replace(EVENT_STW_BOSS_TAG,"");
+            this.STWEventType_mc.ENDynamicText_tf.text = _loc4_;
          }
-         else if(aEvent.messageText.indexOf(EVENT_STW_COMPLETE_TAG) != -1)
+         else if(param1.messageText.indexOf(EVENT_STW_COMPLETE_TAG) != -1)
          {
             this.STWEventType_mc.gotoAndStop("STW_Complete");
-            markupRemovedCompleteText = aEvent.messageText.replace(EVENT_STW_COMPLETE_TAG,"");
-            this.STWEventType_mc.ENDynamicText_tf.text = markupRemovedCompleteText;
+            _loc5_ = param1.messageText.replace(EVENT_STW_COMPLETE_TAG,"");
+            this.STWEventType_mc.ENDynamicText_tf.text = _loc5_;
          }
-         else if(aEvent.messageText.indexOf(EVENT_STW_FREEBIE_TAG) != -1)
+         else if(param1.messageText.indexOf(EVENT_STW_FREEBIE_TAG) != -1)
          {
             this.STWEventType_mc.gotoAndStop("STW_Freebie");
-            markupRemovedFreebieText = aEvent.messageText.replace(EVENT_STW_FREEBIE_TAG,"");
-            this.STWEventType_mc.ENDynamicText_tf.text = markupRemovedFreebieText;
+            _loc6_ = param1.messageText.replace(EVENT_STW_FREEBIE_TAG,"");
+            this.STWEventType_mc.ENDynamicText_tf.text = _loc6_;
          }
       }
       

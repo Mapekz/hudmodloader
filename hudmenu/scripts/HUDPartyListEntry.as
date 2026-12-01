@@ -3,7 +3,7 @@ package
    import flash.display.MovieClip;
    import flash.text.TextField;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol166")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol168")]
    public dynamic class HUDPartyListEntry extends MovieClip
    {
       

@@ -17,7 +17,7 @@ package
    import flash.text.TextField;
    import scaleform.gfx.TextFieldEx;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol1017")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol1048")]
    public dynamic class HUDTeamWidget extends BSUIComponent
    {
       
@@ -87,28 +87,28 @@ package
          return _inPowerArmor;
       }
       
-      public static function set inPA(aBool:Boolean) : void
+      public static function set inPA(param1:Boolean) : void
       {
-         _inPowerArmor = aBool;
+         _inPowerArmor = param1;
       }
       
       override public function onAddedToStage() : void
       {
-         BSUIDataManager.Subscribe("PartyMenuList",function(arEvent:FromClientDataEvent):*
+         BSUIDataManager.Subscribe("PartyMenuList",function(param1:FromClientDataEvent):*
          {
-            m_TeamType = arEvent.data.teamType;
-            partyListData = arEvent.data.members.concat();
+            m_TeamType = param1.data.teamType;
+            partyListData = param1.data.members.concat();
             partyListData.sortOn("isLocalPlayer");
-            var len:uint = uint(partyListData.length);
+            var _loc2_:uint = uint(partyListData.length);
             partyListMenuData.splice(0);
-            var i:uint = 0;
-            while(i < TEAM_MAX_PLAYERS && i < len)
+            var _loc3_:uint = 0;
+            while(_loc3_ < TEAM_MAX_PLAYERS && _loc3_ < _loc2_)
             {
-               if(Boolean(partyListData[i] != null && partyListData[i].isVisible) && Boolean(partyListData[i].avatarId != "IconAddFriend") && Boolean(partyListData[i].isOnServer))
+               if(Boolean(partyListData[_loc3_] != null && partyListData[_loc3_].isVisible) && Boolean(partyListData[_loc3_].avatarId != "IconAddFriend") && Boolean(partyListData[_loc3_].isOnServer))
                {
-                  partyListMenuData.push(partyListData[i]);
+                  partyListMenuData.push(partyListData[_loc3_]);
                }
-               i++;
+               _loc3_++;
             }
             PartyList.List_mc.MenuListData = partyListMenuData;
             PartyList.addEventListener(PublicTeamsBondMeter.EVENT_BOND_METER_COMPLETE,onBondComplete);
@@ -116,13 +116,13 @@ package
             PublicTeamsBondMeter.LAST_BOND_UPDATE_TIME = new Date().getTime() / 1000;
             SetIsDirty();
          });
-         BSUIDataManager.Subscribe("HUDModeData",function(arEvent:FromClientDataEvent):*
+         BSUIDataManager.Subscribe("HUDModeData",function(param1:FromClientDataEvent):*
          {
-            m_HudMode = arEvent.data.hudMode;
+            m_HudMode = param1.data.hudMode;
             PartyListEntry.PipBoyHUDMode = m_HudMode == HUDModes.PIPBOY;
             SetIsDirty();
          });
-         BSUIDataManager.Subscribe("MenuStackData",function(arEvent:FromClientDataEvent):*
+         BSUIDataManager.Subscribe("MenuStackData",function(param1:FromClientDataEvent):*
          {
             SetIsDirty();
          });
@@ -130,65 +130,69 @@ package
       
       override public function redrawUIComponent() : void
       {
-         var partyListClip:BSScrollingListEntry = null;
-         var clipHeight:* = undefined;
-         var clip:PartyListEntry = null;
-         var it:uint = 0;
-         var entryClip:PartyListEntry = null;
+         var _loc6_:BSScrollingListEntry = null;
+         var _loc7_:* = undefined;
+         var _loc8_:PartyListEntry = null;
+         var _loc9_:uint = 0;
+         var _loc10_:PartyListEntry = null;
          this.PartyList.visible = this.determinePartyListVisibility();
-         var fadeOut:Boolean = this.m_HudMode == HUDModes.CONTAINER_MODE || this.m_HudMode == HUDModes.WORKSHOP_MODE || this.m_HudMode == HUDModes.WORKSHOP_NO_CROSSHAIR_MODE || this.m_HudMode == HUDModes.PIPBOY || this.m_HudMode == HUDModes.TERMINAL_MODE;
-         this.PartyList.alpha = fadeOut ? 0.5 : 1;
-         this.PTPartyListHeader_mc.alpha = fadeOut ? 0.5 : 1;
-         var partyListLen:uint = uint(this.partyListMenuData.length);
+         var _loc1_:Boolean = this.m_HudMode == HUDModes.CONTAINER_MODE || this.m_HudMode == HUDModes.WORKSHOP_MODE || this.m_HudMode == HUDModes.WORKSHOP_NO_CROSSHAIR_MODE || this.m_HudMode == HUDModes.PIPBOY || this.m_HudMode == HUDModes.TERMINAL_MODE;
+         this.PartyList.alpha = _loc1_ ? 0.5 : 1;
+         this.PTPartyListHeader_mc.alpha = _loc1_ ? 0.5 : 1;
+         var _loc2_:uint = uint(this.partyListMenuData.length);
          this.UpdatePublicTeamsHeader();
-         if(partyListLen > 0)
+         if(_loc2_ > 0)
          {
-            partyListClip = this.PartyList.List_mc.GetClipByIndex(0);
-            clipHeight = partyListClip.Sizer_mc ? partyListClip.Sizer_mc.height : partyListClip.height;
-            this.AreaVoiceList_mc.y = this.m_AreaVoiceListBaseY - this.PTPartyListHeader_mc.height - clipHeight * partyListLen - AREA_VOICE_LIST_OFFSET;
+            _loc6_ = this.PartyList.List_mc.GetClipByIndex(0);
+            _loc7_ = _loc6_.Sizer_mc ? _loc6_.Sizer_mc.height : _loc6_.height;
+            this.AreaVoiceList_mc.y = this.m_AreaVoiceListBaseY - this.PTPartyListHeader_mc.height - _loc7_ * _loc2_ - AREA_VOICE_LIST_OFFSET;
          }
          else
          {
             this.AreaVoiceList_mc.y = this.m_AreaVoiceListBaseY;
          }
-         var animatingExpFlareCount:uint = 0;
-         var expFlareCountToShow:uint = 0;
-         for(var i:uint = 0; i < TEAM_MAX_PLAYERS; i++)
+         var _loc3_:uint = 0;
+         var _loc4_:uint = 0;
+         var _loc5_:uint = 0;
+         while(_loc5_ < TEAM_MAX_PLAYERS)
          {
-            clip = this.PartyList.List_mc.GetClipByIndex(i) as PartyListEntry;
-            if(Boolean(clip && clip.BondMeter_mc) && Boolean(!clip.visible) && clip.BondMeter_mc.bondMeterState == PublicTeamsBondMeter.BOND_METER_FILLING)
+            _loc8_ = this.PartyList.List_mc.GetClipByIndex(_loc5_) as PartyListEntry;
+            if(Boolean((_loc8_) && _loc8_.BondMeter_mc) && Boolean(!_loc8_.visible) && _loc8_.BondMeter_mc.bondMeterState == PublicTeamsBondMeter.BOND_METER_FILLING)
             {
-               clip.BondMeter_mc.bondMeterState = PublicTeamsBondMeter.BOND_METER_OFF;
+               _loc8_.BondMeter_mc.bondMeterState = PublicTeamsBondMeter.BOND_METER_OFF;
             }
-            if(Boolean(clip) && (!clip.visible || !this.PartyList.visible))
+            if(Boolean(_loc8_) && (!_loc8_.visible || !this.PartyList.visible))
             {
-               clip.showExpeditionFlare = false;
+               _loc8_.showExpeditionFlare = false;
             }
-            if(Boolean(clip) && Boolean(clip.visible))
+            if(Boolean(_loc8_) && Boolean(_loc8_.visible))
             {
-               if(clip.isExpFlareAnimating)
+               if(_loc8_.isExpFlareAnimating)
                {
-                  animatingExpFlareCount++;
+                  _loc3_++;
                }
-               else if(clip.showExpeditionFlare)
+               else if(_loc8_.showExpeditionFlare)
                {
-                  expFlareCountToShow++;
+                  _loc4_++;
                }
             }
+            _loc5_++;
          }
-         if(animatingExpFlareCount == 0 && expFlareCountToShow > 0)
+         if(_loc3_ == 0 && _loc4_ > 0)
          {
-            for(it = 0; it < TEAM_MAX_PLAYERS; it++)
+            _loc9_ = 0;
+            while(_loc9_ < TEAM_MAX_PLAYERS)
             {
-               entryClip = this.PartyList.List_mc.GetClipByIndex(it) as PartyListEntry;
-               if(Boolean(entryClip) && Boolean(entryClip.visible) && entryClip.showExpeditionFlare)
+               _loc10_ = this.PartyList.List_mc.GetClipByIndex(_loc9_) as PartyListEntry;
+               if((Boolean(_loc10_)) && Boolean(_loc10_.visible) && _loc10_.showExpeditionFlare)
                {
-                  entryClip.animateExpFlare();
+                  _loc10_.animateExpFlare();
                }
+               _loc9_++;
             }
             GlobalFunc.PlayMenuSound("UIXpdHudFlair");
          }
-         if(Boolean(this.PartyList.visible) && (animatingExpFlareCount > 0 || expFlareCountToShow > 0))
+         if(Boolean(this.PartyList.visible) && (_loc3_ > 0 || _loc4_ > 0))
          {
             stage.addEventListener(EVENT_EXP_FLARE_ANIM_COMPLETE,this.onEmbarkAnimComplete);
          }
@@ -200,16 +204,16 @@ package
       
       private function determinePartyListVisibility() : Boolean
       {
-         var menuStackData:UIDataFromClient = null;
-         var loadingMenuFound:Boolean = false;
-         var menuStackA:Array = null;
-         var i:int = 0;
-         var shouldShowPartyList:Boolean = true;
+         var _loc2_:UIDataFromClient = null;
+         var _loc3_:Boolean = false;
+         var _loc4_:Array = null;
+         var _loc5_:int = 0;
+         var _loc1_:Boolean = true;
          if(this.partyListMenuData.length == 0)
          {
-            shouldShowPartyList = false;
+            _loc1_ = false;
          }
-         if(shouldShowPartyList)
+         if(_loc1_)
          {
             switch(this.m_HudMode)
             {
@@ -222,67 +226,70 @@ package
                case HUDModes.WORKSHOP_MODE:
                case HUDModes.WORKSHOP_NO_CROSSHAIR_MODE:
                case HUDModes.EXAMINE_CONFIRM_MODE:
-                  shouldShowPartyList = false;
+                  _loc1_ = false;
             }
          }
-         if(shouldShowPartyList)
+         if(_loc1_)
          {
-            menuStackData = BSUIDataManager.GetDataFromClient("MenuStackData");
-            if(Boolean(menuStackData) && Boolean(menuStackData.data) && Boolean(menuStackData.data.menuStackA))
+            _loc2_ = BSUIDataManager.GetDataFromClient("MenuStackData");
+            if(Boolean(_loc2_) && Boolean(_loc2_.data) && Boolean(_loc2_.data.menuStackA))
             {
-               loadingMenuFound = false;
-               for(menuStackA = menuStackData.data.menuStackA; i < menuStackA.length; )
+               _loc3_ = false;
+               _loc4_ = _loc2_.data.menuStackA;
+               while(_loc5_ < _loc4_.length)
                {
-                  if(menuStackA[i].menuName == "ExamineMenu" || menuStackA[i].menuName == "MapMenu")
+                  if(_loc4_[_loc5_].menuName == "ExamineMenu" || _loc4_[_loc5_].menuName == "MapMenu")
                   {
-                     shouldShowPartyList = false;
+                     _loc1_ = false;
                   }
-                  else if(menuStackA[i].menuName == "LoadingMenu")
+                  else if(_loc4_[_loc5_].menuName == "LoadingMenu")
                   {
-                     loadingMenuFound = true;
+                     _loc3_ = true;
                   }
-                  i++;
+                  _loc5_++;
                }
-               if(!loadingMenuFound && this.m_LoadingMenuOpen)
+               if(!_loc3_ && this.m_LoadingMenuOpen)
                {
                   this.PartyList.SetIsDirty();
                }
-               this.m_LoadingMenuOpen = loadingMenuFound;
+               this.m_LoadingMenuOpen = _loc3_;
             }
          }
-         return shouldShowPartyList;
+         return _loc1_;
       }
       
       private function UpdatePublicTeamsHeader() : void
       {
-         var teamType:uint = 0;
-         var typeString:String = null;
-         var numOfBonds:int = 0;
-         var numOfEntries:int = 0;
-         var i:int = 0;
-         var entry:PartyListEntry = null;
+         var _loc1_:uint = 0;
+         var _loc2_:String = null;
+         var _loc3_:int = 0;
+         var _loc4_:int = 0;
+         var _loc5_:int = 0;
+         var _loc6_:PartyListEntry = null;
          if(PublicTeamsShared.IsValidPublicTeamType(this.m_TeamType) && Boolean(this.PartyList.visible))
          {
-            teamType = this.m_TeamType;
-            typeString = PublicTeamsShared.DecideTeamTypeString(teamType);
-            this.TeamType_tf.text = GlobalFunc.LocalizeFormattedString("{1} {2}","$PT" + typeString,"$TEAM");
-            this.PTHUDIcon_mc.setIconType(teamType);
+            _loc1_ = this.m_TeamType;
+            _loc2_ = PublicTeamsShared.DecideTeamTypeString(_loc1_);
+            this.TeamType_tf.text = GlobalFunc.LocalizeFormattedString("{1} {2}","$PT" + _loc2_,"$TEAM");
+            this.PTHUDIcon_mc.setIconType(_loc1_);
             this.PTHUDIcon_mc.x = this.PTPartyHeaderTeamType_mc.x + this.TeamType_tf.textWidth + PUBLIC_TEAMS_ICON_OFFSET;
-            numOfBonds = 0;
-            numOfEntries = int(this.PartyList.List_mc.entryList.length);
-            for(i = 0; i < numOfEntries; i++)
+            _loc3_ = 0;
+            _loc4_ = int(this.PartyList.List_mc.entryList.length);
+            _loc5_ = 0;
+            while(_loc5_ < _loc4_)
             {
-               entry = this.PartyList.List_mc.GetClipByIndex(i) as PartyListEntry;
-               if(entry.BondMeter_mc.isBonded)
+               _loc6_ = this.PartyList.List_mc.GetClipByIndex(_loc5_) as PartyListEntry;
+               if(_loc6_.BondMeter_mc.isBonded)
                {
-                  numOfBonds++;
+                  _loc3_++;
                }
+               _loc5_++;
             }
             this.PTPartyHeaderBonus_mc.visible = true;
-            this.BonusMultiplier_tf.text = "X" + (numOfBonds + 1).toString();
-            if(numOfEntries > 0)
+            this.BonusMultiplier_tf.text = "X" + (_loc3_ + 1).toString();
+            if(_loc4_ > 0)
             {
-               this.PTPartyListHeader_mc.y = this.PartyList.List_mc.GetClipByIndex(numOfEntries - 1).y - this.PTPartyListHeader_mc.height - PUBLIC_TEAMS_HEADER_OFFSET;
+               this.PTPartyListHeader_mc.y = this.PartyList.List_mc.GetClipByIndex(_loc4_ - 1).y - this.PTPartyListHeader_mc.height - PUBLIC_TEAMS_HEADER_OFFSET;
                this.PTPartyListHeader_mc.visible = true;
             }
          }
@@ -292,26 +299,28 @@ package
          }
       }
       
-      private function onBondComplete(aEvent:Event) : void
+      private function onBondComplete(param1:Event) : void
       {
          this.UpdatePublicTeamsHeader();
       }
       
-      public function onEmbarkAnimComplete(aEvent:Event) : void
+      public function onEmbarkAnimComplete(param1:Event) : void
       {
-         var i:uint = 0;
-         var clip:PartyListEntry = null;
+         var _loc2_:uint = 0;
+         var _loc3_:PartyListEntry = null;
          if(this.PartyList.visible)
          {
-            aEvent.stopPropagation();
+            param1.stopPropagation();
             GlobalFunc.PlayMenuSound("UIXpdHudFlair");
-            for(i = 0; i < TEAM_MAX_PLAYERS; i++)
+            _loc2_ = 0;
+            while(_loc2_ < TEAM_MAX_PLAYERS)
             {
-               clip = this.PartyList.List_mc.GetClipByIndex(i) as PartyListEntry;
-               if(Boolean(clip && clip.visible) && Boolean(clip.showExpeditionFlare) && !clip.isExpFlareAnimating)
+               _loc3_ = this.PartyList.List_mc.GetClipByIndex(_loc2_) as PartyListEntry;
+               if(Boolean(_loc3_ && _loc3_.visible) && Boolean(_loc3_.showExpeditionFlare) && !_loc3_.isExpFlareAnimating)
                {
-                  clip.animateExpFlare();
+                  _loc3_.animateExpFlare();
                }
+               _loc2_++;
             }
          }
       }

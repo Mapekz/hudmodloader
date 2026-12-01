@@ -35,40 +35,40 @@ package aze.motion.specials
       
       private var filterClass:Class;
       
-      public function PropertyFilter(target:Object, property:*, value:*, next:EazeSpecial)
+      public function PropertyFilter(param1:Object, param2:*, param3:*, param4:EazeSpecial)
       {
-         var prop:String = null;
-         var val:* = undefined;
-         super(target,property,value,next);
-         this.filterClass = this.resolveFilterClass(property);
-         var disp:DisplayObject = DisplayObject(target);
-         var current:BitmapFilter = PropertyFilter.getCurrentFilter(this.filterClass,disp,false);
-         if(!current)
+         var _loc7_:String = null;
+         var _loc8_:* = undefined;
+         super(param1,param2,param3,param4);
+         this.filterClass = this.resolveFilterClass(param2);
+         var _loc5_:DisplayObject = DisplayObject(param1);
+         var _loc6_:BitmapFilter = PropertyFilter.getCurrentFilter(this.filterClass,_loc5_,false);
+         if(!_loc6_)
          {
             this.isNewFilter = true;
-            current = new this.filterClass();
+            _loc6_ = new this.filterClass();
          }
          this.properties = [];
-         this.fvalue = current.clone();
-         for(prop in value)
+         this.fvalue = _loc6_.clone();
+         for(_loc7_ in param3)
          {
-            val = value[prop];
-            if(prop == "remove")
+            _loc8_ = param3[_loc7_];
+            if(_loc7_ == "remove")
             {
-               this.removeWhenComplete = val;
+               this.removeWhenComplete = _loc8_;
             }
             else
             {
-               if(prop == "color" && !this.isNewFilter)
+               if(_loc7_ == "color" && !this.isNewFilter)
                {
                   this.fColor = {
-                     "r":val >> 16 & 0xFF,
-                     "g":val >> 8 & 0xFF,
-                     "b":val & 0xFF
+                     "r":_loc8_ >> 16 & 0xFF,
+                     "g":_loc8_ >> 8 & 0xFF,
+                     "b":_loc8_ & 0xFF
                   };
                }
-               this.fvalue[prop] = val;
-               this.properties.push(prop);
+               this.fvalue[_loc7_] = _loc8_;
+               this.properties.push(_loc7_);
             }
          }
       }
@@ -83,45 +83,47 @@ package aze.motion.specials
          EazeTween.specialProperties[DropShadowFilter] = PropertyFilter;
       }
       
-      public static function getCurrentFilter(filterClass:Class, disp:DisplayObject, remove:Boolean) : BitmapFilter
+      public static function getCurrentFilter(param1:Class, param2:DisplayObject, param3:Boolean) : BitmapFilter
       {
-         var index:int = 0;
-         var filters:Array = null;
-         var filter:BitmapFilter = null;
-         if(disp.filters)
+         var _loc4_:int = 0;
+         var _loc5_:Array = null;
+         var _loc6_:BitmapFilter = null;
+         if(param2.filters)
          {
-            filters = disp.filters;
-            for(index = 0; index < filters.length; index++)
+            _loc5_ = param2.filters;
+            _loc4_ = 0;
+            while(_loc4_ < _loc5_.length)
             {
-               if(filters[index] is filterClass)
+               if(_loc5_[_loc4_] is param1)
                {
-                  if(remove)
+                  if(param3)
                   {
-                     filter = filters.splice(index,1)[0];
-                     disp.filters = filters;
-                     return filter;
+                     _loc6_ = _loc5_.splice(_loc4_,1)[0];
+                     param2.filters = _loc5_;
+                     return _loc6_;
                   }
-                  return filters[index];
+                  return _loc5_[_loc4_];
                }
+               _loc4_++;
             }
          }
          return null;
       }
       
-      public static function addFilter(disp:DisplayObject, filter:BitmapFilter) : void
+      public static function addFilter(param1:DisplayObject, param2:BitmapFilter) : void
       {
-         var filters:Array = disp.filters || [];
-         filters.push(filter);
-         disp.filters = filters;
+         var _loc3_:Array = param1.filters || [];
+         _loc3_.push(param2);
+         param1.filters = _loc3_;
       }
       
-      private function resolveFilterClass(property:*) : Class
+      private function resolveFilterClass(param1:*) : Class
       {
-         if(property is Class)
+         if(param1 is Class)
          {
-            return property;
+            return param1;
          }
-         switch(property)
+         switch(param1)
          {
             case "blurFilter":
                return BlurFilter;
@@ -134,112 +136,115 @@ package aze.motion.specials
          }
       }
       
-      override public function init(reverse:Boolean) : void
+      override public function init(param1:Boolean) : void
       {
-         var begin:BitmapFilter = null;
-         var end:BitmapFilter = null;
-         var curColor:Object = null;
-         var endColor:Object = null;
-         var val:* = undefined;
-         var prop:String = null;
-         var disp:DisplayObject = DisplayObject(target);
-         var current:BitmapFilter = PropertyFilter.getCurrentFilter(this.filterClass,disp,true);
-         if(!current)
+         var _loc4_:BitmapFilter = null;
+         var _loc5_:BitmapFilter = null;
+         var _loc6_:Object = null;
+         var _loc7_:Object = null;
+         var _loc8_:* = undefined;
+         var _loc10_:String = null;
+         var _loc2_:DisplayObject = DisplayObject(target);
+         var _loc3_:BitmapFilter = PropertyFilter.getCurrentFilter(this.filterClass,_loc2_,true);
+         if(!_loc3_)
          {
-            current = new this.filterClass();
+            _loc3_ = new this.filterClass();
          }
          if(this.fColor)
          {
-            val = current["color"];
-            curColor = {
-               "r":val >> 16 & 0xFF,
-               "g":val >> 8 & 0xFF,
-               "b":val & 0xFF
+            _loc8_ = _loc3_["color"];
+            _loc6_ = {
+               "r":_loc8_ >> 16 & 0xFF,
+               "g":_loc8_ >> 8 & 0xFF,
+               "b":_loc8_ & 0xFF
             };
          }
-         if(reverse)
+         if(param1)
          {
-            begin = this.fvalue;
-            end = current;
+            _loc4_ = this.fvalue;
+            _loc5_ = _loc3_;
             this.startColor = this.fColor;
-            endColor = curColor;
+            _loc7_ = _loc6_;
          }
          else
          {
-            begin = current;
-            end = this.fvalue;
-            this.startColor = curColor;
-            endColor = this.fColor;
+            _loc4_ = _loc3_;
+            _loc5_ = this.fvalue;
+            this.startColor = _loc6_;
+            _loc7_ = this.fColor;
          }
          this.start = {};
          this.delta = {};
-         for(var i:int = 0; i < this.properties.length; i++)
+         var _loc9_:int = 0;
+         for(; _loc9_ < this.properties.length; _loc9_++)
          {
-            prop = this.properties[i];
-            val = this.fvalue[prop];
-            if(val is Boolean)
+            _loc10_ = this.properties[_loc9_];
+            _loc8_ = this.fvalue[_loc10_];
+            if(_loc8_ is Boolean)
             {
-               current[prop] = val;
-               this.properties[i] = null;
+               _loc3_[_loc10_] = _loc8_;
+               this.properties[_loc9_] = null;
             }
             else
             {
                if(this.isNewFilter)
                {
-                  if(prop in fixedProp)
+                  if(_loc10_ in fixedProp)
                   {
-                     current[prop] = val;
-                     this.properties[i] = null;
+                     _loc3_[_loc10_] = _loc8_;
+                     this.properties[_loc9_] = null;
                      continue;
                   }
-                  current[prop] = 0;
+                  _loc3_[_loc10_] = 0;
                }
-               else if(prop == "color" && Boolean(this.fColor))
+               else if(_loc10_ == "color" && Boolean(this.fColor))
                {
                   this.deltaColor = {
-                     "r":endColor.r - this.startColor.r,
-                     "g":endColor.g - this.startColor.g,
-                     "b":endColor.b - this.startColor.b
+                     "r":_loc7_.r - this.startColor.r,
+                     "g":_loc7_.g - this.startColor.g,
+                     "b":_loc7_.b - this.startColor.b
                   };
-                  this.properties[i] = null;
+                  this.properties[_loc9_] = null;
                   continue;
                }
-               this.start[prop] = begin[prop];
-               this.delta[prop] = end[prop] - this.start[prop];
+               this.start[_loc10_] = _loc4_[_loc10_];
+               this.delta[_loc10_] = _loc5_[_loc10_] - this.start[_loc10_];
             }
          }
          this.fvalue = null;
          this.fColor = null;
-         PropertyFilter.addFilter(disp,begin);
+         PropertyFilter.addFilter(_loc2_,_loc4_);
       }
       
-      override public function update(ke:Number, isComplete:Boolean) : void
+      override public function update(param1:Number, param2:Boolean) : void
       {
-         var prop:String = null;
-         var disp:DisplayObject = DisplayObject(target);
-         var current:BitmapFilter = PropertyFilter.getCurrentFilter(this.filterClass,disp,true);
-         if(this.removeWhenComplete && isComplete)
+         var _loc6_:String = null;
+         var _loc3_:DisplayObject = DisplayObject(target);
+         var _loc4_:BitmapFilter = PropertyFilter.getCurrentFilter(this.filterClass,_loc3_,true);
+         if(this.removeWhenComplete && param2)
          {
-            disp.filters = disp.filters;
+            _loc3_.filters = _loc3_.filters;
             return;
          }
-         if(!current)
+         if(!_loc4_)
          {
-            current = new this.filterClass();
+            _loc4_ = new this.filterClass();
          }
-         for(var i:int = 0; i < this.properties.length; i++)
+         var _loc5_:int = 0;
+         while(_loc5_ < this.properties.length)
          {
-            prop = this.properties[i];
-            if(prop)
+            _loc6_ = this.properties[_loc5_];
+            if(_loc6_)
             {
-               current[prop] = this.start[prop] + ke * this.delta[prop];
+               _loc4_[_loc6_] = this.start[_loc6_] + param1 * this.delta[_loc6_];
             }
+            _loc5_++;
          }
          if(this.startColor)
          {
-            current["color"] = this.startColor.r + ke * this.deltaColor.r << 16 | this.startColor.g + ke * this.deltaColor.g << 8 | this.startColor.b + ke * this.deltaColor.b;
+            _loc4_["color"] = this.startColor.r + param1 * this.deltaColor.r << 16 | this.startColor.g + param1 * this.deltaColor.g << 8 | this.startColor.b + param1 * this.deltaColor.b;
          }
-         PropertyFilter.addFilter(disp,current);
+         PropertyFilter.addFilter(_loc3_,_loc4_);
       }
       
       override public function dispose() : void

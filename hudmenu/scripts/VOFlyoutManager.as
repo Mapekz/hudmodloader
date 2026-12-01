@@ -10,7 +10,7 @@ package
    import flash.net.URLRequest;
    import flash.utils.Timer;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol1502")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol1533")]
    public class VOFlyoutManager extends MovieClip
    {
       
@@ -79,17 +79,17 @@ package
          this.m_ActiveFlyoutClip = this.DOVOFlyoutGraphic_mc;
       }
       
-      public function set speakerName(aName:String) : void
+      public function set speakerName(param1:String) : void
       {
          this.m_HideTimer.stop();
          this.m_UnloadTimer.stop();
-         if(!aName)
+         if(!param1)
          {
-            aName = "";
+            param1 = "";
          }
-         if(aName != this.m_SpeakerName)
+         if(param1 != this.m_SpeakerName)
          {
-            this.m_SpeakerName = aName;
+            this.m_SpeakerName = param1;
             if(this.m_SpeakerName == "")
             {
                this.hideVOFlyout();
@@ -107,13 +107,13 @@ package
       
       private function loadPortraits() : *
       {
-         var portraitLoadRequest:URLRequest = null;
+         var _loc1_:URLRequest = null;
          if(this.PortraitLoader == null)
          {
             this.PortraitLoader = new Loader();
-            portraitLoadRequest = new URLRequest(PORTRAIT_PATH);
+            _loc1_ = new URLRequest(PORTRAIT_PATH);
             this.PortraitLoader.contentLoaderInfo.addEventListener(Event.COMPLETE,this.onPortraitLoadComplete);
-            this.PortraitLoader.load(portraitLoadRequest);
+            this.PortraitLoader.load(_loc1_);
          }
       }
       
@@ -133,11 +133,11 @@ package
          this.m_PortraitsLoaded = false;
       }
       
-      private function onPortraitLoadComplete(loadCompleteEvent:Event) : *
+      private function onPortraitLoadComplete(param1:Event) : *
       {
          if(this.PortraitLoader != null)
          {
-            this.m_Portraits = loadCompleteEvent.currentTarget.content;
+            this.m_Portraits = param1.currentTarget.content;
             this.m_Portraits.x = PORTRAIT_X;
             this.m_Portraits.y = PORTRAIT_Y;
             this.PortraitLoader.contentLoaderInfo.removeEventListener(Event.COMPLETE,this.onPortraitLoadComplete);
@@ -148,19 +148,19 @@ package
       
       private function showVOFlyout() : void
       {
-         var frameLabel:String = FRAME_LABEL_MAPPING[this.m_SpeakerEditorID];
-         if(!frameLabel || frameLabel.length == 0)
+         var _loc1_:String = FRAME_LABEL_MAPPING[this.m_SpeakerEditorID];
+         if(!_loc1_ || _loc1_.length == 0)
          {
-            frameLabel = "dailyOps";
+            _loc1_ = "dailyOps";
          }
-         if(currentLabel != frameLabel || !this.m_ActiveFlyoutClip)
+         if(currentLabel != _loc1_ || !this.m_ActiveFlyoutClip)
          {
             if(Boolean(this.m_ActiveFlyoutClip) && this.m_ActiveFlyoutClip.currentLabel != "off")
             {
                this.m_ActiveFlyoutClip.gotoAndStop("off");
             }
-            gotoAndStop(frameLabel);
-            switch(frameLabel)
+            gotoAndStop(_loc1_);
+            switch(_loc1_)
             {
                case "expeditions":
                   this.m_ActiveFlyoutClip = this.XPDVOFlyoutGraphic_mc;
@@ -176,7 +176,7 @@ package
                   this.m_ActiveFlyoutClip = this.DOVOFlyoutGraphic_mc;
             }
          }
-         BSAsync.Await(this,BSAsync.AWAIT_FRAME_LABEL,this.setFlyoutClip,frameLabel);
+         BSAsync.Await(this,BSAsync.AWAIT_FRAME_LABEL,this.setFlyoutClip,_loc1_);
       }
       
       private function setFlyoutClip() : void
@@ -217,16 +217,16 @@ package
          this.m_UnloadTimer.start();
       }
       
-      private function onHUDVOFlyoutData(aEvent:FromClientDataEvent) : void
+      private function onHUDVOFlyoutData(param1:FromClientDataEvent) : void
       {
-         if(Boolean(aEvent) && Boolean(aEvent.data))
+         if(Boolean(param1) && Boolean(param1.data))
          {
-            this.m_SpeakerEditorID = aEvent.data.speakerEditorID;
-            this.speakerName = aEvent.data.speakerName;
+            this.m_SpeakerEditorID = param1.data.speakerEditorID;
+            this.speakerName = param1.data.speakerName;
          }
       }
       
-      private function onHideTimerEvent(aEvent:Event) : void
+      private function onHideTimerEvent(param1:Event) : void
       {
          if(this.m_SpeakerName == "" && Boolean(this.m_ActiveFlyoutClip))
          {
@@ -235,7 +235,7 @@ package
          this.m_HideTimer.reset();
       }
       
-      private function onUnloadTimerEvent(aEvent:Event) : void
+      private function onUnloadTimerEvent(param1:Event) : void
       {
          this.m_UnloadTimer.reset();
          this.removePortraits();

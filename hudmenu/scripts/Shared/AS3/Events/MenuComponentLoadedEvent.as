@@ -11,15 +11,15 @@ package Shared.AS3.Events
       
       private var _sender:MenuComponent;
       
-      public function MenuComponentLoadedEvent(aSender:MenuComponent)
+      public function MenuComponentLoadedEvent(param1:MenuComponent)
       {
          super(MENU_COMPONENT_LOADED,true,false);
-         this._sender = aSender;
+         this._sender = param1;
       }
       
-      public function RespondToEvent(aParentMenu:IMenu) : *
+      public function RespondToEvent(param1:IMenu) : *
       {
-         this._sender.SetParentMenu(aParentMenu);
+         this._sender.SetParentMenu(param1);
       }
       
       override public function clone() : Event

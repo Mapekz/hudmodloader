@@ -11,7 +11,7 @@ package
    import flash.display.MovieClip;
    import flash.events.Event;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol814")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol836")]
    public class HUDCurrencyUpdatesWidget extends MovieClip
    {
       
@@ -58,76 +58,76 @@ package
          this.CurrencyIcon_mc.clipHeight = this.CurrencyIcon_mc.height * (1 / this.CurrencyIcon_mc.scaleY);
       }
       
-      private function onDataUpdate(arEvent:FromClientDataEvent) : void
+      private function onDataUpdate(param1:FromClientDataEvent) : void
       {
          this.evaluateQueue();
       }
       
       private function evaluateQueue() : void
       {
-         var transactionArray:Array = null;
-         var transaction:Object = null;
-         var currencyType:uint = 0;
-         var currencyID:uint = 0;
-         var mergedTransaction:MergedTransaction = null;
+         var _loc1_:Array = null;
+         var _loc2_:Object = null;
+         var _loc3_:uint = 0;
+         var _loc4_:uint = 0;
+         var _loc5_:MergedTransaction = null;
          if(!this.m_IsBusy)
          {
-            transactionArray = this.m_Transactions.data.currencyTransactions;
-            if(transactionArray.length > 0)
+            _loc1_ = this.m_Transactions.data.currencyTransactions;
+            if(_loc1_.length > 0)
             {
-               transaction = transactionArray[0];
-               currencyType = uint(transaction.currencyType);
-               currencyID = uint(transaction.currencyID);
-               if(transaction.type == TYPE_KILL)
+               _loc2_ = _loc1_[0];
+               _loc3_ = uint(_loc2_.currencyType);
+               _loc4_ = uint(_loc2_.currencyID);
+               if(_loc2_.type == TYPE_KILL)
                {
-                  this.animateTransaction(transaction);
-                  GlobalFunc.BSASSERT(transaction.transactionID >= 0,"Invalid caps transaction ID, " + transaction.transactionID);
+                  this.animateTransaction(_loc2_);
+                  GlobalFunc.BSASSERT(_loc2_.transactionID >= 0,"Invalid caps transaction ID, " + _loc2_.transactionID);
                   BSUIDataManager.dispatchEvent(new CustomEvent(EVENT_PULL,{
-                     "currencyID":transaction.currencyID,
-                     "transactionID":transaction.transactionID
+                     "currencyID":_loc2_.currencyID,
+                     "transactionID":_loc2_.transactionID
                   }));
                }
                else
                {
-                  mergedTransaction = new MergedTransaction();
-                  mergedTransaction.currencyType = currencyType;
-                  for each(transaction in transactionArray)
+                  _loc5_ = new MergedTransaction();
+                  _loc5_.currencyType = _loc3_;
+                  for each(_loc2_ in _loc1_)
                   {
-                     GlobalFunc.BSASSERT(transaction.transactionID >= 0,"Invalid currency transaction ID, " + transaction.transactionID);
-                     if(transaction.type == TYPE_KILL)
+                     GlobalFunc.BSASSERT(_loc2_.transactionID >= 0,"Invalid currency transaction ID, " + _loc2_.transactionID);
+                     if(_loc2_.type == TYPE_KILL)
                      {
                         break;
                      }
-                     if(currencyID != transaction.currencyID)
+                     if(_loc4_ != _loc2_.currencyID)
                      {
                         break;
                      }
-                     mergedTransaction.Merge(transaction);
+                     _loc5_.Merge(_loc2_);
                      BSUIDataManager.dispatchEvent(new CustomEvent(EVENT_PULL,{
-                        "currencyID":transaction.currencyID,
-                        "transactionID":transaction.transactionID
+                        "currencyID":_loc2_.currencyID,
+                        "transactionID":_loc2_.transactionID
                      }));
                   }
-                  this.animateTransaction(mergedTransaction);
+                  this.animateTransaction(_loc5_);
                }
             }
          }
       }
       
-      private function animateTransaction(aTransaction:Object) : void
+      private function animateTransaction(param1:Object) : void
       {
          this.m_IsBusy = true;
-         this.m_CurTransaction = aTransaction;
+         this.m_CurTransaction = param1;
          if(this.m_CurrencyIconInstance != null)
          {
             this.CurrencyIcon_mc.removeChild(this.m_CurrencyIconInstance);
             this.m_CurrencyIconInstance = null;
          }
-         this.m_CurrencyIconInstance = SecureTradeShared.setCurrencyIcon(this.CurrencyIcon_mc,aTransaction.currencyType,true);
-         if(!aTransaction.isMaxStart || !aTransaction.isMaxEnd)
+         this.m_CurrencyIconInstance = SecureTradeShared.setCurrencyIcon(this.CurrencyIcon_mc,param1.currencyType,true);
+         if(!param1.isMaxStart || !param1.isMaxEnd)
          {
-            this.CurrencyChange_mc.CurrencyChange_tf.text = Math.abs(aTransaction.currencyChange);
-            if(aTransaction.currencyChange > 0)
+            this.CurrencyChange_mc.CurrencyChange_tf.text = Math.abs(param1.currencyChange);
+            if(param1.currencyChange > 0)
             {
                this.CurrencyChange_mc.Sign_tf.text = "+";
             }
@@ -135,7 +135,7 @@ package
             {
                this.CurrencyChange_mc.Sign_tf.text = "-";
             }
-            this.CurrencyBase_mc.CurrencyBase_tf.text = aTransaction.startingAmount;
+            this.CurrencyBase_mc.CurrencyBase_tf.text = param1.startingAmount;
             this.CurrencyChange_mc.visible = true;
          }
          else
@@ -145,63 +145,69 @@ package
          }
          gotoAndPlay(FRAME_BEGIN);
          GlobalFunc.PlayMenuSound("UICapsAppear");
-         var i:uint = 0;
-         if(aTransaction.type == TYPE_KILL)
+         var _loc2_:uint = 0;
+         if(param1.type == TYPE_KILL)
          {
-            this.Breakdown_mc.Header_mc.Header_tf.text = aTransaction.headerText;
-            for(i = 0; i < BREAKDOWN_LINES; i++)
+            this.Breakdown_mc.Header_mc.Header_tf.text = param1.headerText;
+            _loc2_ = 0;
+            while(_loc2_ < BREAKDOWN_LINES)
             {
-               if(aTransaction.details[i] != null)
+               if(param1.details[_loc2_] != null)
                {
-                  this.Breakdown_mc["Detail" + i + "_mc"].Label_tf.text = aTransaction.details[i].label;
-                  this.Breakdown_mc["Detail" + i + "_mc"].Value_tf.text = aTransaction.details[i].value;
+                  this.Breakdown_mc["Detail" + _loc2_ + "_mc"].Label_tf.text = param1.details[_loc2_].label;
+                  this.Breakdown_mc["Detail" + _loc2_ + "_mc"].Value_tf.text = param1.details[_loc2_].value;
                }
                else
                {
-                  this.Breakdown_mc["Detail" + i + "_mc"].Label_tf.text = "";
-                  this.Breakdown_mc["Detail" + i + "_mc"].Value_tf.text = "";
+                  this.Breakdown_mc["Detail" + _loc2_ + "_mc"].Label_tf.text = "";
+                  this.Breakdown_mc["Detail" + _loc2_ + "_mc"].Value_tf.text = "";
                }
+               _loc2_++;
             }
             this.Breakdown_mc.gotoAndPlay(FRAME_BEGIN);
          }
          else
          {
-            for(i = 0; i < BREAKDOWN_LINES; i++)
+            _loc2_ = 0;
+            while(_loc2_ < BREAKDOWN_LINES)
             {
-               this.Breakdown_mc["Detail" + i + "_mc"].Label_tf.text = "";
-               this.Breakdown_mc["Detail" + i + "_mc"].Value_tf.text = "";
+               this.Breakdown_mc["Detail" + _loc2_ + "_mc"].Label_tf.text = "";
+               this.Breakdown_mc["Detail" + _loc2_ + "_mc"].Value_tf.text = "";
+               _loc2_++;
             }
          }
       }
       
-      private function onAddedToStage(e:Event) : void
+      private function onAddedToStage(param1:Event) : void
       {
-         var checkFrame:FrameLabel = null;
+         var _loc2_:FrameLabel = null;
          this.m_Transactions = BSUIDataManager.GetDataFromClient("CurrencyData");
-         for(var i:uint = 0; i < currentLabels.length; i++)
+         var _loc3_:uint = 0;
+         while(_loc3_ < currentLabels.length)
          {
-            checkFrame = currentLabels[i];
-            if(checkFrame.name == FRAME_ROLL)
+            _loc2_ = currentLabels[_loc3_];
+            if(_loc2_.name == FRAME_ROLL)
             {
-               this.m_RollAnimStart = checkFrame.frame;
+               this.m_RollAnimStart = _loc2_.frame;
             }
-            else if(checkFrame.name == FRAME_FADEOUT)
+            else if(_loc2_.name == FRAME_FADEOUT)
             {
-               this.m_RollAnimEnd = checkFrame.frame;
+               this.m_RollAnimEnd = _loc2_.frame;
             }
+            _loc3_++;
          }
          BSUIDataManager.Subscribe("CurrencyData",this.onDataUpdate);
       }
       
-      private function rollAnimationUpdate(e:Event) : *
+      private function rollAnimationUpdate(param1:Event) : *
       {
-         var newValue:Number = NaN;
+         var _loc2_:Number = NaN;
          if(this.m_CurTransaction != null)
          {
             if(!this.m_CurTransaction.isMaxEnd)
             {
-               newValue = Number(Math.floor(this.m_CurTransaction.startingAmount + this.m_CurTransaction.currencyChange * ((currentFrame - this.m_RollAnimStart) / (this.m_RollAnimEnd - this.m_RollAnimStart))));
-               this.CurrencyBase_mc.CurrencyBase_tf.text = String(newValue);
+               _loc2_ = Number(Math.floor(this.m_CurTransaction.startingAmount + this.m_CurTransaction.currencyChange * ((currentFrame - this.m_RollAnimStart) / (this.m_RollAnimEnd - this.m_RollAnimStart))));
+               this.CurrencyBase_mc.CurrencyBase_tf.text = String(_loc2_);
             }
             else
             {
@@ -291,16 +297,16 @@ class MergedTransaction
       super();
    }
    
-   public function Transaction(aTransactionData:Object) : *
+   public function Transaction(param1:Object) : *
    {
-      this.Merge(aTransactionData);
+      this.Merge(param1);
    }
    
-   public function Merge(aTransactionData:Object) : *
+   public function Merge(param1:Object) : *
    {
-      this.isMaxStart = Boolean(this.isMaxStart) || Boolean(aTransactionData.isMaxStart);
-      this.isMaxEnd = Boolean(this.isMaxEnd) || Boolean(aTransactionData.isMaxEnd);
-      this.currencyChange += aTransactionData.currencyChange;
-      this.startingAmount = Math.min(this.startingAmount,aTransactionData.startingAmount);
+      this.isMaxStart = Boolean(this.isMaxStart) || Boolean(param1.isMaxStart);
+      this.isMaxEnd = Boolean(this.isMaxEnd) || Boolean(param1.isMaxEnd);
+      this.currencyChange += param1.currencyChange;
+      this.startingAmount = Math.min(this.startingAmount,param1.startingAmount);
    }
 }

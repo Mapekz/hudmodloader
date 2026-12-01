@@ -91,51 +91,51 @@ package aze.motion
       
       private var _onCompleteArgs:Array;
       
-      public function EazeTween(target:Object, autoStart:Boolean = true)
+      public function EazeTween(param1:Object, param2:Boolean = true)
       {
          super();
-         if(!target)
+         if(!param1)
          {
             throw new ArgumentError("EazeTween: target can not be null");
          }
-         this.target = target;
-         this.autoStart = autoStart;
+         this.target = param1;
+         this.autoStart = param2;
          this._ease = defaultEasing;
       }
       
       public static function killAllTweens() : void
       {
-         var target:Object = null;
-         for(target in running)
+         var _loc1_:Object = null;
+         for(_loc1_ in running)
          {
-            killTweensOf(target);
+            killTweensOf(_loc1_);
          }
       }
       
-      public static function killTweensOf(target:Object) : void
+      public static function killTweensOf(param1:Object) : void
       {
-         var rprev:EazeTween = null;
-         if(!target)
+         var _loc3_:EazeTween = null;
+         if(!param1)
          {
             return;
          }
-         var tween:EazeTween = running[target];
-         while(tween)
+         var _loc2_:EazeTween = running[param1];
+         while(_loc2_)
          {
-            tween.isDead = true;
-            tween.dispose();
-            if(tween.rnext)
+            _loc2_.isDead = true;
+            _loc2_.dispose();
+            if(_loc2_.rnext)
             {
-               rprev = tween;
-               tween = tween.rnext;
-               rprev.rnext = null;
+               _loc3_ = _loc2_;
+               _loc2_ = _loc2_.rnext;
+               _loc3_.rnext = null;
             }
             else
             {
-               tween = null;
+               _loc2_ = null;
             }
          }
-         delete running[target];
+         delete running[param1];
       }
       
       public static function pauseAllTweens() : void
@@ -149,17 +149,17 @@ package aze.motion
       
       public static function resumeAllTweens() : void
       {
-         var delta:Number = NaN;
-         var tween:EazeTween = null;
+         var _loc1_:Number = NaN;
+         var _loc2_:EazeTween = null;
          if(!ticker.hasEventListener(Event.ENTER_FRAME))
          {
-            delta = getTimer() - pauseTime;
-            tween = head;
-            while(tween)
+            _loc1_ = getTimer() - pauseTime;
+            _loc2_ = head;
+            while(_loc2_)
             {
-               tween.startTime += delta;
-               tween.endTime += delta;
-               tween = tween.next;
+               _loc2_.startTime += _loc1_;
+               _loc2_.endTime += _loc1_;
+               _loc2_ = _loc2_.next;
             }
             ticker.addEventListener(Event.ENTER_FRAME,tick);
          }
@@ -167,12 +167,12 @@ package aze.motion
       
       private static function createTicker() : Shape
       {
-         var sp:Shape = new Shape();
-         sp.addEventListener(Event.ENTER_FRAME,tick);
-         return sp;
+         var _loc1_:Shape = new Shape();
+         _loc1_.addEventListener(Event.ENTER_FRAME,tick);
+         return _loc1_;
       }
       
-      private static function tick(e:Event) : void
+      private static function tick(param1:Event) : void
       {
          if(head)
          {
@@ -180,174 +180,176 @@ package aze.motion
          }
       }
       
-      private static function updateTweens(time:int) : void
+      private static function updateTweens(param1:int) : void
       {
-         var isComplete:Boolean = false;
-         var k:Number = NaN;
-         var ke:Number = NaN;
-         var target:Object = null;
-         var p:EazeProperty = null;
-         var s:EazeSpecial = null;
-         var dead:EazeTween = null;
-         var prev:EazeTween = null;
-         var cd:CompleteData = null;
-         var i:int = 0;
-         var complete:Array = [];
-         var ct:int = 0;
-         var t:EazeTween = head;
-         var cpt:int = 0;
-         while(t)
+         var _loc6_:Boolean = false;
+         var _loc7_:Number = NaN;
+         var _loc8_:Number = NaN;
+         var _loc9_:Object = null;
+         var _loc10_:EazeProperty = null;
+         var _loc11_:EazeSpecial = null;
+         var _loc12_:EazeTween = null;
+         var _loc13_:EazeTween = null;
+         var _loc14_:CompleteData = null;
+         var _loc15_:int = 0;
+         var _loc2_:Array = [];
+         var _loc3_:int = 0;
+         var _loc4_:EazeTween = head;
+         var _loc5_:int = 0;
+         while(_loc4_)
          {
-            cpt++;
-            if(t.isDead)
+            _loc5_++;
+            if(_loc4_.isDead)
             {
-               isComplete = true;
+               _loc6_ = true;
             }
             else
             {
-               isComplete = time >= t.endTime;
-               k = isComplete ? 1 : (time - t.startTime) / t._duration;
-               ke = t._ease(k || 0);
-               target = t.target;
-               p = t.properties;
-               while(p)
+               _loc6_ = param1 >= _loc4_.endTime;
+               _loc7_ = _loc6_ ? 1 : (param1 - _loc4_.startTime) / _loc4_._duration;
+               _loc8_ = _loc4_._ease(_loc7_ || 0);
+               _loc9_ = _loc4_.target;
+               _loc10_ = _loc4_.properties;
+               while(_loc10_)
                {
-                  target[p.name] = p.start + p.delta * ke;
-                  p = p.next;
+                  _loc9_[_loc10_.name] = _loc10_.start + _loc10_.delta * _loc8_;
+                  _loc10_ = _loc10_.next;
                }
-               if(t.slowTween)
+               if(_loc4_.slowTween)
                {
-                  if(t.autoVisible)
+                  if(_loc4_.autoVisible)
                   {
-                     target.visible = target.alpha > 0.001;
+                     _loc9_.visible = _loc9_.alpha > 0.001;
                   }
-                  if(t.specials)
+                  if(_loc4_.specials)
                   {
-                     s = t.specials;
-                     while(s)
+                     _loc11_ = _loc4_.specials;
+                     while(_loc11_)
                      {
-                        s.update(ke,isComplete);
-                        s = s.next;
+                        _loc11_.update(_loc8_,_loc6_);
+                        _loc11_ = _loc11_.next;
                      }
                   }
-                  if(t._onStart != null)
+                  if(_loc4_._onStart != null)
                   {
-                     t._onStart.apply(null,t._onStartArgs);
-                     t._onStart = null;
-                     t._onStartArgs = null;
+                     _loc4_._onStart.apply(null,_loc4_._onStartArgs);
+                     _loc4_._onStart = null;
+                     _loc4_._onStartArgs = null;
                   }
-                  if(t._onUpdate != null)
+                  if(_loc4_._onUpdate != null)
                   {
-                     t._onUpdate.apply(null,t._onUpdateArgs);
+                     _loc4_._onUpdate.apply(null,_loc4_._onUpdateArgs);
                   }
                }
             }
-            if(isComplete)
+            if(_loc6_)
             {
-               if(t._started)
+               if(_loc4_._started)
                {
-                  cd = new CompleteData(t._onComplete,t._onCompleteArgs,t._chain,t.endTime - time);
-                  t._chain = null;
-                  complete.unshift(cd);
-                  ct++;
+                  _loc14_ = new CompleteData(_loc4_._onComplete,_loc4_._onCompleteArgs,_loc4_._chain,_loc4_.endTime - param1);
+                  _loc4_._chain = null;
+                  _loc2_.unshift(_loc14_);
+                  _loc3_++;
                }
-               t.isDead = true;
-               t.detach();
-               t.dispose();
-               dead = t;
-               prev = t.prev;
-               t = dead.next;
-               if(prev)
+               _loc4_.isDead = true;
+               _loc4_.detach();
+               _loc4_.dispose();
+               _loc12_ = _loc4_;
+               _loc13_ = _loc4_.prev;
+               _loc4_ = _loc12_.next;
+               if(_loc13_)
                {
-                  prev.next = t;
-                  if(t)
+                  _loc13_.next = _loc4_;
+                  if(_loc4_)
                   {
-                     t.prev = prev;
+                     _loc4_.prev = _loc13_;
                   }
                }
                else
                {
-                  head = t;
-                  if(t)
+                  head = _loc4_;
+                  if(_loc4_)
                   {
-                     t.prev = null;
+                     _loc4_.prev = null;
                   }
                }
-               dead.prev = dead.next = null;
+               _loc12_.prev = _loc12_.next = null;
             }
             else
             {
-               t = t.next;
+               _loc4_ = _loc4_.next;
             }
          }
-         if(ct)
+         if(_loc3_)
          {
-            for(i = 0; i < ct; i++)
+            _loc15_ = 0;
+            while(_loc15_ < _loc3_)
             {
-               complete[i].execute();
+               _loc2_[_loc15_].execute();
+               _loc15_++;
             }
          }
-         tweenCount = cpt;
+         tweenCount = _loc5_;
       }
       
-      private function configure(duration:*, newState:Object = null, reversed:Boolean = false) : void
+      private function configure(param1:*, param2:Object = null, param3:Boolean = false) : void
       {
-         var name:String = null;
-         var value:* = undefined;
+         var _loc4_:String = null;
+         var _loc5_:* = undefined;
          this._configured = true;
-         this.reversed = reversed;
-         this.duration = duration;
-         if(newState)
+         this.reversed = param3;
+         this.duration = param1;
+         if(param2)
          {
-            for(name in newState)
+            for(_loc4_ in param2)
             {
-               value = newState[name];
-               if(name in specialProperties)
+               _loc5_ = param2[_loc4_];
+               if(_loc4_ in specialProperties)
                {
-                  if(name == "alpha")
+                  if(_loc4_ == "alpha")
                   {
                      this.autoVisible = true;
                      this.slowTween = true;
                   }
-                  else if(name == "alphaVisible")
+                  else if(_loc4_ == "alphaVisible")
                   {
-                     name = "alpha";
+                     _loc4_ = "alpha";
                      this.autoVisible = false;
                   }
-                  else if(!(name in this.target))
+                  else if(!(_loc4_ in this.target))
                   {
-                     if(name == "scale")
+                     if(_loc4_ == "scale")
                      {
-                        this.configure(duration,{
-                           "scaleX":value,
-                           "scaleY":value
-                        },reversed);
+                        this.configure(param1,{
+                           "scaleX":_loc5_,
+                           "scaleY":_loc5_
+                        },param3);
                      }
                      else
                      {
-                        this.specials = new specialProperties[name](this.target,name,value,this.specials);
+                        this.specials = new specialProperties[_loc4_](this.target,_loc4_,_loc5_,this.specials);
                         this.slowTween = true;
                      }
                      continue;
                   }
                }
-               if(value is Array && this.target[name] is Number)
+               if(_loc5_ is Array && this.target[_loc4_] is Number)
                {
                   if("__bezier" in specialProperties)
                   {
-                     this.specials = new specialProperties["__bezier"](this.target,name,value,this.specials);
+                     this.specials = new specialProperties["__bezier"](this.target,_loc4_,_loc5_,this.specials);
                      this.slowTween = true;
                   }
                }
                else
                {
-                  this.properties = new EazeProperty(name,value,this.properties);
+                  this.properties = new EazeProperty(_loc4_,_loc5_,this.properties);
                }
             }
          }
       }
       
-      public function start(killTargetTweens:Boolean = true, timeOffset:Number = 0) : void
+      public function start(param1:Boolean = true, param2:Number = 0) : void
       {
          if(this._started)
          {
@@ -357,8 +359,8 @@ package aze.motion
          {
             this.init();
          }
-         this.overwrite = killTargetTweens;
-         this.startTime = getTimer() + timeOffset;
+         this.overwrite = param1;
+         this.startTime = getTimer() + param2;
          this._duration = (isNaN(this.duration) ? this.smartDuration(String(this.duration)) : Number(this.duration)) * 1000;
          this.endTime = this.startTime + this._duration;
          if(this.reversed || this._duration == 0)
@@ -379,109 +381,109 @@ package aze.motion
          {
             return;
          }
-         var p:EazeProperty = this.properties;
-         while(p)
+         var _loc1_:EazeProperty = this.properties;
+         while(_loc1_)
          {
-            p.init(this.target,this.reversed);
-            p = p.next;
+            _loc1_.init(this.target,this.reversed);
+            _loc1_ = _loc1_.next;
          }
-         var s:EazeSpecial = this.specials;
-         while(s)
+         var _loc2_:EazeSpecial = this.specials;
+         while(_loc2_)
          {
-            s.init(this.reversed);
-            s = s.next;
+            _loc2_.init(this.reversed);
+            _loc2_ = _loc2_.next;
          }
          this._inited = true;
       }
       
-      private function smartDuration(duration:String) : Number
+      private function smartDuration(param1:String) : Number
       {
-         var s:EazeSpecial = null;
-         if(duration in defaultDuration)
+         var _loc2_:EazeSpecial = null;
+         if(param1 in defaultDuration)
          {
-            return defaultDuration[duration];
+            return defaultDuration[param1];
          }
-         if(duration == "auto")
+         if(param1 == "auto")
          {
-            s = this.specials;
-            while(s)
+            _loc2_ = this.specials;
+            while(_loc2_)
             {
-               if("getPreferredDuration" in s)
+               if("getPreferredDuration" in _loc2_)
                {
-                  return s["getPreferredDuration"]();
+                  return _loc2_["getPreferredDuration"]();
                }
-               s = s.next;
+               _loc2_ = _loc2_.next;
             }
          }
          return defaultDuration.normal;
       }
       
-      public function easing(f:Function) : EazeTween
+      public function easing(param1:Function) : EazeTween
       {
-         this._ease = f || defaultEasing;
+         this._ease = param1 || defaultEasing;
          return this;
       }
       
-      public function filter(classRef:*, parameters:Object, removeWhenDone:Boolean = false) : EazeTween
+      public function filter(param1:*, param2:Object, param3:Boolean = false) : EazeTween
       {
-         if(!parameters)
+         if(!param2)
          {
-            parameters = {};
+            param2 = {};
          }
-         if(removeWhenDone)
+         if(param3)
          {
-            parameters.remove = true;
+            param2.remove = true;
          }
-         this.addSpecial(classRef,classRef,parameters);
+         this.addSpecial(param1,param1,param2);
          return this;
       }
       
-      public function tint(tint:* = null, colorize:Number = 1, multiply:Number = NaN) : EazeTween
+      public function tint(param1:* = null, param2:Number = 1, param3:Number = NaN) : EazeTween
       {
-         if(isNaN(multiply))
+         if(isNaN(param3))
          {
-            multiply = 1 - colorize;
+            param3 = 1 - param2;
          }
-         this.addSpecial("tint","tint",[tint,colorize,multiply]);
+         this.addSpecial("tint","tint",[param1,param2,param3]);
          return this;
       }
       
-      public function colorMatrix(brightness:Number = 0, contrast:Number = 0, saturation:Number = 0, hue:Number = 0, tint:uint = 16777215, colorize:Number = 0) : EazeTween
+      public function colorMatrix(param1:Number = 0, param2:Number = 0, param3:Number = 0, param4:Number = 0, param5:uint = 16777215, param6:Number = 0) : EazeTween
       {
-         var remove:Boolean = !brightness && !contrast && !saturation && !hue && !colorize;
+         var _loc7_:Boolean = !param1 && !param2 && !param3 && !param4 && !param6;
          return this.filter(ColorMatrixFilter,{
-            "brightness":brightness,
-            "contrast":contrast,
-            "saturation":saturation,
-            "hue":hue,
-            "tint":tint,
-            "colorize":colorize
-         },remove);
+            "brightness":param1,
+            "contrast":param2,
+            "saturation":param3,
+            "hue":param4,
+            "tint":param5,
+            "colorize":param6
+         },_loc7_);
       }
       
-      public function short(value:Number, name:String = "rotation", useRadian:Boolean = false) : EazeTween
+      public function short(param1:Number, param2:String = "rotation", param3:Boolean = false) : EazeTween
       {
-         this.addSpecial("__short",name,[value,useRadian]);
+         this.addSpecial("__short",param2,[param1,param3]);
          return this;
       }
       
-      public function rect(value:Rectangle, name:String = "scrollRect") : EazeTween
+      public function rect(param1:Rectangle, param2:String = "scrollRect") : EazeTween
       {
-         this.addSpecial("__rect",name,value);
+         this.addSpecial("__rect",param2,param1);
          return this;
       }
       
-      private function addSpecial(special:*, name:*, value:Object) : void
+      private function addSpecial(param1:*, param2:*, param3:Object) : void
       {
-         if(special in specialProperties && Boolean(this.target))
+         if(param1 in specialProperties && Boolean(this.target))
          {
             if((!this._inited || this._duration == 0) && this.autoStart)
             {
-               EazeSpecial(new specialProperties[special](this.target,name,value,null)).init(true);
+               EazeSpecial(new specialProperties[param1](this.target,param2,param3,null)).init(true);
             }
             else
             {
-               this.specials = new specialProperties[special](this.target,name,value,this.specials);
+               this.specials = new specialProperties[param1](this.target,param2,param3,this.specials);
                if(this._started)
                {
                   this.specials.init(this.reversed);
@@ -491,36 +493,36 @@ package aze.motion
          }
       }
       
-      public function onStart(handler:Function, ... args) : EazeTween
+      public function onStart(param1:Function, ... rest) : EazeTween
       {
-         this._onStart = handler;
-         this._onStartArgs = args;
+         this._onStart = param1;
+         this._onStartArgs = rest;
          this.slowTween = !this.autoVisible || this.specials != null || this._onUpdate != null || this._onStart != null;
          return this;
       }
       
-      public function onUpdate(handler:Function, ... args) : EazeTween
+      public function onUpdate(param1:Function, ... rest) : EazeTween
       {
-         this._onUpdate = handler;
-         this._onUpdateArgs = args;
+         this._onUpdate = param1;
+         this._onUpdateArgs = rest;
          this.slowTween = !this.autoVisible || this.specials != null || this._onUpdate != null || this._onStart != null;
          return this;
       }
       
-      public function onComplete(handler:Function, ... args) : EazeTween
+      public function onComplete(param1:Function, ... rest) : EazeTween
       {
-         this._onComplete = handler;
-         this._onCompleteArgs = args;
+         this._onComplete = param1;
+         this._onCompleteArgs = rest;
          return this;
       }
       
-      public function kill(setEndValues:Boolean = false) : void
+      public function kill(param1:Boolean = false) : void
       {
          if(this.isDead)
          {
             return;
          }
-         if(setEndValues)
+         if(param1)
          {
             this._onUpdate = this._onComplete = null;
             this.update(this.endTime);
@@ -541,11 +543,11 @@ package aze.motion
       
       public function updateNow() : EazeTween
       {
-         var t:Number = NaN;
+         var _loc1_:Number = NaN;
          if(this._started)
          {
-            t = Number(Math.max(this.startTime,getTimer()));
-            this.update(t);
+            _loc1_ = Number(Math.max(this.startTime,getTimer()));
+            this.update(_loc1_);
          }
          else
          {
@@ -556,35 +558,35 @@ package aze.motion
          return this;
       }
       
-      private function update(time:Number) : void
+      private function update(param1:Number) : void
       {
-         var h:EazeTween = head;
+         var _loc2_:EazeTween = head;
          head = this;
-         updateTweens(time);
-         head = h;
+         updateTweens(param1);
+         head = _loc2_;
       }
       
-      private function attach(overwrite:Boolean) : void
+      private function attach(param1:Boolean) : void
       {
-         var parallel:EazeTween = null;
-         if(overwrite)
+         var _loc2_:EazeTween = null;
+         if(param1)
          {
             killTweensOf(this.target);
          }
          else
          {
-            parallel = running[this.target];
+            _loc2_ = running[this.target];
          }
-         if(parallel)
+         if(_loc2_)
          {
-            this.prev = parallel;
-            this.next = parallel.next;
+            this.prev = _loc2_;
+            this.next = _loc2_.next;
             if(this.next)
             {
                this.next.prev = this;
             }
-            parallel.next = this;
-            this.rnext = parallel;
+            _loc2_.next = this;
+            this.rnext = _loc2_;
          }
          else
          {
@@ -600,12 +602,12 @@ package aze.motion
       
       private function detach() : void
       {
-         var targetTweens:EazeTween = null;
-         var prev:EazeTween = null;
+         var _loc1_:EazeTween = null;
+         var _loc2_:EazeTween = null;
          if(Boolean(this.target) && this._started)
          {
-            targetTweens = running[this.target];
-            if(targetTweens == this)
+            _loc1_ = running[this.target];
+            if(_loc1_ == this)
             {
                if(this.rnext)
                {
@@ -616,19 +618,19 @@ package aze.motion
                   delete running[this.target];
                }
             }
-            else if(targetTweens)
+            else if(_loc1_)
             {
-               prev = targetTweens;
-               targetTweens = targetTweens.rnext;
-               while(targetTweens)
+               _loc2_ = _loc1_;
+               _loc1_ = _loc1_.rnext;
+               while(_loc1_)
                {
-                  if(targetTweens == this)
+                  if(_loc1_ == this)
                   {
-                     prev.rnext = this.rnext;
+                     _loc2_.rnext = this.rnext;
                      break;
                   }
-                  prev = targetTweens;
-                  targetTweens = targetTweens.rnext;
+                  _loc2_ = _loc1_;
+                  _loc1_ = _loc1_.rnext;
                }
             }
             this.rnext = null;
@@ -637,7 +639,7 @@ package aze.motion
       
       private function dispose() : void
       {
-         var tween:EazeTween = null;
+         var _loc1_:EazeTween = null;
          if(this._started)
          {
             this.target = null;
@@ -645,9 +647,9 @@ package aze.motion
             this._onCompleteArgs = null;
             if(this._chain)
             {
-               for each(tween in this._chain)
+               for each(_loc1_ in this._chain)
                {
-                  tween.dispose();
+                  _loc1_.dispose();
                }
                this._chain = null;
             }
@@ -673,58 +675,58 @@ package aze.motion
          }
       }
       
-      public function delay(duration:*, overwrite:Boolean = true) : EazeTween
+      public function delay(param1:*, param2:Boolean = true) : EazeTween
       {
-         return this.add(duration,null,overwrite);
+         return this.add(param1,null,param2);
       }
       
-      public function apply(newState:Object = null, overwrite:Boolean = true) : EazeTween
+      public function apply(param1:Object = null, param2:Boolean = true) : EazeTween
       {
-         return this.add(0,newState,overwrite);
+         return this.add(0,param1,param2);
       }
       
-      public function play(frame:* = 0, overwrite:Boolean = true) : EazeTween
+      public function play(param1:* = 0, param2:Boolean = true) : EazeTween
       {
-         return this.add("auto",{"frame":frame},overwrite).easing(Linear.easeNone);
+         return this.add("auto",{"frame":param1},param2).easing(Linear.easeNone);
       }
       
-      public function to(duration:*, newState:Object = null, overwrite:Boolean = true) : EazeTween
+      public function to(param1:*, param2:Object = null, param3:Boolean = true) : EazeTween
       {
-         return this.add(duration,newState,overwrite);
+         return this.add(param1,param2,param3);
       }
       
-      public function from(duration:*, fromState:Object = null, overwrite:Boolean = true) : EazeTween
+      public function from(param1:*, param2:Object = null, param3:Boolean = true) : EazeTween
       {
-         return this.add(duration,fromState,overwrite,true);
+         return this.add(param1,param2,param3,true);
       }
       
-      private function add(duration:*, state:Object, overwrite:Boolean, reversed:Boolean = false) : EazeTween
+      private function add(param1:*, param2:Object, param3:Boolean, param4:Boolean = false) : EazeTween
       {
          if(this.isDead)
          {
-            return new EazeTween(this.target).add(duration,state,overwrite,reversed);
+            return new EazeTween(this.target).add(param1,param2,param3,param4);
          }
          if(this._configured)
          {
-            return this.chain().add(duration,state,overwrite,reversed);
+            return this.chain().add(param1,param2,param3,param4);
          }
-         this.configure(duration,state,reversed);
+         this.configure(param1,param2,param4);
          if(this.autoStart)
          {
-            this.start(overwrite);
+            this.start(param3);
          }
          return this;
       }
       
-      public function chain(target:Object = null) : EazeTween
+      public function chain(param1:Object = null) : EazeTween
       {
-         var tween:EazeTween = new EazeTween(target || this.target,false);
+         var _loc2_:EazeTween = new EazeTween(param1 || this.target,false);
          if(!this._chain)
          {
             this._chain = [];
          }
-         this._chain.push(tween);
-         return tween;
+         this._chain.push(_loc2_);
+         return _loc2_;
       }
       
       public function get isStarted() : Boolean
@@ -754,25 +756,25 @@ final class EazeProperty
    
    public var next:EazeProperty;
    
-   public function EazeProperty(name:String, end:Number, next:EazeProperty)
+   public function EazeProperty(param1:String, param2:Number, param3:EazeProperty)
    {
       super();
-      this.name = name;
-      this.end = end;
-      this.next = next;
+      this.name = param1;
+      this.end = param2;
+      this.next = param3;
    }
    
-   public function init(target:Object, reversed:Boolean) : void
+   public function init(param1:Object, param2:Boolean) : void
    {
-      if(reversed)
+      if(param2)
       {
          this.start = this.end;
-         this.end = target[this.name];
-         target[this.name] = this.start;
+         this.end = param1[this.name];
+         param1[this.name] = this.start;
       }
       else
       {
-         this.start = target[this.name];
+         this.start = param1[this.name];
       }
       this.delta = this.end - this.start;
    }
@@ -798,19 +800,19 @@ final class CompleteData
    
    private var diff:Number;
    
-   public function CompleteData(callback:Function, args:Array, chain:Array, diff:Number)
+   public function CompleteData(param1:Function, param2:Array, param3:Array, param4:Number)
    {
       super();
-      this.callback = callback;
-      this.args = args;
-      this.chain = chain;
-      this.diff = diff;
+      this.callback = param1;
+      this.args = param2;
+      this.chain = param3;
+      this.diff = param4;
    }
    
    public function execute() : void
    {
-      var len:int = 0;
-      var i:int = 0;
+      var _loc1_:int = 0;
+      var _loc2_:int = 0;
       if(this.callback != null)
       {
          this.callback.apply(null,this.args);
@@ -819,10 +821,12 @@ final class CompleteData
       this.args = null;
       if(this.chain)
       {
-         len = int(this.chain.length);
-         for(i = 0; i < len; i++)
+         _loc1_ = int(this.chain.length);
+         _loc2_ = 0;
+         while(_loc2_ < _loc1_)
          {
-            EazeTween(this.chain[i]).start(false,this.diff);
+            EazeTween(this.chain[_loc2_]).start(false,this.diff);
+            _loc2_++;
          }
          this.chain = null;
       }

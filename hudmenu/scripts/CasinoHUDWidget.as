@@ -38,11 +38,11 @@ package
          return this.m_Data != null;
       }
       
-      public function init(aData:Object) : void
+      public function init(param1:Object) : void
       {
-         if(aData)
+         if(param1)
          {
-            this.m_Data = aData;
+            this.m_Data = param1;
             if(this.m_Data.casinoGameType == CasinoShared.CASINO_GAME_TYPE_ROULETTE)
             {
                this.WidgetPanel_mc.gotoAndStop(this.m_Data.capsWon == 0 ? "RouletteLose" : "Roulette");
@@ -84,77 +84,77 @@ package
          removeEventListener(Event.ENTER_FRAME,this.onEnterFrame);
       }
       
-      private function getBetText(aBet:uint, aGameType:uint) : String
+      private function getBetText(param1:uint, param2:uint) : String
       {
-         var betText:String = "";
-         switch(aGameType)
+         var _loc3_:String = "";
+         switch(param2)
          {
             case CasinoShared.CASINO_GAME_TYPE_ROULETTE:
-               betText = this.getBetTextRoulette(aBet);
+               _loc3_ = this.getBetTextRoulette(param1);
                break;
             case CasinoShared.CASINO_GAME_TYPE_DERBY_RACE:
-               betText = this.getBetTextDerby(aBet);
+               _loc3_ = this.getBetTextDerby(param1);
                break;
             case CasinoShared.CASINO_GAME_TYPE_LUCKY_DICE:
-               betText = aBet.toString();
+               _loc3_ = param1.toString();
          }
-         return betText;
+         return _loc3_;
       }
       
-      private function getBetTextDerby(aLaneIndex:uint) : String
+      private function getBetTextDerby(param1:uint) : String
       {
-         var betText:String = "";
-         switch(aLaneIndex)
+         var _loc2_:String = "";
+         switch(param1)
          {
             case 0:
-               betText = "$CASINO_DERBY_LANE_ONE";
+               _loc2_ = "$CASINO_DERBY_LANE_ONE";
                break;
             case 1:
-               betText = "$CASINO_DERBY_LANE_TWO";
+               _loc2_ = "$CASINO_DERBY_LANE_TWO";
                break;
             case 2:
-               betText = "$CASINO_DERBY_LANE_THREE";
+               _loc2_ = "$CASINO_DERBY_LANE_THREE";
                break;
             case 3:
-               betText = "$CASINO_DERBY_LANE_FOUR";
+               _loc2_ = "$CASINO_DERBY_LANE_FOUR";
                break;
             case 4:
-               betText = "$CASINO_DERBY_LANE_FIVE";
+               _loc2_ = "$CASINO_DERBY_LANE_FIVE";
          }
-         return betText;
+         return _loc2_;
       }
       
-      private function getBetTextRoulette(aRouletteOption:uint) : String
+      private function getBetTextRoulette(param1:uint) : String
       {
-         var betText:String = "";
-         switch(aRouletteOption)
+         var _loc2_:String = "";
+         switch(param1)
          {
             case CasinoShared.ROULETTE_OPTION_JACKPOT:
-               betText = "0";
+               _loc2_ = "0";
                break;
             case CasinoShared.ROULETTE_OPTION_FIRST_THIRD:
-               betText = "$CASINO_ROULETTE_FIRST_THIRD";
+               _loc2_ = "$CASINO_ROULETTE_FIRST_THIRD";
                break;
             case CasinoShared.ROULETTE_OPTION_SECOND_THIRD:
-               betText = "$CASINO_ROULETTE_SECOND_THIRD";
+               _loc2_ = "$CASINO_ROULETTE_SECOND_THIRD";
                break;
             case CasinoShared.ROULETTE_OPTION_LAST_THIRD:
-               betText = "$CASINO_ROULETTE_LAST_THIRD";
+               _loc2_ = "$CASINO_ROULETTE_LAST_THIRD";
                break;
             case CasinoShared.ROULETTE_OPTION_RED_EVEN:
-               betText = "$$CASINO_ROULETTE_RED / $$CASINO_ROULETTE_EVEN";
+               _loc2_ = "$$CASINO_ROULETTE_RED / $$CASINO_ROULETTE_EVEN";
                break;
             case CasinoShared.ROULETTE_OPTION_BLACK_ODD:
-               betText = "$$CASINO_ROULETTE_BLACK / $$CASINO_ROULETTE_ODD";
+               _loc2_ = "$$CASINO_ROULETTE_BLACK / $$CASINO_ROULETTE_ODD";
          }
-         return betText;
+         return _loc2_;
       }
       
-      private function onWidgetAnimComplete(aEvent:Event) : void
+      private function onWidgetAnimComplete(param1:Event) : void
       {
-         if(aEvent)
+         if(param1)
          {
-            aEvent.stopPropagation();
+            param1.stopPropagation();
          }
          removeEventListener(Event.ENTER_FRAME,this.onEnterFrame);
          if(this.m_Data)
@@ -189,7 +189,7 @@ package
          }
       }
       
-      private function onEnterFrame(aEvent:Event) : void
+      private function onEnterFrame(param1:Event) : void
       {
          if(Boolean(this.m_Data) && this.m_Data.casinoGameType == CasinoShared.CASINO_GAME_TYPE_LUCKY_DICE)
          {

@@ -2,7 +2,7 @@ package
 {
    import flash.display.MovieClip;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol558")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol578")]
    public dynamic class ShotgunIcon extends MovieClip
    {
       

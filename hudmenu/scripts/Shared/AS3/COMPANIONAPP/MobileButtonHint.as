@@ -19,7 +19,7 @@ package Shared.AS3.COMPANIONAPP
          addEventListener(MouseEvent.MOUSE_DOWN,this.onButtonPress);
       }
       
-      private function onButtonPress(e:MouseEvent) : void
+      private function onButtonPress(param1:MouseEvent) : void
       {
          if(!ButtonDisabled && ButtonVisible)
          {
@@ -27,18 +27,18 @@ package Shared.AS3.COMPANIONAPP
          }
       }
       
-      override protected function onMouseOut(event:MouseEvent) : *
+      override protected function onMouseOut(param1:MouseEvent) : *
       {
-         super.onMouseOut(event);
+         super.onMouseOut(param1);
          if(!ButtonDisabled && ButtonVisible)
          {
             this.setNormalState();
          }
       }
       
-      override public function onTextClick(MouseEvent:Event) : void
+      override public function onTextClick(param1:Event) : void
       {
-         super.onTextClick(MouseEvent);
+         super.onTextClick(param1);
          if(!ButtonDisabled && ButtonVisible)
          {
             this.setNormalState();
@@ -82,11 +82,11 @@ package Shared.AS3.COMPANIONAPP
       protected function setNormalState() : void
       {
          this.background.gotoAndPlay("normal");
-         var colorTrans:ColorTransform = textField_tf.transform.colorTransform;
-         colorTrans.redOffset = 0;
-         colorTrans.greenOffset = 0;
-         colorTrans.blueOffset = 0;
-         textField_tf.transform.colorTransform = colorTrans;
+         var _loc1_:ColorTransform = textField_tf.transform.colorTransform;
+         _loc1_.redOffset = 0;
+         _loc1_.greenOffset = 0;
+         _loc1_.blueOffset = 0;
+         textField_tf.transform.colorTransform = _loc1_;
       }
       
       protected function setDisableState() : void
@@ -98,11 +98,11 @@ package Shared.AS3.COMPANIONAPP
       protected function setPressState() : void
       {
          this.background.gotoAndPlay("press");
-         var colorTrans:ColorTransform = textField_tf.transform.colorTransform;
-         colorTrans.redOffset = 255;
-         colorTrans.greenOffset = 255;
-         colorTrans.blueOffset = 255;
-         textField_tf.transform.colorTransform = colorTrans;
+         var _loc1_:ColorTransform = textField_tf.transform.colorTransform;
+         _loc1_.redOffset = 255;
+         _loc1_.greenOffset = 255;
+         _loc1_.blueOffset = 255;
+         textField_tf.transform.colorTransform = _loc1_;
       }
    }
 }

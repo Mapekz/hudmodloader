@@ -2,7 +2,7 @@ package
 {
    import flash.display.MovieClip;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol601")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol621")]
    public dynamic class BroadsiderIcon extends MovieClip
    {
       

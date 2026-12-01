@@ -1,8 +1,8 @@
 package aze.motion
 {
-   public function eaze(target:Object) : EazeTween
+   public function eaze(param1:Object) : EazeTween
    {
-      return new EazeTween(target);
+      return new EazeTween(param1);
    }
 }
 

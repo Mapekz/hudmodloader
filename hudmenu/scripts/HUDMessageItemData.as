@@ -25,6 +25,10 @@ package
       
       public static const TYPE_INFESTATION:String = "infestation";
       
+      public static const TYPE_HIDEOUT:String = "hideout";
+      
+      public static const BUTTON_PROMPT_FADE_TIME:* = 7;
+      
       public static const INVALID_FADE_TIME:* = -1;
       
       private var m_MessageID:Number;
@@ -35,29 +39,28 @@ package
       
       private var m_Sound:String;
       
-      public function HUDMessageItemData(aMessageID:Number, aType:String, aData:Object, aSound:String)
+      public function HUDMessageItemData(param1:Number, param2:String, param3:Object, param4:String)
       {
          super();
-         this.messageID = aMessageID;
-         this.type = aType;
-         this.data = aData;
-         this.sound = aSound;
+         this.messageID = param1;
+         this.type = param2;
+         this.data = param3;
+         this.sound = param4;
       }
       
-      public static function GetMessageFadeOutLength(aType:String) : Number
+      public static function GetMessageFadeOutLength(param1:String) : Number
       {
-         switch(aType)
-         {
-            case HUDMessageItemData.TYPE_INFESTATION:
-               return 7;
-            default:
-               return INVALID_FADE_TIME;
-         }
+         return IsTeamEvent(param1) ? Number(BUTTON_PROMPT_FADE_TIME) : Number(INVALID_FADE_TIME);
       }
       
-      public function set messageID(aMessageID:Number) : void
+      public static function IsTeamEvent(param1:String) : Boolean
       {
-         this.m_MessageID = aMessageID;
+         return param1 == HUDMessageItemData.TYPE_HIDEOUT || param1 == HUDMessageItemData.TYPE_INFESTATION;
+      }
+      
+      public function set messageID(param1:Number) : void
+      {
+         this.m_MessageID = param1;
       }
       
       public function get messageID() : Number
@@ -65,9 +68,9 @@ package
          return this.m_MessageID;
       }
       
-      public function set type(aType:String) : void
+      public function set type(param1:String) : void
       {
-         this.m_Type = aType;
+         this.m_Type = param1;
       }
       
       public function get type() : String
@@ -75,12 +78,12 @@ package
          return this.m_Type;
       }
       
-      public function set data(aData:Object) : void
+      public function set data(param1:Object) : void
       {
-         var prop:String = null;
-         for(prop in aData)
+         var _loc2_:String = null;
+         for(_loc2_ in param1)
          {
-            this.m_Data[prop] = aData[prop];
+            this.m_Data[_loc2_] = param1[_loc2_];
          }
       }
       
@@ -89,9 +92,9 @@ package
          return this.m_Data;
       }
       
-      public function set sound(aSound:String) : void
+      public function set sound(param1:String) : void
       {
-         this.m_Sound = aSound;
+         this.m_Sound = param1;
       }
       
       public function get sound() : String

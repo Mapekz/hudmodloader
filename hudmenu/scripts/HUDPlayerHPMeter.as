@@ -6,7 +6,7 @@ package
    import flash.display.MovieClip;
    import flash.events.Event;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol1819")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol1850")]
    public class HUDPlayerHPMeter extends HealthMeter
    {
       
@@ -46,20 +46,20 @@ package
          addEventListener(EVENT_GLOW_ROLLOFF_COMPLETE,this.onGlowRollOffComplete);
       }
       
-      public function updateGlowMeter(aVal:Number) : void
+      public function updateGlowMeter(param1:Number) : void
       {
-         if(!this.GlowMeter_mc.visible && aVal == 0)
+         if(!this.GlowMeter_mc.visible && param1 == 0)
          {
             return;
          }
-         this.m_GlowMeterPercent = Math.max(0,aVal);
+         this.m_GlowMeterPercent = Math.max(0,param1);
          if(!this.GlowMeter_mc.visible)
          {
             this.GlowMeter_mc.visible = true;
             this.GlowMeter_mc.Glow_mc.gotoAndPlay("rollOn");
             this.m_MeterTween = new Tween(this.GlowMeter_mc.Meter_mc.Fill_mc,"x",None.easeNone,MIN_METER_X,MIN_METER_X + METER_X_DIFFERENCE * this.m_GlowMeterPercent,ANIM_TIME / 1000,true);
          }
-         else if(aVal == 0)
+         else if(param1 == 0)
          {
             this.m_MeterTween = new Tween(this.GlowMeter_mc.Meter_mc.Fill_mc,"x",None.easeNone,this.GlowMeter_mc.Meter_mc.Fill_mc.x,MIN_METER_X,ANIM_TIME / 1000,true);
             this.m_MeterTween.addEventListener(TweenEvent.MOTION_FINISH,this.onTweenFinish);
@@ -74,18 +74,18 @@ package
          }
       }
       
-      override public function SetMeterPercent(afPercent:Number) : *
+      override public function SetMeterPercent(param1:Number) : *
       {
-         super.SetMeterPercent(afPercent);
-         this.PercentText_mc.DisplayText_tf.text = Math.round(afPercent);
+         super.SetMeterPercent(param1);
+         this.PercentText_mc.DisplayText_tf.text = Math.round(param1);
       }
       
-      private function onGlowRollOffComplete(aEvent:Event) : void
+      private function onGlowRollOffComplete(param1:Event) : void
       {
          this.GlowMeter_mc.visible = false;
       }
       
-      private function onTweenFinish(aEvent:TweenEvent) : *
+      private function onTweenFinish(param1:TweenEvent) : *
       {
          this.m_MeterTween.removeEventListener(TweenEvent.MOTION_FINISH,this.onTweenFinish);
          this.GlowMeter_mc.Glow_mc.gotoAndPlay("rollOff");

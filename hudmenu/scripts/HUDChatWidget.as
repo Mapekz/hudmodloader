@@ -4,7 +4,7 @@ package
    import flash.text.TextField;
    import flash.utils.setTimeout;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol1019")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol1050")]
    public dynamic class HUDChatWidget extends BSUIComponent
    {
       
@@ -27,9 +27,11 @@ package
       public function updateChat() : *
       {
          this.ChatText_tf.text = "";
-         for(var i:Number = 0; i < this.ChatMessageArray.length; i++)
+         var _loc1_:Number = 0;
+         while(_loc1_ < this.ChatMessageArray.length)
          {
-            this.ChatText_tf.appendText(this.ChatMessageArray[i]);
+            this.ChatText_tf.appendText(this.ChatMessageArray[_loc1_]);
+            _loc1_++;
          }
          this.ChatText_tf.setSelection(this.ChatText_tf.length,this.ChatText_tf.length);
       }
@@ -40,12 +42,12 @@ package
          this.updateChat();
       }
       
-      public function addChatMessage(ChatMessage:String, Sender:String = "") : *
+      public function addChatMessage(param1:String, param2:String = "") : *
       {
-         var FormattedMessage:* = new String();
+         var _loc3_:* = new String();
          setTimeout(this.removeChatMessage,this.DefaultOnscreenTime);
-         FormattedMessage = Sender + ": " + ChatMessage + "\n";
-         this.ChatMessageArray.push(FormattedMessage);
+         _loc3_ = param2 + ": " + param1 + "\n";
+         this.ChatMessageArray.push(_loc3_);
          this.updateChat();
       }
    }

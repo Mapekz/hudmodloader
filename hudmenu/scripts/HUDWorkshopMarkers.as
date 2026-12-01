@@ -5,7 +5,7 @@ package
    import Shared.AS3.Data.FromClientDataEvent;
    import scaleform.gfx.Extensions;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol789")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol811")]
    public class HUDWorkshopMarkers extends BSUIComponent
    {
       
@@ -28,42 +28,46 @@ package
          BSUIDataManager.Subscribe(DATA_PROVIDER_KEY,this.onMarkersUpdated);
       }
       
-      public function onMarkersUpdated(arEvent:FromClientDataEvent) : void
+      public function onMarkersUpdated(param1:FromClientDataEvent) : void
       {
-         this.MarkersData = arEvent.data.markersA;
+         this.MarkersData = param1.data.markersA;
          SetIsDirty();
       }
       
       override public function redrawUIComponent() : void
       {
-         var markerMC:WorkshopMarker = null;
-         var markerData:Object = null;
+         var _loc3_:WorkshopMarker = null;
+         var _loc4_:Object = null;
          if(this.MarkersData == null)
          {
             return;
          }
-         for(var idx:int = 0; idx < this.MarkersData.length; idx++)
+         var _loc1_:int = 0;
+         while(_loc1_ < this.MarkersData.length)
          {
-            if(idx < this.MarkerMCs.length)
+            if(_loc1_ < this.MarkerMCs.length)
             {
-               markerMC = this.MarkerMCs[idx];
+               _loc3_ = this.MarkerMCs[_loc1_];
             }
             else
             {
-               markerMC = new WorkshopMarker();
-               addChild(markerMC);
-               this.MarkerMCs.push(markerMC);
+               _loc3_ = new WorkshopMarker();
+               addChild(_loc3_);
+               this.MarkerMCs.push(_loc3_);
             }
-            markerData = this.MarkersData[idx];
-            markerMC.x = markerData.fScreenX;
-            markerMC.y = markerData.fScreenY;
-            markerMC.Update(markerData.strDisplayName,markerData.strStateName,markerData.fCapturePct,markerData.bIsOffScreen,markerData.bPlayerInContestRadius);
+            _loc4_ = this.MarkersData[_loc1_];
+            _loc3_.x = _loc4_.fScreenX;
+            _loc3_.y = _loc4_.fScreenY;
+            _loc3_.Update(_loc4_.strDisplayName,_loc4_.strStateName,_loc4_.fCapturePct,_loc4_.bIsOffScreen,_loc4_.bPlayerInContestRadius);
+            _loc1_++;
          }
-         for(var iMC:int = idx; iMC < this.MarkerMCs.length; iMC++)
+         var _loc2_:int = _loc1_;
+         while(_loc2_ < this.MarkerMCs.length)
          {
-            removeChild(this.MarkerMCs[iMC]);
+            removeChild(this.MarkerMCs[_loc2_]);
+            _loc2_++;
          }
-         this.MarkerMCs.length = idx;
+         this.MarkerMCs.length = _loc1_;
       }
    }
 }

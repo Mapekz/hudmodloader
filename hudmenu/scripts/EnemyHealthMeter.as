@@ -2,7 +2,7 @@ package
 {
    import flash.geom.ColorTransform;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol1096")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol1127")]
    public dynamic class EnemyHealthMeter extends HealthMeter
    {
       

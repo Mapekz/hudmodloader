@@ -1,6 +1,6 @@
 package
 {
-   [Embed(source="/_assets/assets.swf", symbol="symbol822")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol853")]
    public dynamic class XPMeterBar extends MeterBarWidget
    {
       

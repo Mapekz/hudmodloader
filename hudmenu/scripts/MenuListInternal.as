@@ -24,14 +24,14 @@ package
          return this._Active;
       }
       
-      public function set Active(aActive:Boolean) : *
+      public function set Active(param1:Boolean) : *
       {
-         this._Active = aActive;
+         this._Active = param1;
       }
       
-      public function set itemRendererClassName(value:String) : void
+      public function set itemRendererClassName(param1:String) : void
       {
-         _itemRendererClassName = value;
+         _itemRendererClassName = param1;
          this.InitRendererClass();
       }
       
@@ -42,13 +42,13 @@ package
       
       public function InitRendererClass() : *
       {
-         var classDef:Object = null;
+         var _loc1_:Object = null;
          if(this.itemRendererClassName)
          {
-            classDef = getDefinitionByName(this.itemRendererClassName);
-            if(classDef is Class)
+            _loc1_ = getDefinitionByName(this.itemRendererClassName);
+            if(_loc1_ is Class)
             {
-               ListEntryClass = classDef as Class;
+               ListEntryClass = _loc1_ as Class;
             }
          }
       }
@@ -58,18 +58,20 @@ package
          return this._menuListData;
       }
       
-      public function set MenuListData(aValue:Array) : void
+      public function set MenuListData(param1:Array) : void
       {
          dispatchEvent(new Event(Event.CHANGE));
-         if(aValue == null)
+         if(param1 == null)
          {
-            aValue = new Array();
+            param1 = new Array();
          }
-         this._menuListData = aValue;
+         this._menuListData = param1;
          entryList.splice(0);
-         for(var i:Number = 0; i < this.MenuListData.length; i++)
+         var _loc2_:Number = 0;
+         while(_loc2_ < this.MenuListData.length)
          {
-            entryList.push(this.MenuListData[i]);
+            entryList.push(this.MenuListData[_loc2_]);
+            _loc2_++;
          }
          filterer.filterArray = entryList;
       }
@@ -97,9 +99,11 @@ package
       public function Collapse() : *
       {
          this._Collapsed = true;
-         for(var i:Number = 0; i < entryList.length; i++)
+         var _loc1_:Number = 0;
+         while(_loc1_ < entryList.length)
          {
-            entryList[i].collapsed = true;
+            entryList[_loc1_].collapsed = true;
+            _loc1_++;
          }
          UpdateList();
       }
@@ -107,18 +111,22 @@ package
       public function Expand() : *
       {
          this._Collapsed = false;
-         for(var i:Number = 0; i < entryList.length; i++)
+         var _loc1_:Number = 0;
+         while(_loc1_ < entryList.length)
          {
-            entryList[i].collapsed = false;
+            entryList[_loc1_].collapsed = false;
+            _loc1_++;
          }
          UpdateList();
       }
       
       public function EnableList() : *
       {
-         for(var i:Number = 0; i < entryList.length; i++)
+         var _loc1_:Number = 0;
+         while(_loc1_ < entryList.length)
          {
-            entryList[i].listDisabled = false;
+            entryList[_loc1_].listDisabled = false;
+            _loc1_++;
          }
          UpdateList();
          this.disableInput_Inspectable = false;
@@ -126,9 +134,11 @@ package
       
       public function DisableList() : *
       {
-         for(var i:Number = 0; i < entryList.length; i++)
+         var _loc1_:Number = 0;
+         while(_loc1_ < entryList.length)
          {
-            entryList[i].listDisabled = true;
+            entryList[_loc1_].listDisabled = true;
+            _loc1_++;
          }
          UpdateList();
          this.disableInput_Inspectable = true;
@@ -136,15 +146,17 @@ package
       
       override protected function PositionEntries() : *
       {
-         var clip:BSScrollingListEntry = null;
+         var _loc2_:BSScrollingListEntry = null;
          super.PositionEntries();
-         var maxWidth:Number = 0;
-         for(var ientryCt:int = 0; ientryCt < iListItemsShown; ientryCt++)
+         var _loc1_:Number = 0;
+         var _loc3_:int = 0;
+         while(_loc3_ < iListItemsShown)
          {
-            clip = GetClipByIndex(ientryCt);
-            maxWidth = Number(Math.max(clip.width,maxWidth));
+            _loc2_ = GetClipByIndex(_loc3_);
+            _loc1_ = Number(Math.max(_loc2_.width,_loc1_));
+            _loc3_++;
          }
-         border.width = maxWidth;
+         border.width = _loc1_;
       }
    }
 }

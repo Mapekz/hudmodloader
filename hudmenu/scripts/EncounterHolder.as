@@ -3,7 +3,7 @@ package
    import Shared.EnumHelper;
    import flash.display.MovieClip;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol1089")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol1120")]
    public class EncounterHolder extends MovieClip
    {
       
@@ -21,16 +21,16 @@ package
          addFrameScript(0,this.frame1,1,this.frame2);
       }
       
-      public function SetIcon(aType:uint, aLevel:uint, aIsBoss:Boolean) : *
+      public function SetIcon(param1:uint, param2:uint, param3:Boolean) : *
       {
-         this.gotoAndStop(this.GetIconTypeFrameLabel(aType));
-         this["Encounter_mc"].gotoAndStop(this.GetIconLevelFrameLabel(aLevel));
-         this["Encounter_mc"].BossIcon_mc.visible = aIsBoss;
+         this.gotoAndStop(this.GetIconTypeFrameLabel(param1));
+         this["Encounter_mc"].gotoAndStop(this.GetIconLevelFrameLabel(param2));
+         this["Encounter_mc"].BossIcon_mc.visible = param3;
       }
       
-      public function GetIconLevelFramePadding(aLevel:uint) : uint
+      public function GetIconLevelFramePadding(param1:uint) : uint
       {
-         switch(aLevel)
+         switch(param1)
          {
             case 1:
                return 0;
@@ -43,9 +43,9 @@ package
          }
       }
       
-      private function GetIconTypeFrameLabel(aType:uint) : String
+      private function GetIconTypeFrameLabel(param1:uint) : String
       {
-         switch(aType)
+         switch(param1)
          {
             case 1:
                return "Skull";
@@ -56,9 +56,9 @@ package
          }
       }
       
-      private function GetIconLevelFrameLabel(aLevel:uint) : String
+      private function GetIconLevelFrameLabel(param1:uint) : String
       {
-         switch(aLevel)
+         switch(param1)
          {
             case 1:
                return "Easy";

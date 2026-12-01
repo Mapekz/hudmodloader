@@ -41,7 +41,7 @@ package
       private var m_MaxNameWidth:uint = 0;
       
       private var m_IconPositionDirty:Boolean = false;
-
+      
       public function EncounterMeter()
       {
          super();
@@ -60,11 +60,11 @@ package
          }
       }
       
-      public function SetMeterPercent(afPercent:Number) : *
+      public function SetMeterPercent(param1:Number) : *
       {
-         if(afPercent >= 0)
+         if(param1 >= 0)
          {
-            this.m_ActiveMeter.Percent = afPercent;
+            this.m_ActiveMeter.Percent = param1;
             visible = true;
          }
          else
@@ -74,25 +74,25 @@ package
          }
       }
       
-      public function SetMeterName(asName:String) : *
+      public function SetMeterName(param1:String) : *
       {
-         var globalPos:Point = null;
-         var halfTextWidth:Number = NaN;
-         var nameUppercase:String = asName.toUpperCase();
-         if(Boolean(this.DisplayText_mc) && this.DisplayText_mc.DisplayText_tf.text != nameUppercase)
+         var _loc3_:Point = null;
+         var _loc4_:Number = NaN;
+         var _loc2_:String = param1.toUpperCase();
+         if(Boolean(this.DisplayText_mc) && this.DisplayText_mc.DisplayText_tf.text != _loc2_)
          {
             this.m_IconPositionDirty = true;
             this.DisplayText_mc.gotoAndStop("OneLine");
             this.DisplayText_mc.DisplayText_tf.width = this.m_MaxNameWidth;
-            this.DisplayText_mc.DisplayText_tf.text = nameUppercase;
+            this.DisplayText_mc.DisplayText_tf.text = _loc2_;
             TextFieldEx.setTextAutoSize(this.DisplayText_mc.DisplayText_tf,TextFieldEx.TEXTAUTOSZ_NONE);
             if(this.DisplayText_mc.DisplayText_tf.textWidth > this.m_MaxNameWidth)
             {
-               halfTextWidth = Math.ceil(this.DisplayText_mc.DisplayText_tf.textWidth / 2) + TEXT_BUFFER;
+               _loc4_ = Math.ceil(this.DisplayText_mc.DisplayText_tf.textWidth / 2) + TEXT_BUFFER;
                this.DisplayText_mc.gotoAndStop("MultiLine");
-               if(halfTextWidth < this.m_MaxNameWidth)
+               if(_loc4_ < this.m_MaxNameWidth)
                {
-                  this.DisplayText_mc.DisplayText_tf.width = halfTextWidth;
+                  this.DisplayText_mc.DisplayText_tf.width = _loc4_;
                }
                else
                {
@@ -100,9 +100,9 @@ package
                }
                TextFieldEx.setTextAutoSize(this.DisplayText_mc.DisplayText_tf,TextFieldEx.TEXTAUTOSZ_SHRINK);
             }
-            this.DisplayText_mc.DisplayText_tf.text = nameUppercase;
-            globalPos = this.localToGlobal(new Point(this.MeterFrame_mc.x + this.MeterFrame_mc.width / 2,0));
-            this.DisplayText_mc.DisplayText_tf.x = this.DisplayText_mc.globalToLocal(globalPos).x - this.DisplayText_mc.DisplayText_tf.width / 2;
+            this.DisplayText_mc.DisplayText_tf.text = _loc2_;
+            _loc3_ = this.localToGlobal(new Point(this.MeterFrame_mc.x + this.MeterFrame_mc.width / 2,0));
+            this.DisplayText_mc.DisplayText_tf.x = this.DisplayText_mc.globalToLocal(_loc3_).x - this.DisplayText_mc.DisplayText_tf.width / 2;
          }
       }
       
@@ -117,20 +117,20 @@ package
          }
       }
       
-      public function SetDamageList(aDamageList:Array) : void
+      public function SetDamageList(param1:Array) : void
       {
          if(this.DoTIconsManager_mc)
          {
-            this.DoTIconsManager_mc.populateIcons(aDamageList);
+            this.DoTIconsManager_mc.populateIcons(param1);
          }
       }
       
-      public function SetEncounter(aType:uint, aLevel:uint) : void
+      public function SetEncounter(param1:uint, param2:uint) : void
       {
-         if(this.m_EncounterIconType != aType || this.m_EncounterIconLevel != aLevel || this.m_IconPositionDirty)
+         if(this.m_EncounterIconType != param1 || this.m_EncounterIconLevel != param2 || this.m_IconPositionDirty)
          {
-            this.m_EncounterIconType = aType;
-            this.m_EncounterIconLevel = aLevel;
+            this.m_EncounterIconType = param1;
+            this.m_EncounterIconLevel = param2;
             if(this.EncounterHolder_mc)
             {
                if(this.m_EncounterIconLevel > 0 && this.m_EncounterIconType > EncounterHolder.ENCOUNTER_TYPE_NONE)
@@ -149,19 +149,19 @@ package
       
       private function onSetIconPosition() : *
       {
-         var textWidthDiff:Number = (this.DisplayText_mc.DisplayText_tf.width - this.DisplayText_mc.DisplayText_tf.textWidth) / 2;
-         var globalPos:Point = this.DisplayText_mc.localToGlobal(new Point(this.DisplayText_mc.DisplayText_tf.x + textWidthDiff,0));
-         this.EncounterHolder_mc.x = this.globalToLocal(globalPos).x - ICON_OFFSET - this.EncounterHolder_mc.width * 0.5;
+         var _loc1_:Number = (this.DisplayText_mc.DisplayText_tf.width - this.DisplayText_mc.DisplayText_tf.textWidth) / 2;
+         var _loc2_:Point = this.DisplayText_mc.localToGlobal(new Point(this.DisplayText_mc.DisplayText_tf.x + _loc1_,0));
+         this.EncounterHolder_mc.x = this.globalToLocal(_loc2_).x - ICON_OFFSET - this.EncounterHolder_mc.width * 0.5;
          removeEventListener(Event.ENTER_FRAME,this.onSetIconPosition);
          this.m_IconPositionDirty = false;
       }
       
-      public function SetMeterHostile(abHostile:Boolean) : *
+      public function SetMeterHostile(param1:Boolean) : *
       {
-         if(abHostile != this.m_Hostile)
+         if(param1 != this.m_Hostile)
          {
-            this.m_Hostile = abHostile;
-            gotoAndStop(abHostile ? "Hostile" : "Nonhostile");
+            this.m_Hostile = param1;
+            gotoAndStop(param1 ? "Hostile" : "Nonhostile");
             this.m_ActiveMeter = this.m_Hostile ? this.MeterBar_mc : this.MeterBarNonhostile_mc;
          }
       }

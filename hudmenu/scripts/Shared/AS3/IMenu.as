@@ -96,14 +96,14 @@ package Shared.AS3
          return this._ButtonHintBar;
       }
       
-      public function set buttonHintBar(aObj:BSButtonHintBar) : *
+      public function set buttonHintBar(param1:BSButtonHintBar) : *
       {
-         this._ButtonHintBar = aObj;
+         this._ButtonHintBar = param1;
       }
       
-      public function set overrideColors(aOverride:Boolean) : *
+      public function set overrideColors(param1:Boolean) : *
       {
-         this.bOverrideColors = aOverride;
+         this.bOverrideColors = param1;
       }
       
       public function get overrideColors() : Boolean
@@ -111,11 +111,11 @@ package Shared.AS3
          return this.bOverrideColors;
       }
       
-      protected function onPlatformRequestEvent(arEvent:Event) : *
+      protected function onPlatformRequestEvent(param1:Event) : *
       {
          if(this.uiPlatform != PlatformChangeEvent.PLATFORM_INVALID)
          {
-            (arEvent as PlatformRequestEvent).RespondToRequest(this.uiPlatform,this.bIsGen9,this.uiController,this.uiKeyboard);
+            (param1 as PlatformRequestEvent).RespondToRequest(this.uiPlatform,this.bIsGen9,this.uiController,this.uiKeyboard);
          }
       }
       
@@ -127,24 +127,24 @@ package Shared.AS3
          stage.addEventListener(FocusEvent.MOUSE_FOCUS_CHANGE,this.onMouseFocusEvent);
          stage.addEventListener(MenuComponentLoadedEvent.MENU_COMPONENT_LOADED,this.OnMenuComponentLoadedEvent);
          menu = this;
-         BSUIDataManager.Subscribe("HUDColors",function(arEvent:FromClientDataEvent):*
+         BSUIDataManager.Subscribe("HUDColors",function(param1:FromClientDataEvent):*
          {
             if(!overrideColors)
             {
                return;
             }
-            var colors:* = arEvent.data;
-            if(colors.hue == 0 && colors.saturation == 0 && colors.value == 0 && colors.contrast == 0)
+            var _loc2_:* = param1.data;
+            if(_loc2_.hue == 0 && _loc2_.saturation == 0 && _loc2_.value == 0 && _loc2_.contrast == 0)
             {
                menu.filters = null;
             }
             else
             {
                colorFilter = new AdjustColor();
-               colorFilter.hue = colors.hue;
-               colorFilter.saturation = colors.saturation;
-               colorFilter.brightness = colors.value;
-               colorFilter.contrast = colors.contrast;
+               colorFilter.hue = _loc2_.hue;
+               colorFilter.saturation = _loc2_.saturation;
+               colorFilter.brightness = _loc2_.value;
+               colorFilter.contrast = _loc2_.contrast;
                mMatrix = colorFilter.CalculateFinalFlatArray();
                mColorMatrix = new ColorMatrixFilter(mMatrix);
                menu.filters = [mColorMatrix];
@@ -159,29 +159,29 @@ package Shared.AS3
          stage.removeEventListener(MenuComponentLoadedEvent.MENU_COMPONENT_LOADED,this.OnMenuComponentLoadedEvent);
       }
       
-      private function OnMenuComponentLoadedEvent(arEvent:MenuComponentLoadedEvent) : *
+      private function OnMenuComponentLoadedEvent(param1:MenuComponentLoadedEvent) : *
       {
-         arEvent.RespondToEvent(this);
+         param1.RespondToEvent(this);
       }
       
-      public function SetPlatform(auiPlatform:uint, abIsGen9:Boolean, auiController:uint, auiKeyboard:uint) : *
+      public function SetPlatform(param1:uint, param2:Boolean, param3:uint, param4:uint) : *
       {
-         this._uiPlatform = auiPlatform;
-         this._bIsGen9 = abIsGen9;
-         this._uiController = auiController;
-         this._uiKeyboard = auiKeyboard;
+         this._uiPlatform = param1;
+         this._bIsGen9 = param2;
+         this._uiController = param3;
+         this._uiKeyboard = param4;
          dispatchEvent(new PlatformChangeEvent(this.uiPlatform,this.bIsGen9,this.uiController,this.uiKeyboard));
       }
       
-      public function SetNuclearWinterMode(abNuclearWinterMode:Boolean) : *
+      public function SetNuclearWinterMode(param1:Boolean) : *
       {
-         this._bNuclearWinterMode = abNuclearWinterMode;
+         this._bNuclearWinterMode = param1;
       }
       
-      public function SetSafeRect(aSafeX:Number, aSafeY:Number) : *
+      public function SetSafeRect(param1:Number, param2:Number) : *
       {
-         this.safeX = aSafeX;
-         this.safeY = aSafeY;
+         this.safeX = param1;
+         this.safeY = param2;
          this.onSetSafeRect();
       }
       
@@ -189,23 +189,23 @@ package Shared.AS3
       {
       }
       
-      private function onFocusLostEvent(event:FocusEvent) : *
+      private function onFocusLostEvent(param1:FocusEvent) : *
       {
          if(this._bRestoreLostFocus)
          {
             this._bRestoreLostFocus = false;
-            stage.focus = event.target as InteractiveObject;
+            stage.focus = param1.target as InteractiveObject;
          }
-         this.onFocusLost(event);
+         this.onFocusLost(param1);
       }
       
-      public function onFocusLost(event:FocusEvent) : *
+      public function onFocusLost(param1:FocusEvent) : *
       {
       }
       
-      protected function onMouseFocusEvent(event:FocusEvent) : *
+      protected function onMouseFocusEvent(param1:FocusEvent) : *
       {
-         if(event.target == null || !(event.target is InteractiveObject))
+         if(param1.target == null || !(param1.target is InteractiveObject))
          {
             stage.focus = null;
          }
@@ -215,23 +215,23 @@ package Shared.AS3
          }
       }
       
-      public function ShrinkFontToFit(textField:TextField, amaxScrollV:int) : *
+      public function ShrinkFontToFit(param1:TextField, param2:int) : *
       {
-         var tfSize:int = 0;
-         var textFormat:TextFormat = textField.getTextFormat();
-         if(this.textFieldSizeMap[textField] == null)
+         var _loc5_:int = 0;
+         var _loc3_:TextFormat = param1.getTextFormat();
+         if(this.textFieldSizeMap[param1] == null)
          {
-            this.textFieldSizeMap[textField] = textFormat.size;
+            this.textFieldSizeMap[param1] = _loc3_.size;
          }
-         textFormat.size = this.textFieldSizeMap[textField];
-         textField.setTextFormat(textFormat);
-         var maxVScroll:int = int(textField.maxScrollV);
-         while(maxVScroll > amaxScrollV && textFormat.size > 4)
+         _loc3_.size = this.textFieldSizeMap[param1];
+         param1.setTextFormat(_loc3_);
+         var _loc4_:int = int(param1.maxScrollV);
+         while(_loc4_ > param2 && _loc3_.size > 4)
          {
-            tfSize = int(textFormat.size as int);
-            textFormat.size = tfSize - 1;
-            textField.setTextFormat(textFormat);
-            maxVScroll = int(textField.maxScrollV);
+            _loc5_ = int(_loc3_.size as int);
+            _loc3_.size = _loc5_ - 1;
+            param1.setTextFormat(_loc3_);
+            _loc4_ = int(param1.maxScrollV);
          }
       }
    }

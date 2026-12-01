@@ -2,7 +2,7 @@ package
 {
    import flash.display.MovieClip;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol567")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol587")]
    public dynamic class PlasmaPistolIcon extends MovieClip
    {
       

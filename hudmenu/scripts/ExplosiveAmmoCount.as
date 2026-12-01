@@ -2,7 +2,7 @@ package
 {
    import Shared.AS3.BSUIComponent;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol1836")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol1867")]
    public dynamic class ExplosiveAmmoCount extends BSUIComponent
    {
       

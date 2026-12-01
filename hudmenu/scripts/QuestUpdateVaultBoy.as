@@ -26,7 +26,7 @@ package
    import flash.utils.*;
    import flash.xml.*;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol901")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol932")]
    public dynamic class QuestUpdateVaultBoy extends VaultBoyImageLoader
    {
       

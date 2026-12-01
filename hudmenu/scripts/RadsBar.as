@@ -1,6 +1,6 @@
 package
 {
-   [Embed(source="/_assets/assets.swf", symbol="symbol1804")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol1835")]
    public dynamic class RadsBar extends MeterBarWidget
    {
       

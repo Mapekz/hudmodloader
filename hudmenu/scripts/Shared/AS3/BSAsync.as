@@ -19,10 +19,13 @@ package Shared.AS3
          super();
       }
       
-      public static function Await(aFuture:MovieClip, aType:int, aClosure:Function, ... rest) : void
+      public static function Await(param1:MovieClip, param2:int, param3:Function, ... rest) : void
       {
          var nextFrameClosure:Function = null;
          var frameLabelClosure:Function = null;
+         var aFuture:MovieClip = param1;
+         var aType:int = param2;
+         var aClosure:Function = param3;
          switch(aType)
          {
             case AWAIT_NEXT_FRAME:

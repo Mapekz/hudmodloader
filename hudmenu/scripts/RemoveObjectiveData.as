@@ -7,11 +7,11 @@ package
       
       private var m_ObjectiveToRemove:HUDQuestTrackerObjective;
       
-      public function RemoveObjectiveData(aObjectiveToRemove:HUDQuestTrackerObjective, aOwningQuest:HUDQuestTrackerEntry)
+      public function RemoveObjectiveData(param1:HUDQuestTrackerObjective, param2:HUDQuestTrackerEntry)
       {
          super();
-         this.m_OwningQuest = aOwningQuest;
-         this.m_ObjectiveToRemove = aObjectiveToRemove;
+         this.m_OwningQuest = param2;
+         this.m_ObjectiveToRemove = param1;
       }
       
       public function get owningQuest() : HUDQuestTrackerEntry

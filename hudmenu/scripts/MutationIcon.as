@@ -2,7 +2,7 @@ package
 {
    import flash.display.MovieClip;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol575")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol595")]
    public dynamic class MutationIcon extends MovieClip
    {
       

@@ -4,7 +4,7 @@ package
    import flash.display.MovieClip;
    import scaleform.gfx.TextFieldEx;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol1975")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol2014")]
    public class HUDPvPScoreboardPlayer extends MovieClip
    {
       
@@ -44,9 +44,9 @@ package
       {
          super();
          TextFieldEx.setTextAutoSize(this.pvpPlayerName_mc.pvpPlayerName_tf,TextFieldEx.TEXTAUTOSZ_SHRINK);
-         var avatarClip:ImageFixture = this.pvpPlayerIcon_mc.pvpIconTransform_mc.PlayerIcon_mc as ImageFixture;
-         avatarClip.clipWidth = avatarClip.width * (1 / avatarClip.scaleX);
-         avatarClip.clipHeight = avatarClip.height * (1 / avatarClip.scaleY);
+         var _loc1_:ImageFixture = this.pvpPlayerIcon_mc.pvpIconTransform_mc.PlayerIcon_mc as ImageFixture;
+         _loc1_.clipWidth = _loc1_.width * (1 / _loc1_.scaleX);
+         _loc1_.clipHeight = _loc1_.height * (1 / _loc1_.scaleY);
       }
       
       public function get data() : Object
@@ -54,134 +54,134 @@ package
          return this.m_Data;
       }
       
-      public function set data(aData:Object) : void
+      public function set data(param1:Object) : void
       {
-         this.m_Data = aData;
-         var selfColorFrame:String = "gold";
-         var scoreColorFrame:String = "gold";
-         var markerLabel:String = "";
+         this.m_Data = param1;
+         var _loc2_:String = "gold";
+         var _loc3_:String = "gold";
+         var _loc4_:String = "";
          this.capsGained_mc.alpha = 0;
          this.capsLost_mc.alpha = 0;
          this.capsRisk_mc.alpha = 0;
          this.capsReward_mc.alpha = 0;
          this.capsBonus_mc.alpha = 0;
          this.capsBonusAvailable_mc.alpha = 0;
-         var actingMemberIndex:Number = 0;
-         var deadMemberIndex:Number = 0;
+         var _loc5_:Number = 0;
+         var _loc6_:Number = 0;
          if(this.m_Data.actingMemberIndex)
          {
-            actingMemberIndex = Number(this.m_Data.actingMemberIndex);
+            _loc5_ = Number(this.m_Data.actingMemberIndex);
          }
          if(this.m_Data.deadMemberIndex)
          {
-            deadMemberIndex = Number(this.m_Data.deadMemberIndex);
+            _loc6_ = Number(this.m_Data.deadMemberIndex);
          }
-         switch(aData.type)
+         switch(param1.type)
          {
             case HUDPvPScoreboard.TYPE_MURDERED:
-               markerLabel = "$$MURDEREDBY";
+               _loc4_ = "$$MURDEREDBY";
                if(!this.m_Data.localPlayerInolved)
                {
-                  markerLabel = this.m_Data.team[actingMemberIndex].playerName.toUpperCase() + " " + markerLabel;
+                  _loc4_ = this.m_Data.team[_loc5_].playerName.toUpperCase() + " " + _loc4_;
                }
-               selfColorFrame = "red";
+               _loc2_ = "red";
                this.capsBonusAvailable_mc.alpha = 1;
                this.PvPVaultBoys_mc.gotoAndStop("murdered");
-               this.pvpPlayerIcon_mc.pvpIconTransform_mc.PlayerIcon_mc.LoadInternal(GlobalFunc.GetAccountIconPath(aData.enemies[actingMemberIndex].avatarId),GlobalFunc.PLAYER_ICON_TEXTURE_BUFFER);
-               this.pvpPlayerName_mc.pvpPlayerName_tf.text = aData.enemies[actingMemberIndex].playerName;
+               this.pvpPlayerIcon_mc.pvpIconTransform_mc.PlayerIcon_mc.LoadInternal(GlobalFunc.GetAccountIconPath(param1.enemies[_loc5_].avatarId),GlobalFunc.PLAYER_ICON_TEXTURE_BUFFER);
+               this.pvpPlayerName_mc.pvpPlayerName_tf.text = param1.enemies[_loc5_].playerName;
                break;
             case HUDPvPScoreboard.TYPE_TEAMDEATH:
             case HUDPvPScoreboard.TYPE_DEATH:
-               markerLabel = "$$KILLEDBYHEADER";
+               _loc4_ = "$$KILLEDBYHEADER";
                if(!this.m_Data.localPlayerInolved)
                {
-                  markerLabel = this.m_Data.team[deadMemberIndex].playerName.toUpperCase() + " " + markerLabel;
+                  _loc4_ = this.m_Data.team[_loc6_].playerName.toUpperCase() + " " + _loc4_;
                }
-               selfColorFrame = "red";
+               _loc2_ = "red";
                this.capsLost_mc.alpha = 1;
                this.capsBonus_mc.alpha = 1;
                this.PvPVaultBoys_mc.gotoAndStop("death");
-               this.pvpPlayerIcon_mc.pvpIconTransform_mc.PlayerIcon_mc.LoadInternal(GlobalFunc.GetAccountIconPath(aData.enemies[actingMemberIndex].avatarId),GlobalFunc.PLAYER_ICON_TEXTURE_BUFFER);
-               this.pvpPlayerName_mc.pvpPlayerName_tf.text = aData.enemies[actingMemberIndex].playerName;
+               this.pvpPlayerIcon_mc.pvpIconTransform_mc.PlayerIcon_mc.LoadInternal(GlobalFunc.GetAccountIconPath(param1.enemies[_loc5_].avatarId),GlobalFunc.PLAYER_ICON_TEXTURE_BUFFER);
+               this.pvpPlayerName_mc.pvpPlayerName_tf.text = param1.enemies[_loc5_].playerName;
                break;
             case HUDPvPScoreboard.TYPE_UNDERATTACK:
-               markerLabel = "$$UNDERATTACK";
+               _loc4_ = "$$UNDERATTACK";
                if(!this.m_Data.localPlayerInolved)
                {
-                  markerLabel = this.m_Data.team[deadMemberIndex].playerName.toUpperCase() + " " + markerLabel;
+                  _loc4_ = this.m_Data.team[_loc6_].playerName.toUpperCase() + " " + _loc4_;
                }
-               selfColorFrame = "gold";
+               _loc2_ = "gold";
                this.capsReward_mc.alpha = 1;
                this.PvPVaultBoys_mc.gotoAndStop("underattack");
-               this.pvpPlayerIcon_mc.pvpIconTransform_mc.PlayerIcon_mc.LoadInternal(GlobalFunc.GetAccountIconPath(aData.enemies[actingMemberIndex].avatarId),GlobalFunc.PLAYER_ICON_TEXTURE_BUFFER);
-               this.pvpPlayerName_mc.pvpPlayerName_tf.text = aData.enemies[actingMemberIndex].playerName;
+               this.pvpPlayerIcon_mc.pvpIconTransform_mc.PlayerIcon_mc.LoadInternal(GlobalFunc.GetAccountIconPath(param1.enemies[_loc5_].avatarId),GlobalFunc.PLAYER_ICON_TEXTURE_BUFFER);
+               this.pvpPlayerName_mc.pvpPlayerName_tf.text = param1.enemies[_loc5_].playerName;
                break;
             case HUDPvPScoreboard.TYPE_ATTACKINGPLAYER:
-               markerLabel = "$$ATTACKINGPLAYER";
+               _loc4_ = "$$ATTACKINGPLAYER";
                if(!this.m_Data.localPlayerInolved)
                {
-                  markerLabel = this.m_Data.team[actingMemberIndex].playerName.toUpperCase() + " " + markerLabel;
+                  _loc4_ = this.m_Data.team[_loc5_].playerName.toUpperCase() + " " + _loc4_;
                }
-               selfColorFrame = "gold";
+               _loc2_ = "gold";
                this.capsReward_mc.alpha = 1;
                this.PvPVaultBoys_mc.gotoAndStop("attackingplayer");
-               this.pvpPlayerIcon_mc.pvpIconTransform_mc.PlayerIcon_mc.LoadInternal(GlobalFunc.GetAccountIconPath(aData.enemies[deadMemberIndex].avatarId),GlobalFunc.PLAYER_ICON_TEXTURE_BUFFER);
-               this.pvpPlayerName_mc.pvpPlayerName_tf.text = aData.enemies[deadMemberIndex].playerName;
+               this.pvpPlayerIcon_mc.pvpIconTransform_mc.PlayerIcon_mc.LoadInternal(GlobalFunc.GetAccountIconPath(param1.enemies[_loc6_].avatarId),GlobalFunc.PLAYER_ICON_TEXTURE_BUFFER);
+               this.pvpPlayerName_mc.pvpPlayerName_tf.text = param1.enemies[_loc6_].playerName;
                break;
             case HUDPvPScoreboard.TYPE_TEAMKILL:
             case HUDPvPScoreboard.TYPE_KILL:
-               markerLabel = "$$KILLEDHEADER";
+               _loc4_ = "$$KILLEDHEADER";
                if(!this.m_Data.localPlayerInolved)
                {
-                  markerLabel = this.m_Data.team[actingMemberIndex].playerName.toUpperCase() + " " + markerLabel;
+                  _loc4_ = this.m_Data.team[_loc5_].playerName.toUpperCase() + " " + _loc4_;
                }
-               selfColorFrame = "green";
+               _loc2_ = "green";
                this.capsGained_mc.alpha = 1;
                this.capsBonus_mc.alpha = 1;
                this.PvPVaultBoys_mc.gotoAndStop("kill");
-               this.pvpPlayerIcon_mc.pvpIconTransform_mc.PlayerIcon_mc.LoadInternal(GlobalFunc.GetAccountIconPath(aData.enemies[deadMemberIndex].avatarId),GlobalFunc.PLAYER_ICON_TEXTURE_BUFFER);
-               this.pvpPlayerName_mc.pvpPlayerName_tf.text = aData.enemies[deadMemberIndex].playerName;
+               this.pvpPlayerIcon_mc.pvpIconTransform_mc.PlayerIcon_mc.LoadInternal(GlobalFunc.GetAccountIconPath(param1.enemies[_loc6_].avatarId),GlobalFunc.PLAYER_ICON_TEXTURE_BUFFER);
+               this.pvpPlayerName_mc.pvpPlayerName_tf.text = param1.enemies[_loc6_].playerName;
                break;
             case HUDPvPScoreboard.TYPE_REVENGE_SEEKER:
-               markerLabel = "$$SEEKINGREVENGE";
+               _loc4_ = "$$SEEKINGREVENGE";
                if(!this.m_Data.localPlayerInolved)
                {
-                  markerLabel = this.m_Data.team[actingMemberIndex].playerName.toUpperCase() + " " + markerLabel;
+                  _loc4_ = this.m_Data.team[_loc5_].playerName.toUpperCase() + " " + _loc4_;
                }
-               selfColorFrame = "gold";
+               _loc2_ = "gold";
                this.capsReward_mc.alpha = 1;
                this.capsBonus_mc.alpha = 1;
                this.PvPVaultBoys_mc.gotoAndStop("attackingplayer");
-               this.pvpPlayerIcon_mc.pvpIconTransform_mc.PlayerIcon_mc.LoadInternal(GlobalFunc.GetAccountIconPath(aData.enemies[deadMemberIndex].avatarId),GlobalFunc.PLAYER_ICON_TEXTURE_BUFFER);
-               this.pvpPlayerName_mc.pvpPlayerName_tf.text = aData.enemies[deadMemberIndex].playerName;
+               this.pvpPlayerIcon_mc.pvpIconTransform_mc.PlayerIcon_mc.LoadInternal(GlobalFunc.GetAccountIconPath(param1.enemies[_loc6_].avatarId),GlobalFunc.PLAYER_ICON_TEXTURE_BUFFER);
+               this.pvpPlayerName_mc.pvpPlayerName_tf.text = param1.enemies[_loc6_].playerName;
                break;
             case HUDPvPScoreboard.TYPE_REVENGE_TARGET:
-               markerLabel = "$$REVENGETARGET";
+               _loc4_ = "$$REVENGETARGET";
                if(!this.m_Data.localPlayerInolved)
                {
-                  markerLabel = this.m_Data.team[deadMemberIndex].playerName.toUpperCase() + " " + markerLabel;
+                  _loc4_ = this.m_Data.team[_loc6_].playerName.toUpperCase() + " " + _loc4_;
                }
-               selfColorFrame = "gold";
+               _loc2_ = "gold";
                this.capsReward_mc.alpha = 1;
                this.capsBonus_mc.alpha = 1;
                this.PvPVaultBoys_mc.gotoAndStop("underattack");
-               this.pvpPlayerIcon_mc.pvpIconTransform_mc.PlayerIcon_mc.LoadInternal(GlobalFunc.GetAccountIconPath(aData.enemies[actingMemberIndex].avatarId),GlobalFunc.PLAYER_ICON_TEXTURE_BUFFER);
-               this.pvpPlayerName_mc.pvpPlayerName_tf.text = aData.enemies[actingMemberIndex].playerName;
+               this.pvpPlayerIcon_mc.pvpIconTransform_mc.PlayerIcon_mc.LoadInternal(GlobalFunc.GetAccountIconPath(param1.enemies[_loc5_].avatarId),GlobalFunc.PLAYER_ICON_TEXTURE_BUFFER);
+               this.pvpPlayerName_mc.pvpPlayerName_tf.text = param1.enemies[_loc5_].playerName;
          }
-         this.pvpStrokeColor_mc.gotoAndStop(selfColorFrame);
-         this.pvpPlayerScoreText_mc.gotoAndStop(scoreColorFrame);
-         this.pvpEnemyScoreText_mc.gotoAndStop(scoreColorFrame);
-         this.pvpVsText_mc.gotoAndStop(scoreColorFrame);
+         this.pvpStrokeColor_mc.gotoAndStop(_loc2_);
+         this.pvpPlayerScoreText_mc.gotoAndStop(_loc3_);
+         this.pvpEnemyScoreText_mc.gotoAndStop(_loc3_);
+         this.pvpVsText_mc.gotoAndStop(_loc3_);
          TextFieldEx.setTextAutoSize(this.pvpPlayerName_mc.pvpPlayerName_tf,TextFieldEx.TEXTAUTOSZ_SHRINK);
-         this.capsGained_mc.capsGained_tf.text = aData.capsGained;
-         this.capsLost_mc.capsLost_tf.text = aData.capsLost;
-         this.capsRisk_mc.capsRisk_tf.text = aData.capsRisk;
-         this.capsReward_mc.capsReward_tf.text = aData.capsReward;
-         if(aData.bountyTargetKilled)
+         this.capsGained_mc.capsGained_tf.text = param1.capsGained;
+         this.capsLost_mc.capsLost_tf.text = param1.capsLost;
+         this.capsRisk_mc.capsRisk_tf.text = param1.capsRisk;
+         this.capsReward_mc.capsReward_tf.text = param1.capsReward;
+         if(param1.bountyTargetKilled)
          {
             this.capsGained_mc.Label_tf.text = "$BOUNTY";
          }
-         else if(aData.revengeTargetKilled)
+         else if(param1.revengeTargetKilled)
          {
             this.capsGained_mc.Label_tf.text = "$REVENGE";
          }
@@ -189,16 +189,16 @@ package
          {
             this.capsGained_mc.Label_tf.text = "$REWARD";
          }
-         if(aData.capsBonus > 0)
+         if(param1.capsBonus > 0)
          {
-            this.capsBonus_mc.capsBonus_tf.text = "+" + aData.capsBonus;
+            this.capsBonus_mc.capsBonus_tf.text = "+" + param1.capsBonus;
          }
          else
          {
             this.capsBonus_mc.capsBonus_tf.text = "";
          }
-         this.pvpIdentifier_mc.pvpIdentifier_tf.text = markerLabel;
-         this.pvpPlayerLevelDisplay_mc.pvpLevelBox_mc.pvpLevelValue_tf.text = aData.enemyLevel;
+         this.pvpIdentifier_mc.pvpIdentifier_tf.text = _loc4_;
+         this.pvpPlayerLevelDisplay_mc.pvpLevelBox_mc.pvpLevelValue_tf.text = param1.enemyLevel;
       }
    }
 }

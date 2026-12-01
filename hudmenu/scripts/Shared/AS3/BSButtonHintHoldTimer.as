@@ -9,15 +9,15 @@ package Shared.AS3
       
       private var m_HoldTime:Number;
       
-      public function BSButtonHintHoldTimer(aHoldTime:Number = 250, aStartTime:Number = -1)
+      public function BSButtonHintHoldTimer(param1:Number = 250, param2:Number = -1)
       {
          super();
-         if(aStartTime < 0)
+         if(param2 < 0)
          {
-            aStartTime = Number(new Date().getTime());
+            param2 = Number(new Date().getTime());
          }
-         this.startTime = aStartTime;
-         this.holdTime = aHoldTime;
+         this.startTime = param2;
+         this.holdTime = param1;
       }
       
       public function get startTime() : Number
@@ -25,9 +25,9 @@ package Shared.AS3
          return this.m_StartTime;
       }
       
-      public function set startTime(aStartTime:Number) : void
+      public function set startTime(param1:Number) : void
       {
-         this.m_StartTime = aStartTime;
+         this.m_StartTime = param1;
       }
       
       public function get holdTime() : Number
@@ -35,22 +35,22 @@ package Shared.AS3
          return this.m_HoldTime;
       }
       
-      public function set holdTime(aHoldTime:Number) : void
+      public function set holdTime(param1:Number) : void
       {
-         this.m_HoldTime = aHoldTime;
+         this.m_HoldTime = param1;
       }
       
       public function get percentComplete() : Number
       {
-         var currTime:Number = Number(new Date().getTime());
-         var percentComplete:* = (currTime - this.startTime) / this.holdTime;
-         return percentComplete > 1 ? 1 : Number(percentComplete);
+         var _loc1_:Number = Number(new Date().getTime());
+         var _loc2_:* = (_loc1_ - this.startTime) / this.holdTime;
+         return _loc2_ > 1 ? 1 : Number(_loc2_);
       }
       
       public function get timeElapsed() : Number
       {
-         var currTime:Number = Number(new Date().getTime());
-         return currTime - this.startTime;
+         var _loc1_:Number = Number(new Date().getTime());
+         return _loc1_ - this.startTime;
       }
       
       public function resetTimer() : *

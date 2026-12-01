@@ -2,7 +2,7 @@ package
 {
    import Shared.AS3.SWFLoaderClip;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol23")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol24")]
    public dynamic class TeammateNameplateEmote extends SWFLoaderClip
    {
       

@@ -82,37 +82,37 @@ package
          }
       }
       
-      private function onTestMouseDown(aEvent:MouseEvent) : void
+      private function onTestMouseDown(param1:MouseEvent) : void
       {
          this.ProcessUserEvent("Activate",true);
       }
       
-      private function onTestMouseUp(aEvent:MouseEvent) : void
+      private function onTestMouseUp(param1:MouseEvent) : void
       {
          this.ProcessUserEvent("Activate",false);
       }
       
-      private function onTestKeyDown(aEvent:KeyboardEvent) : void
+      private function onTestKeyDown(param1:KeyboardEvent) : void
       {
-         if(aEvent.keyCode == Keyboard.F6)
+         if(param1.keyCode == Keyboard.F6)
          {
             this.ProcessUserEvent("Activate",true);
          }
       }
       
-      private function onTestKeyUp(aEvent:KeyboardEvent) : void
+      private function onTestKeyUp(param1:KeyboardEvent) : void
       {
-         if(aEvent.keyCode == Keyboard.F6)
+         if(param1.keyCode == Keyboard.F6)
          {
             this.ProcessUserEvent("Activate",false);
          }
       }
       
-      public function set isHolding(aHolding:Boolean) : void
+      public function set isHolding(param1:Boolean) : void
       {
-         if(aHolding != this.m_IsHolding)
+         if(param1 != this.m_IsHolding)
          {
-            if(aHolding)
+            if(param1)
             {
                addEventListener(Event.ENTER_FRAME,this.updateHeldButtons);
             }
@@ -122,7 +122,7 @@ package
             }
             this.updateHeldButtons();
          }
-         this.m_IsHolding = aHolding;
+         this.m_IsHolding = param1;
       }
       
       public function get isHolding() : Boolean
@@ -130,11 +130,11 @@ package
          return this.m_IsHolding;
       }
       
-      public function set show(aShow:Boolean) : void
+      public function set show(param1:Boolean) : void
       {
-         if(aShow != this.m_Show)
+         if(param1 != this.m_Show)
          {
-            if(aShow)
+            if(param1)
             {
                gotoAndPlay("rollOn");
             }
@@ -143,7 +143,7 @@ package
                gotoAndPlay("rollOff");
             }
          }
-         this.m_Show = aShow;
+         this.m_Show = param1;
       }
       
       public function get show() : Boolean
@@ -151,11 +151,11 @@ package
          return this.m_Show;
       }
       
-      public function set showInventory(aShow:Boolean) : void
+      public function set showInventory(param1:Boolean) : void
       {
-         if(aShow != this.m_ShowInventory)
+         if(param1 != this.m_ShowInventory)
          {
-            if(aShow)
+            if(param1)
             {
                this.m_HeaderTextFormat.align = TextFormatAlign.LEFT;
                this.Internal_mc.gotoAndStop("Inventory");
@@ -167,7 +167,7 @@ package
             }
             this.Header_mc.Header_tf.setTextFormat(this.m_HeaderTextFormat);
          }
-         this.m_ShowInventory = aShow;
+         this.m_ShowInventory = param1;
       }
       
       public function get showInventory() : Boolean
@@ -175,9 +175,9 @@ package
          return this.m_ShowInventory;
       }
       
-      public function set isSyncing(aSyncing:Boolean) : void
+      public function set isSyncing(param1:Boolean) : void
       {
-         this.m_IsSyncing = aSyncing;
+         this.m_IsSyncing = param1;
       }
       
       public function get isSyncing() : Boolean
@@ -185,152 +185,160 @@ package
          return this.m_IsSyncing;
       }
       
-      private function getDataForButtonHint(aButtonInfo:Object) : BSButtonHintData
+      private function getDataForButtonHint(param1:Object) : BSButtonHintData
       {
-         var newData:BSButtonHintData = new BSButtonHintData(aButtonInfo.text,aButtonInfo.buttonHint.szTextPC,aButtonInfo.buttonHint.szTextPS4,aButtonInfo.buttonHint.szTextXB1,1,null);
-         newData.canHold = aButtonInfo.pressAndHold;
-         newData.ButtonEnabled = aButtonInfo.enabled;
-         newData.IsWarning = aButtonInfo.isWarning;
-         return newData;
+         var _loc2_:BSButtonHintData = new BSButtonHintData(param1.text,param1.buttonHint.szTextPC,param1.buttonHint.szTextPS4,param1.buttonHint.szTextXB1,1,null);
+         _loc2_.canHold = param1.pressAndHold;
+         _loc2_.ButtonEnabled = param1.enabled;
+         _loc2_.IsWarning = param1.isWarning;
+         return _loc2_;
       }
       
-      private function buildButtonInfo(aButtonList:Array) : void
+      private function buildButtonInfo(param1:Array) : void
       {
-         var curButtonData:HUDFrobberButtonData = null;
-         var curButtonHint:BSButtonHintData = null;
+         var _loc2_:HUDFrobberButtonData = null;
+         var _loc3_:BSButtonHintData = null;
          this.m_ButtonHintData = new Vector.<BSButtonHintData>();
          this.m_ButtonData = new Array();
-         for(var i:uint = 0; i < aButtonList.length; i++)
+         var _loc4_:uint = 0;
+         while(_loc4_ < param1.length)
          {
-            curButtonHint = this.getDataForButtonHint(aButtonList[i]);
-            this.m_ButtonHintData.push(curButtonHint);
-            if(aButtonList[i].type > BUTTON_TYPE_INVALID)
+            _loc3_ = this.getDataForButtonHint(param1[_loc4_]);
+            this.m_ButtonHintData.push(_loc3_);
+            if(param1[_loc4_].type > BUTTON_TYPE_INVALID)
             {
-               curButtonData = this.m_ButtonData[aButtonList[i].type];
-               if(curButtonData == null)
+               _loc2_ = this.m_ButtonData[param1[_loc4_].type];
+               if(_loc2_ == null)
                {
-                  curButtonData = new HUDFrobberButtonData();
-                  this.m_ButtonData[aButtonList[i].type] = curButtonData;
+                  _loc2_ = new HUDFrobberButtonData();
+                  this.m_ButtonData[param1[_loc4_].type] = _loc2_;
                }
-               curButtonData.setInfo(aButtonList[i].pressAndHold,aButtonList[i],curButtonHint);
+               _loc2_.setInfo(param1[_loc4_].pressAndHold,param1[_loc4_],_loc3_);
             }
+            _loc4_++;
          }
          this.ButtonHintBar_mc.SetButtonHintData(this.m_ButtonHintData);
       }
       
-      private function onDataUpdate(arEvent:FromClientDataEvent) : void
+      private function onDataUpdate(param1:FromClientDataEvent) : void
       {
-         var headerMetrics:TextLineMetrics = null;
-         this.buildButtonInfo(arEvent.data.buttons);
-         this.show = arEvent.data.show;
+         var _loc2_:TextLineMetrics = null;
+         this.buildButtonInfo(param1.data.buttons);
+         this.show = param1.data.show;
          this.showInventory = false;
-         this.isSyncing = arEvent.data.syncing;
-         this.Header_mc.Header_tf.text = arEvent.data.headerText.toUpperCase();
+         this.isSyncing = param1.data.syncing;
+         this.Header_mc.Header_tf.text = param1.data.headerText.toUpperCase();
          if(this.Header_mc.TaggedForSearch_mc)
          {
-            this.Header_mc.TaggedForSearch_mc.visible = arEvent.data.taggedForSearch;
+            this.Header_mc.TaggedForSearch_mc.visible = param1.data.taggedForSearch;
             if(this.Header_mc.TaggedForSearch_mc.visible)
             {
-               headerMetrics = this.Header_mc.Header_tf.getLineMetrics(0);
-               this.Header_mc.TaggedForSearch_mc.x = this.Header_mc.Header_tf.x + headerMetrics.x - this.Header_mc.TaggedForSearch_mc.width - ICON_SPACING;
+               _loc2_ = this.Header_mc.Header_tf.getLineMetrics(0);
+               this.Header_mc.TaggedForSearch_mc.x = this.Header_mc.Header_tf.x + _loc2_.x - this.Header_mc.TaggedForSearch_mc.width - ICON_SPACING;
             }
          }
          this.decideHeaderTextColor();
       }
       
-      private function getButtonTypeFromEvent(aEvent:String) : int
+      private function getButtonTypeFromEvent(param1:String) : int
       {
-         var buttonTypeStrings:Array = new Array("QCAButton","QCXButton","QCYButton","QCBButton");
-         return buttonTypeStrings.indexOf(aEvent);
+         var _loc2_:Array = new Array("QCAButton","QCXButton","QCYButton","QCBButton");
+         return _loc2_.indexOf(param1);
       }
       
-      private function updateHeldButtons(aEvent:Event = null) : void
+      private function updateHeldButtons(param1:Event = null) : void
       {
-         var curButton:HUDFrobberButtonData = null;
-         for(var i:uint = 0; i < BUTTON_TYPE_COUNT; i++)
+         var _loc2_:HUDFrobberButtonData = null;
+         var _loc3_:uint = 0;
+         while(_loc3_ < BUTTON_TYPE_COUNT)
          {
-            curButton = this.m_ButtonData[i];
-            if(curButton != null && curButton.ButtonEnabled)
+            _loc2_ = this.m_ButtonData[_loc3_];
+            if(_loc2_ != null && _loc2_.ButtonEnabled)
             {
-               curButton.updateHoldPercent();
+               _loc2_.updateHoldPercent();
             }
+            _loc3_++;
          }
       }
       
-      private function updateButtonHold(aButtonType:int, aIsHolding:Boolean) : void
+      private function updateButtonHold(param1:int, param2:Boolean) : void
       {
-         var curButton:HUDFrobberButtonData = null;
-         var buttonBeingHeld:Boolean = false;
-         for(var i:uint = 0; i < BUTTON_TYPE_COUNT; i++)
+         var _loc4_:HUDFrobberButtonData = null;
+         var _loc3_:Boolean = false;
+         var _loc5_:uint = 0;
+         while(_loc5_ < BUTTON_TYPE_COUNT)
          {
-            curButton = this.m_ButtonData[i];
-            if(curButton != null)
+            _loc4_ = this.m_ButtonData[_loc5_];
+            if(_loc4_ != null)
             {
-               if(curButton.canHold)
+               if(_loc4_.canHold)
                {
-                  if(aButtonType == i)
+                  if(param1 == _loc5_)
                   {
-                     curButton.isHolding = aIsHolding;
+                     _loc4_.isHolding = param2;
                   }
-                  if(curButton.isHolding)
+                  if(_loc4_.isHolding)
                   {
-                     buttonBeingHeld = true;
+                     _loc3_ = true;
                   }
                }
             }
+            _loc5_++;
          }
-         this.isHolding = buttonBeingHeld;
+         this.isHolding = _loc3_;
       }
       
-      public function ProcessUserEvent(strEventName:String, abPressed:Boolean) : Boolean
+      public function ProcessUserEvent(param1:String, param2:Boolean) : Boolean
       {
-         var curButton:HUDFrobberButtonData = null;
-         var i:uint = 0;
-         var bhandled:Boolean = false;
-         var buttonType:int = this.getButtonTypeFromEvent(strEventName);
-         if(buttonType >= 0)
+         var _loc5_:HUDFrobberButtonData = null;
+         var _loc6_:uint = 0;
+         var _loc3_:Boolean = false;
+         var _loc4_:int = this.getButtonTypeFromEvent(param1);
+         if(_loc4_ >= 0)
          {
-            bhandled = this.m_ButtonData[buttonType] != null;
-            if(abPressed)
+            _loc3_ = this.m_ButtonData[_loc4_] != null;
+            if(param2)
             {
-               this.updateButtonHold(buttonType,true);
+               this.updateButtonHold(_loc4_,true);
             }
             else
             {
-               for(i = 0; i < BUTTON_TYPE_COUNT; i++)
+               _loc6_ = 0;
+               while(_loc6_ < BUTTON_TYPE_COUNT)
                {
-                  curButton = this.m_ButtonData[i];
-                  if(buttonType == i && curButton != null)
+                  _loc5_ = this.m_ButtonData[_loc6_];
+                  if(_loc4_ == _loc6_ && _loc5_ != null)
                   {
-                     if(curButton.canHold && curButton.holdTimeMet)
+                     if(_loc5_.canHold && _loc5_.holdTimeMet)
                      {
                         BSUIDataManager.dispatchEvent(new CustomEvent(EVENT_BUTTON,{
-                           "eButtonType":buttonType,
+                           "eButtonType":_loc4_,
                            "bPressAndHold":true
                         }));
                      }
-                     else if(curButton.canTap)
+                     else if(_loc5_.canTap)
                      {
                         BSUIDataManager.dispatchEvent(new CustomEvent(EVENT_BUTTON,{
-                           "eButtonType":buttonType,
+                           "eButtonType":_loc4_,
                            "bPressAndHold":false
                         }));
                      }
                   }
+                  _loc6_++;
                }
-               this.updateButtonHold(buttonType,false);
+               this.updateButtonHold(_loc4_,false);
             }
          }
-         return bhandled;
+         return _loc3_;
       }
       
       private function decideHeaderTextColor() : void
       {
-         var bhData:* = undefined;
+         var _loc1_:* = undefined;
          this.Header_mc.Header_tf.textColor = GlobalFunc.COLOR_TEXT_HEADER;
-         for each(bhData in this.m_ButtonHintData)
+         for each(_loc1_ in this.m_ButtonHintData)
          {
-            if(bhData.IsWarning)
+            if(_loc1_.IsWarning)
             {
                this.Header_mc.Header_tf.textColor = GlobalFunc.COLOR_WARNING_ACCENT;
                break;

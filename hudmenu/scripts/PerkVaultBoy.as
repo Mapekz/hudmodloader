@@ -2,7 +2,7 @@ package
 {
    import Shared.AS3.PerkVaultBoyContainer;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol1718")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol1749")]
    public dynamic class PerkVaultBoy extends PerkVaultBoyContainer
    {
       

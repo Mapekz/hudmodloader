@@ -8,24 +8,24 @@ package aze.motion.easing
          super();
       }
       
-      public static function easeIn(k:Number) : Number
+      public static function easeIn(param1:Number) : Number
       {
-         return k * k;
+         return param1 * param1;
       }
       
-      public static function easeOut(k:Number) : Number
+      public static function easeOut(param1:Number) : Number
       {
-         return -k * (k - 2);
+         return -param1 * (param1 - 2);
       }
       
-      public static function easeInOut(k:Number) : Number
+      public static function easeInOut(param1:Number) : Number
       {
-         k = k * 2;
-         if(k < 1)
+         param1 = param1 * 2;
+         if(param1 < 1)
          {
-            return 0.5 * k * k;
+            return 0.5 * param1 * param1;
          }
-         return -0.5 * (--k * (k - 2) - 1);
+         return -0.5 * (--param1 * (param1 - 2) - 1);
       }
    }
 }

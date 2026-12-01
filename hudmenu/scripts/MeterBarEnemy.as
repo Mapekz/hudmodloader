@@ -1,6 +1,6 @@
 package
 {
-   [Embed(source="/_assets/assets.swf", symbol="symbol1030")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol1061")]
    public dynamic class MeterBarEnemy extends MeterBarWidget
    {
       

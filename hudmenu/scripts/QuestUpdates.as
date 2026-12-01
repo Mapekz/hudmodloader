@@ -3,7 +3,7 @@ package
    import flash.display.MovieClip;
    import flash.text.TextField;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol287")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol291")]
    public dynamic class QuestUpdates extends MovieClip
    {
       

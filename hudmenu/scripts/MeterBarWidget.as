@@ -6,13 +6,21 @@ package
    public dynamic class MeterBarWidget extends BSUIComponent
    {
       
+      public static const METERBAR_FILL_COLOR_WHITE:String = "white";
+      
+      public static const METERBAR_FILL_COLOR_YELLOW:String = "yellow";
+      
       public var MeterBarInternal_mc:MovieClip;
+      
+      private const MAXIMUM_POSSIBLE_LENGTH:Number = 300;
       
       private var _percent:Number = 0;
       
       private var _previousPercent:Number = 0;
       
       private var _barAlpha:Number = 1;
+      
+      private var m_MaxLength:Number = 300;
       
       public function MeterBarWidget()
       {
@@ -24,12 +32,12 @@ package
          return this._percent;
       }
       
-      public function set Percent(aPercent:Number) : *
+      public function set Percent(param1:Number) : *
       {
          this._previousPercent = this._percent;
-         if(this._percent != aPercent)
+         if(this._percent != param1)
          {
-            this._percent = aPercent;
+            this._percent = param1;
             SetIsDirty();
          }
       }
@@ -39,12 +47,34 @@ package
          return this._barAlpha;
       }
       
-      public function set BarAlpha(aBarAlpha:Number) : *
+      public function set BarAlpha(param1:Number) : *
       {
-         if(this._barAlpha != aBarAlpha)
+         if(this._barAlpha != param1)
          {
-            this._barAlpha = aBarAlpha;
+            this._barAlpha = param1;
             SetIsDirty();
+         }
+      }
+      
+      public function get maxLength() : Number
+      {
+         return this.m_MaxLength;
+      }
+      
+      public function set maxLength(param1:Number) : *
+      {
+         if(this.m_MaxLength != param1 && this.m_MaxLength <= this.MAXIMUM_POSSIBLE_LENGTH)
+         {
+            this.m_MaxLength = param1;
+            SetIsDirty();
+         }
+      }
+      
+      public function SetFillBarColor(param1:String) : *
+      {
+         if(this.MeterBarInternal_mc.Contents.Fill.Container.FillBar)
+         {
+            this.MeterBarInternal_mc.Contents.Fill.Container.FillBar.gotoAndStop(param1);
          }
       }
       
@@ -58,7 +88,7 @@ package
       {
          super.redrawUIComponent();
          this.MeterBarInternal_mc.alpha = this.BarAlpha;
-         this.MeterBarInternal_mc.Contents.Fill.gotoAndStop(this.Percent * 300 + 1);
+         this.MeterBarInternal_mc.Contents.Fill.gotoAndStop(this.Percent * this.maxLength + 1);
          if(this.MeterBarInternal_mc.Contents.Fill.healthBarLeader != null)
          {
             if(this._previousPercent != this._percent)

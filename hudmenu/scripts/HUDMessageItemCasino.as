@@ -2,7 +2,7 @@ package
 {
    import flash.display.MovieClip;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol356")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol360")]
    public class HUDMessageItemCasino extends HUDMessageItemBase
    {
       
@@ -106,22 +106,22 @@ package
          return this.getFanfareClipFromGameType(this.casinoData.casinoGameType) is CasinoHUDWidget;
       }
       
-      private function getFanfareClipFromGameType(aGameType:uint) : MovieClip
+      private function getFanfareClipFromGameType(param1:uint) : MovieClip
       {
-         var returnClip:MovieClip = null;
-         switch(aGameType)
+         var _loc2_:MovieClip = null;
+         switch(param1)
          {
             case CasinoShared.CASINO_GAME_TYPE_DERBY_RACE:
             case CasinoShared.CASINO_GAME_TYPE_SLOTS_1:
             case CasinoShared.CASINO_GAME_TYPE_SLOTS_2:
             case CasinoShared.CASINO_GAME_TYPE_SLOTS_BIG:
-               returnClip = this.CasinoFanfare_mc;
+               _loc2_ = this.CasinoFanfare_mc;
                break;
             case CasinoShared.CASINO_GAME_TYPE_LUCKY_DICE:
             case CasinoShared.CASINO_GAME_TYPE_ROULETTE:
-               returnClip = this.CasinoHUDWidget_mc;
+               _loc2_ = this.CasinoHUDWidget_mc;
          }
-         return returnClip;
+         return _loc2_;
       }
    }
 }

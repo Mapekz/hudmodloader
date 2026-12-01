@@ -15,41 +15,41 @@ package aze.motion.specials
       
       private var frameEnd:*;
       
-      public function PropertyFrame(target:Object, property:*, value:*, next:EazeSpecial)
+      public function PropertyFrame(param1:Object, param2:*, param3:*, param4:EazeSpecial)
       {
-         var parts:Array = null;
-         var label:String = null;
-         var index:int = 0;
-         super(target,property,value,next);
-         var mc:MovieClip = MovieClip(target);
-         if(value is String)
+         var _loc6_:Array = null;
+         var _loc7_:String = null;
+         var _loc8_:int = 0;
+         super(param1,param2,param3,param4);
+         var _loc5_:MovieClip = MovieClip(param1);
+         if(param3 is String)
          {
-            label = value;
-            if(label.indexOf("+") > 0)
+            _loc7_ = param3;
+            if(_loc7_.indexOf("+") > 0)
             {
-               parts = label.split("+");
-               this.frameStart = parts[0];
-               this.frameEnd = label;
+               _loc6_ = _loc7_.split("+");
+               this.frameStart = _loc6_[0];
+               this.frameEnd = _loc7_;
             }
-            else if(label.indexOf(">") > 0)
+            else if(_loc7_.indexOf(">") > 0)
             {
-               parts = label.split(">");
-               this.frameStart = parts[0];
-               this.frameEnd = parts[1];
+               _loc6_ = _loc7_.split(">");
+               this.frameStart = _loc6_[0];
+               this.frameEnd = _loc6_[1];
             }
             else
             {
-               this.frameEnd = label;
+               this.frameEnd = _loc7_;
             }
          }
          else
          {
-            index = int(int(value));
-            if(index <= 0)
+            _loc8_ = int(int(param3));
+            if(_loc8_ <= 0)
             {
-               index += mc.totalFrames;
+               _loc8_ += _loc5_.totalFrames;
             }
-            this.frameEnd = Math.max(1,Math.min(mc.totalFrames,index));
+            this.frameEnd = Math.max(1,Math.min(_loc5_.totalFrames,_loc8_));
          }
       }
       
@@ -58,22 +58,22 @@ package aze.motion.specials
          EazeTween.specialProperties.frame = PropertyFrame;
       }
       
-      override public function init(reverse:Boolean) : void
+      override public function init(param1:Boolean) : void
       {
-         var mc:MovieClip = MovieClip(target);
+         var _loc2_:MovieClip = MovieClip(target);
          if(this.frameStart is String)
          {
-            this.frameStart = this.findLabel(mc,this.frameStart);
+            this.frameStart = this.findLabel(_loc2_,this.frameStart);
          }
          else
          {
-            this.frameStart = mc.currentFrame;
+            this.frameStart = _loc2_.currentFrame;
          }
          if(this.frameEnd is String)
          {
-            this.frameEnd = this.findLabel(mc,this.frameEnd);
+            this.frameEnd = this.findLabel(_loc2_,this.frameEnd);
          }
-         if(reverse)
+         if(param1)
          {
             this.start = this.frameEnd;
             this.delta = this.frameStart - this.start;
@@ -83,33 +83,33 @@ package aze.motion.specials
             this.start = this.frameStart;
             this.delta = this.frameEnd - this.start;
          }
-         mc.gotoAndStop(this.start);
+         _loc2_.gotoAndStop(this.start);
       }
       
-      private function findLabel(mc:MovieClip, name:String) : int
+      private function findLabel(param1:MovieClip, param2:String) : int
       {
-         var label:FrameLabel = null;
-         for each(label in mc.currentLabels)
+         var _loc3_:FrameLabel = null;
+         for each(_loc3_ in param1.currentLabels)
          {
-            if(label.name == name)
+            if(_loc3_.name == param2)
             {
-               return label.frame;
+               return _loc3_.frame;
             }
          }
          return 1;
       }
       
-      override public function update(ke:Number, isComplete:Boolean) : void
+      override public function update(param1:Number, param2:Boolean) : void
       {
-         var mc:MovieClip = MovieClip(target);
-         mc.gotoAndStop(Math.round(this.start + this.delta * ke));
+         var _loc3_:MovieClip = MovieClip(target);
+         _loc3_.gotoAndStop(Math.round(this.start + this.delta * param1));
       }
       
       public function getPreferredDuration() : Number
       {
-         var mc:MovieClip = MovieClip(target);
-         var fps:Number = mc.stage ? Number(mc.stage.frameRate) : 30;
-         return Math.abs(Number(this.delta) / fps);
+         var _loc1_:MovieClip = MovieClip(target);
+         var _loc2_:Number = _loc1_.stage ? Number(_loc1_.stage.frameRate) : 30;
+         return Math.abs(Number(this.delta) / _loc2_);
       }
    }
 }

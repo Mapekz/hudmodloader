@@ -8,9 +8,9 @@ package aze.motion.easing
          super();
       }
       
-      public static function easeNone(k:Number) : Number
+      public static function easeNone(param1:Number) : Number
       {
-         return k;
+         return param1;
       }
    }
 }

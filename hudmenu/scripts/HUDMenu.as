@@ -47,6 +47,10 @@ package
       
       public static const EVENT_QUICK_HOLD_TOGGLE:String = "HUD::QuickHoldToggle";
       
+      public static const EVENT_SHOW_PET_XP:String = "HUD::ShowPetXP";
+      
+      public static const EVENT_HIDE_PET_XP:String = "HUD::HidePetXP";
+      
       public static const EVENT_FOCUS_LOST:String = "BSButtonHintHoldProcessor::FocusLost";
       
       public static const EVENT_SCOREBOARD_CATEGORY_CHANGE:String = "Scoreboard::StatFilterChanged";
@@ -173,8 +177,6 @@ package
       
       public var AnnounceAvailableQuest_mc:MovieClip;
       
-      public var QuestTracker:HUDQuestTracker;
-      
       public var NewQuestTracker_mc:NewQuestTracker;
       
       public var RequestUsername:String = "";
@@ -241,6 +243,8 @@ package
       
       private var m_LevelUpVisible:Boolean = false;
       
+      private var m_PetXPVisible:Boolean = false;
+      
       private var m_RepLevelUpVisible:Boolean = false;
       
       private var m_RepChangeVisible:Boolean = false;
@@ -290,26 +294,25 @@ package
          this.HUDChatBase_mc.HUDChatEntryWidget_mc.ChatEntryText_tf.addEventListener(KeyboardEvent.KEY_UP,this.chatEntryKeyUp);
          this.HUDChatBase_mc.HUDChatEntryWidget_mc.ChatEntryText_tf.addEventListener(FocusEvent.FOCUS_OUT,this.chatEntryFocusOut);
          addEventListener(Event.ADDED_TO_STAGE,this.onAddedToStageEvent);
-         this.QuestTracker = this.TopRightGroup_mc.QuestTracker;
          this.NewQuestTracker_mc = this.TopRightGroup_mc.NewQuestTracker_mc;
-         BSUIDataManager.Subscribe("DeathReviveData",function(event:FromClientDataEvent):*
+         BSUIDataManager.Subscribe("DeathReviveData",function(param1:FromClientDataEvent):*
          {
-            var wholeNumberTime:Number = NaN;
-            var promptData:* = event.data;
-            var showPrompt:Boolean = false;
-            if(promptData.isInBleedout)
+            var _loc4_:Number = NaN;
+            var _loc2_:* = param1.data;
+            var _loc3_:Boolean = false;
+            if(_loc2_.isInBleedout)
             {
-               if(!promptData.bleedoutDisabled)
+               if(!_loc2_.bleedoutDisabled)
                {
-                  if(promptData.timeTillExpire > 0)
+                  if(_loc2_.timeTillExpire > 0)
                   {
-                     showPrompt = true;
-                     wholeNumberTime = Number(Math.ceil(promptData.timeTillExpire));
-                     RevivePrompt_mc.reviveTimer.reviveTime_tf.text = "[" + wholeNumberTime + "s]";
-                     if(m_PrevReviveTime != wholeNumberTime)
+                     _loc3_ = true;
+                     _loc4_ = Number(Math.ceil(_loc2_.timeTillExpire));
+                     RevivePrompt_mc.reviveTimer.reviveTime_tf.text = "[" + _loc4_ + "s]";
+                     if(m_PrevReviveTime != _loc4_)
                      {
                         GlobalFunc.PlayMenuSound("UIMenuCriticallyInjuredCounterDecrement");
-                        m_PrevReviveTime = wholeNumberTime;
+                        m_PrevReviveTime = _loc4_;
                      }
                   }
                   else
@@ -319,13 +322,13 @@ package
                }
                else
                {
-                  showPrompt = true;
+                  _loc3_ = true;
                   RevivePrompt_mc.reviveTimer.reviveTime_tf.text = "";
                }
             }
-            if(showPrompt != m_RevivePromptVisible)
+            if(_loc3_ != m_RevivePromptVisible)
             {
-               if(showPrompt)
+               if(_loc3_)
                {
                   RevivePrompt_mc.gotoAndPlay("rollOn");
                }
@@ -334,7 +337,7 @@ package
                   RevivePrompt_mc.gotoAndPlay("rollOff");
                }
             }
-            m_RevivePromptVisible = showPrompt;
+            m_RevivePromptVisible = _loc3_;
          });
          reviveButtonBar = this.RevivePrompt_mc.ButtonHintBar_mc;
          buttonHintDataV = new Vector.<BSButtonHintData>();
@@ -343,17 +346,17 @@ package
          reviveButtonBar.SetButtonHintData(buttonHintDataV);
          addEventListener(QuestEvent.EVENT_AVAILABLE,this.onQuestAvailable);
          this.LocalEmote_mc.align = EmoteWidget.ALIGN_RIGHT;
-         BSUIDataManager.Subscribe("PVPData",function(arEvent:FromClientDataEvent):*
+         BSUIDataManager.Subscribe("PVPData",function(param1:FromClientDataEvent):*
          {
-            var announcementData:* = arEvent.data;
-            if(announcementData.announcement.length > 0)
+            var _loc2_:* = param1.data;
+            if(_loc2_.announcement.length > 0)
             {
-               onPVPAnnounced(announcementData);
+               onPVPAnnounced(_loc2_);
             }
          });
          this.m_QuestAnnounceQueue = new Vector.<QuestEvent>();
-         this.m_QuestTrackerBaseX = this.QuestTracker.x;
-         this.m_QuestTrackerBaseY = this.QuestTracker.y;
+         this.m_QuestTrackerBaseX = this.NewQuestTracker_mc.x;
+         this.m_QuestTrackerBaseY = this.NewQuestTracker_mc.y;
          this.m_MessagesBaseX = this.HUDNotificationsGroup_mc.Messages_mc.x;
          this.m_MessagesBaseY = this.HUDNotificationsGroup_mc.Messages_mc.y;
          this.m_PromptMessageBaseX = this.HUDNotificationsGroup_mc.PromptMessageHolder_mc.x;
@@ -377,30 +380,38 @@ package
          BSUIDataManager.Subscribe("ScreenResolutionData",this.onResolutionUpdate);
          addEventListener(HUDAnnounceEventWidget.EVENT_ACTIVE,this.onFanfareActive);
          addEventListener(HUDAnnounceEventWidget.EVENT_CLEARED,this.onFanfareCleared);
-         addEventListener(EVENT_LEVELUP_VISIBLE,function(e:Event):*
+         addEventListener(EVENT_LEVELUP_VISIBLE,function(param1:Event):*
          {
             levelUpVisible = true;
          });
-         addEventListener(EVENT_LEVELUP_HIDDEN,function(e:Event):*
+         addEventListener(EVENT_LEVELUP_HIDDEN,function(param1:Event):*
          {
             levelUpVisible = false;
          });
-         addEventListener(HUDReputationUpdatesWidget.EVENT_LEVELUP_VISIBLE,function(e:Event):*
+         addEventListener(EVENT_SHOW_PET_XP,function(param1:Event):*
+         {
+            petXPVisible = true;
+         });
+         addEventListener(EVENT_HIDE_PET_XP,function(param1:Event):*
+         {
+            petXPVisible = false;
+         });
+         addEventListener(HUDReputationUpdatesWidget.EVENT_LEVELUP_VISIBLE,function(param1:Event):*
          {
             repLevelUpVisible = true;
          });
-         addEventListener(HUDReputationUpdatesWidget.EVENT_CHANGE_VISIBLE,function(e:Event):*
+         addEventListener(HUDReputationUpdatesWidget.EVENT_CHANGE_VISIBLE,function(param1:Event):*
          {
             repChangeVisible = true;
          });
-         addEventListener(HUDReputationUpdatesWidget.EVENT_HIDDEN,function(e:Event):*
+         addEventListener(HUDReputationUpdatesWidget.EVENT_HIDDEN,function(param1:Event):*
          {
             repLevelUpVisible = false;
             repChangeVisible = false;
          });
-         addEventListener(EVENT_LEVELUP_START,function(arEvent:CustomEvent):*
+         addEventListener(EVENT_LEVELUP_START,function(param1:CustomEvent):*
          {
-            LevelUpAnimation_mc.LevelUpText.textField.text = arEvent.params.displayText;
+            LevelUpAnimation_mc.LevelUpText.textField.text = param1.params.displayText;
             LevelUpAnimation_mc.gotoAndPlay("On");
          });
          this.m_ValidWantedHUDModes = new Array(HUDModes.ALL,HUDModes.ACTIVATE_TYPE,HUDModes.VERTIBIRD_MODE,HUDModes.POWER_ARMOR,HUDModes.IRON_SIGHTS,HUDModes.DEFAULT_SCOPE_MENU,HUDModes.INSIDE_MEMORY);
@@ -410,9 +421,9 @@ package
          RankPlayerIcon.clipHeight = RankPlayerIcon.height * (1 / RankPlayerIcon.scaleY);
          BSUIDataManager.Subscribe("ScoreboardData",this.onLeaderboardDataUpdate);
          this.m_ScoreboardFilterData = BSUIDataManager.GetDataFromClient("ScoreboardFilterData");
-         BSUIDataManager.Subscribe("ScoreboardFilterData",function(arEvent:FromClientDataEvent):*
+         BSUIDataManager.Subscribe("ScoreboardFilterData",function(param1:FromClientDataEvent):*
          {
-            if(arEvent.data.worldRankFilter.statType == GlobalFunc.STAT_TYPE_INVALID)
+            if(param1.data.worldRankFilter.statType == GlobalFunc.STAT_TYPE_INVALID)
             {
                m_WorldRankFilterOverride = GlobalFunc.STAT_TYPE_SURVIVAL_SCORE;
             }
@@ -547,7 +558,7 @@ package
          addChild(this.errorMessage);
       }
       
-      public function __setPerspectiveProjection_(evt:Event) : void
+      public function __setPerspectiveProjection_(param1:Event) : void
       {
          root.transform.perspectiveProjection.fieldOfView = 1.002611;
          root.transform.perspectiveProjection.projectionCenter = new Point(960,540);
@@ -558,41 +569,62 @@ package
          return this.PartyResolutionContainer_mc.HUDPartyListBase_mc;
       }
       
-      public function set levelUpVisible(aVisible:Boolean) : void
+      public function set levelUpVisible(param1:Boolean) : void
       {
-         this.m_LevelUpVisible = aVisible;
+         this.m_LevelUpVisible = param1;
          this.updateCurrencyUpdatesPos();
-         if(aVisible)
+         if(param1)
          {
             this.HUDNotificationsGroup_mc.XPMeter_mc.gotoAndStop("levelup");
             this.HUDNotificationsGroup_mc.XPMeter_mc.NumberText.visible = false;
             this.HUDNotificationsGroup_mc.XPMeter_mc.NumberText_pet.visible = false;
-            this.HUDNotificationsGroup_mc.XPMeter_mc.PlusSign_pet.visible = false;
-            this.HUDNotificationsGroup_mc.XPMeter_mc.xptext_pet.visible = false;
+            this.HUDNotificationsGroup_mc.XPMeter_mc.NumberText_player.visible = false;
          }
          else
          {
-            this.HUDNotificationsGroup_mc.XPMeter_mc.gotoAndStop("xp");
             this.HUDNotificationsGroup_mc.XPMeter_mc.NumberText.visible = true;
             this.HUDNotificationsGroup_mc.XPMeter_mc.NumberText_pet.visible = true;
-            this.HUDNotificationsGroup_mc.XPMeter_mc.PlusSign_pet.visible = true;
-            this.HUDNotificationsGroup_mc.XPMeter_mc.xptext_pet.visible = true;
+            this.HUDNotificationsGroup_mc.XPMeter_mc.NumberText_player.visible = true;
+            if(this.m_PetXPVisible)
+            {
+               this.HUDNotificationsGroup_mc.XPMeter_mc.gotoAndStop("petxp");
+            }
+            else
+            {
+               this.HUDNotificationsGroup_mc.XPMeter_mc.gotoAndStop("xp");
+            }
          }
       }
       
-      public function set repLevelUpVisible(aVisible:Boolean) : void
+      public function set petXPVisible(param1:Boolean) : void
       {
-         this.m_RepLevelUpVisible = aVisible;
+         if(this.m_PetXPVisible != param1)
+         {
+            this.m_PetXPVisible = param1;
+            if(this.m_PetXPVisible)
+            {
+               this.HUDNotificationsGroup_mc.XPMeter_mc.gotoAndStop("petxp");
+            }
+            else
+            {
+               this.HUDNotificationsGroup_mc.XPMeter_mc.gotoAndStop("xp");
+            }
+         }
+      }
+      
+      public function set repLevelUpVisible(param1:Boolean) : void
+      {
+         this.m_RepLevelUpVisible = param1;
          this.updateCurrencyUpdatesPos();
       }
       
-      public function set repChangeVisible(aVisible:Boolean) : void
+      public function set repChangeVisible(param1:Boolean) : void
       {
-         this.m_RepChangeVisible = aVisible;
+         this.m_RepChangeVisible = param1;
          this.updateCurrencyUpdatesPos();
       }
       
-      public function onAddedToStageEvent(e:Event) : void
+      public function onAddedToStageEvent(param1:Event) : void
       {
          this.onAddedToStage();
       }
@@ -606,11 +638,11 @@ package
          addEventListener(Messages.EVENT_MESSAGE_VISIBILITY_UPDATE,this.onMessageVisibilityUpdate);
       }
       
-      private function onMessageVisibilityUpdate(aEvent:CustomEvent) : void
+      private function onMessageVisibilityUpdate(param1:CustomEvent) : void
       {
-         if(Boolean(aEvent) && Boolean(aEvent.params) && Boolean(aEvent.params.messageType) && aEvent.params.messageType == HUDMessageItemData.TYPE_INFESTATION)
+         if(Boolean(param1) && Boolean(param1.params) && Boolean(param1.params.messageType) && HUDMessageItemData.IsTeamEvent(param1.params.messageType))
          {
-            this.AnnounceEventWidget_mc.SetTrackingButtonVisibility(!aEvent.params.fadedIn);
+            this.AnnounceEventWidget_mc.SetTrackingButtonVisibility(!param1.params.fadedIn);
          }
       }
       
@@ -626,185 +658,185 @@ package
          }
       }
       
-      private function onHUDModeUpdate(arEvent:FromClientDataEvent) : void
+      private function onHUDModeUpdate(param1:FromClientDataEvent) : void
       {
-         var mode:String = arEvent.data.hudMode;
-         var partyXOffset:Number = 0;
-         var partyYOffset:Number = 0;
-         var questXOffset:Number = 0;
-         var questYOffset:Number = 0;
-         var XPBarYOffset:Number = 0;
-         this.m_LastPowerArmor = Boolean(arEvent.data.inPowerArmor) && Boolean(arEvent.data.powerArmorHUDEnabled);
-         switch(mode)
+         var _loc2_:String = param1.data.hudMode;
+         var _loc3_:Number = 0;
+         var _loc4_:Number = 0;
+         var _loc5_:Number = 0;
+         var _loc6_:Number = 0;
+         var _loc7_:Number = 0;
+         this.m_LastPowerArmor = Boolean(param1.data.inPowerArmor) && Boolean(param1.data.powerArmorHUDEnabled);
+         switch(_loc2_)
          {
             case HUDModes.WORKSHOP_MODE:
             case HUDModes.WORKSHOP_NO_CROSSHAIR_MODE:
-               partyXOffset = 100;
-               questXOffset = -285;
-               questYOffset = 80;
+               _loc3_ = 100;
+               _loc5_ = -285;
+               _loc6_ = 80;
                break;
             case HUDModes.INSPECT_MODE:
-               XPBarYOffset = 133;
+               _loc7_ = 133;
          }
-         if(this.m_LastPowerArmor && mode != HUDModes.PHOTO_MODE && mode != HUDModes.MAP_MENU && mode != HUDModes.DIALOGUE_MODE)
+         if(this.m_LastPowerArmor && _loc2_ != HUDModes.PHOTO_MODE && _loc2_ != HUDModes.MAP_MENU && _loc2_ != HUDModes.DIALOGUE_MODE)
          {
-            partyXOffset = 205;
-            partyYOffset = -226;
+            _loc3_ = 205;
+            _loc4_ = -226;
          }
-         this.QuestTracker.x = this.m_QuestTrackerBaseX + questXOffset;
-         this.QuestTracker.y = this.m_QuestTrackerBaseY + questYOffset;
-         this.NewQuestTracker_mc.x = this.m_QuestTrackerBaseX + questXOffset;
-         this.NewQuestTracker_mc.y = this.m_QuestTrackerBaseY + questYOffset;
+         this.NewQuestTracker_mc.x = this.m_QuestTrackerBaseX + _loc5_;
+         this.NewQuestTracker_mc.y = this.m_QuestTrackerBaseY + _loc6_;
          HUDTeamWidget.inPA = this.m_LastPowerArmor;
-         this.HUDPartyListBase_mc.x = this.m_PartyListBaseX + partyXOffset;
-         this.HUDPartyListBase_mc.y = this.m_PartyListBaseY + partyYOffset;
+         this.HUDPartyListBase_mc.x = this.m_PartyListBaseX + _loc3_;
+         this.HUDPartyListBase_mc.y = this.m_PartyListBaseY + _loc4_;
          this.HUDPartyListBase_mc.PartyList.SetIsDirty();
-         this.HUDNotificationsGroup_mc.XPMeter_mc.y = this.m_XPBarBaseY + XPBarYOffset;
-         this.m_ValidWantedHUDMode = this.m_ValidWantedHUDModes.indexOf(mode) != -1;
-         if(mode != this.m_LastHUDMode && (this.m_LastHUDMode == HUDModes.MAP_MENU || this.m_LastHUDMode == HUDModes.PAUSE))
+         this.HUDNotificationsGroup_mc.XPMeter_mc.y = this.m_XPBarBaseY + _loc7_;
+         this.m_ValidWantedHUDMode = this.m_ValidWantedHUDModes.indexOf(_loc2_) != -1;
+         if(_loc2_ != this.m_LastHUDMode && (this.m_LastHUDMode == HUDModes.MAP_MENU || this.m_LastHUDMode == HUDModes.PAUSE))
          {
             this.revertScoreboardFilter();
          }
-         this.m_LastHUDMode = mode;
+         this.m_LastHUDMode = _loc2_;
          this.updateWantedVis();
          this.updateRankVis();
-         this.LevelUpAnimation_mc.visible = mode != HUDModes.PERKS_MODE && mode != HUDModes.LEGENDARY_PERKS_MODE;
+         this.LevelUpAnimation_mc.visible = _loc2_ != HUDModes.PERKS_MODE && _loc2_ != HUDModes.LEGENDARY_PERKS_MODE;
          this.updateHUDNotificationsOffset();
       }
       
-      private function onMenuStackDataUpdate(arEvent:FromClientDataEvent) : void
+      private function onMenuStackDataUpdate(param1:FromClientDataEvent) : void
       {
-         var mapMenuOpen:Boolean = false;
-         var i:* = 0;
-         if(Boolean(arEvent.data) && Boolean(arEvent.data.menuStackA))
+         var _loc2_:Boolean = false;
+         var _loc3_:* = 0;
+         if(Boolean(param1.data) && Boolean(param1.data.menuStackA))
          {
-            mapMenuOpen = false;
-            if(Boolean(arEvent.data) && Boolean(arEvent.data.menuStackA))
+            _loc2_ = false;
+            if(Boolean(param1.data) && Boolean(param1.data.menuStackA))
             {
-               mapMenuOpen = false;
-               for(i = int(arEvent.data.menuStackA.length - 1); i > -1; i--)
+               _loc2_ = false;
+               _loc3_ = int(param1.data.menuStackA.length - 1);
+               while(_loc3_ > -1)
                {
-                  if(arEvent.data.menuStackA[i].menuName == "MapMenu")
+                  if(param1.data.menuStackA[_loc3_].menuName == "MapMenu")
                   {
-                     mapMenuOpen = true;
+                     _loc2_ = true;
                      break;
                   }
+                  _loc3_--;
                }
             }
-            this.TeammateMarkerBase.hideMarkers = mapMenuOpen;
-            this.PetMarkerBase.hideMarkers = mapMenuOpen;
+            this.TeammateMarkerBase.hideMarkers = _loc2_;
+            this.PetMarkerBase.hideMarkers = _loc2_;
          }
       }
       
-      private function onWorkshopStateUpdate(arEvent:FromClientDataEvent) : void
+      private function onWorkshopStateUpdate(param1:FromClientDataEvent) : void
       {
-         this.m_IsFreeCamMode = arEvent.data.freeCamMode;
+         this.m_IsFreeCamMode = param1.data.freeCamMode;
          this.updateHUDNotificationsOffset();
       }
       
       private function updateHUDNotificationsOffset() : void
       {
-         var notificationsXOffset:Number = 0;
-         var notificationsYOffset:Number = 0;
-         var tutorialXOffset:Number = 0;
-         var tutorialYOffset:Number = 0;
-         var bUseMapMessageOffsets:Boolean = false;
-         var isWorkshopMode:* = this.m_LastHUDMode == HUDModes.WORKSHOP_MODE || this.m_LastHUDMode == HUDModes.WORKSHOP_NO_CROSSHAIR_MODE;
-         HUDMessageItemBase.showBottomRight = isWorkshopMode;
-         this.HUDNotificationsGroup_mc.Messages_mc.showBottomRight = isWorkshopMode;
+         var _loc1_:Number = 0;
+         var _loc2_:Number = 0;
+         var _loc3_:Number = 0;
+         var _loc4_:Number = 0;
+         var _loc5_:Boolean = false;
+         var _loc6_:* = this.m_LastHUDMode == HUDModes.WORKSHOP_MODE || this.m_LastHUDMode == HUDModes.WORKSHOP_NO_CROSSHAIR_MODE;
+         HUDMessageItemBase.showBottomRight = _loc6_;
+         this.HUDNotificationsGroup_mc.Messages_mc.showBottomRight = _loc6_;
          switch(this.m_LastHUDMode)
          {
             case HUDModes.DIALOGUE_MODE:
-               notificationsYOffset = NOTIFICATION_OFFSET_Y_DIALOGUE;
-               tutorialYOffset = NOTIFICATION_OFFSET_Y_DIALOGUE;
+               _loc2_ = NOTIFICATION_OFFSET_Y_DIALOGUE;
+               _loc4_ = NOTIFICATION_OFFSET_Y_DIALOGUE;
                break;
             case HUDModes.WORKSHOP_NO_CROSSHAIR_MODE:
             case HUDModes.WORKSHOP_MODE:
-               notificationsXOffset = NOTIFICATION_X_WORKSHOP - this.m_MessagesBaseX;
-               notificationsYOffset = NOTIFICATION_Y_WORKSHOP - this.m_MessagesBaseX;
-               tutorialXOffset = NOTIFICATION_X_WORKSHOP - this.m_TutorialTextBaseX - TUTORIAL_X_PADDING;
-               tutorialYOffset = NOTIFICATION_Y_WORKSHOP - this.m_TutorialTextBaseY - TUTORIAL_Y_PADDING;
+               _loc1_ = NOTIFICATION_X_WORKSHOP - this.m_MessagesBaseX;
+               _loc2_ = NOTIFICATION_Y_WORKSHOP - this.m_MessagesBaseX;
+               _loc3_ = NOTIFICATION_X_WORKSHOP - this.m_TutorialTextBaseX - TUTORIAL_X_PADDING;
+               _loc4_ = NOTIFICATION_Y_WORKSHOP - this.m_TutorialTextBaseY - TUTORIAL_Y_PADDING;
                break;
             case HUDModes.CONTAINER_MODE:
-               notificationsYOffset = NOTIFICATION_OFFSET_Y_CONTAINER;
-               tutorialYOffset = NOTIFICATION_OFFSET_Y_CONTAINER;
+               _loc2_ = NOTIFICATION_OFFSET_Y_CONTAINER;
+               _loc4_ = NOTIFICATION_OFFSET_Y_CONTAINER;
                break;
             case HUDModes.MAP_MENU:
                if(this.m_WorldType == GlobalFunc.WORLD_TYPE_SURVIVAL)
                {
-                  notificationsYOffset = NOTIFICATION_OFFSET_Y_MAP_SURVIVAL;
-                  tutorialYOffset = NOTIFICATION_OFFSET_Y_MAP_SURVIVAL;
+                  _loc2_ = NOTIFICATION_OFFSET_Y_MAP_SURVIVAL;
+                  _loc4_ = NOTIFICATION_OFFSET_Y_MAP_SURVIVAL;
                }
                else if(this.m_WorldType == GlobalFunc.WORLD_TYPE_NORMAL || this.m_WorldType == GlobalFunc.WORLD_TYPE_PRIVATE)
                {
-                  notificationsXOffset = NOTIFICATION_OFFSET_X_MAP;
-                  notificationsYOffset = NOTIFICATION_OFFSET_Y_MAP;
-                  tutorialXOffset = NOTIFICATION_OFFSET_X_MAP;
-                  tutorialYOffset = NOTIFICATION_OFFSET_Y_MAP;
-                  bUseMapMessageOffsets = true;
+                  _loc1_ = NOTIFICATION_OFFSET_X_MAP;
+                  _loc2_ = NOTIFICATION_OFFSET_Y_MAP;
+                  _loc3_ = NOTIFICATION_OFFSET_X_MAP;
+                  _loc4_ = NOTIFICATION_OFFSET_Y_MAP;
+                  _loc5_ = true;
                }
          }
-         this.HUDNotificationsGroup_mc.Messages_mc.x = this.m_MessagesBaseX + (bUseMapMessageOffsets ? NOTIFICATION_OFFSET_X_MAP_MESSAGES : notificationsXOffset);
-         this.HUDNotificationsGroup_mc.Messages_mc.y = this.m_MessagesBaseY + (bUseMapMessageOffsets ? NOTIFICATION_OFFSET_Y_MAP_MESSAGES : notificationsYOffset);
-         this.HUDNotificationsGroup_mc.PromptMessageHolder_mc.x = this.m_PromptMessageBaseX + (bUseMapMessageOffsets ? NOTIFICATION_OFFSET_X_MAP_MESSAGES : notificationsXOffset);
-         this.HUDNotificationsGroup_mc.PromptMessageHolder_mc.y = this.m_PromptMessageBaseY + (bUseMapMessageOffsets ? NOTIFICATION_OFFSET_Y_MAP_MESSAGES : notificationsYOffset);
-         this.HUDNotificationsGroup_mc.TutorialText_mc.x = this.m_TutorialTextBaseX + tutorialXOffset;
-         this.HUDNotificationsGroup_mc.TutorialText_mc.y = this.m_TutorialTextBaseY + tutorialYOffset;
+         this.HUDNotificationsGroup_mc.Messages_mc.x = this.m_MessagesBaseX + (_loc5_ ? NOTIFICATION_OFFSET_X_MAP_MESSAGES : _loc1_);
+         this.HUDNotificationsGroup_mc.Messages_mc.y = this.m_MessagesBaseY + (_loc5_ ? NOTIFICATION_OFFSET_Y_MAP_MESSAGES : _loc2_);
+         this.HUDNotificationsGroup_mc.PromptMessageHolder_mc.x = this.m_PromptMessageBaseX + (_loc5_ ? NOTIFICATION_OFFSET_X_MAP_MESSAGES : _loc1_);
+         this.HUDNotificationsGroup_mc.PromptMessageHolder_mc.y = this.m_PromptMessageBaseY + (_loc5_ ? NOTIFICATION_OFFSET_Y_MAP_MESSAGES : _loc2_);
+         this.HUDNotificationsGroup_mc.TutorialText_mc.x = this.m_TutorialTextBaseX + _loc3_;
+         this.HUDNotificationsGroup_mc.TutorialText_mc.y = this.m_TutorialTextBaseY + _loc4_;
          this.TopRightGroup_mc.enabled = !bNuclearWinterMode;
          this.TopRightGroup_mc.visible = !bNuclearWinterMode;
          this.AnnounceEventWidget_mc.enabled = !bNuclearWinterMode;
          this.AnnounceEventWidget_mc.visible = !bNuclearWinterMode;
          this.AnnounceAvailableQuest_mc.enabled = !bNuclearWinterMode;
          this.AnnounceAvailableQuest_mc.visible = !bNuclearWinterMode;
-         var Compass:HUDCompassWidget = this.CompassWidget_mc as HUDCompassWidget;
-         Compass.bNuclearWinterMode = bNuclearWinterMode;
+         var _loc7_:HUDCompassWidget = this.CompassWidget_mc as HUDCompassWidget;
+         _loc7_.bNuclearWinterMode = bNuclearWinterMode;
       }
       
       private function updateRankVis() : void
       {
-         var rankVisible:Boolean = this.m_ValidWantedHUDMode && this.m_WorldType == GlobalFunc.WORLD_TYPE_SURVIVAL && (this.m_ScoreboardRank > 1 || this.m_ScoreboardValue > 0);
-         if(this.ScoreboardRank_mc.visible != rankVisible)
+         var _loc1_:Boolean = this.m_ValidWantedHUDMode && this.m_WorldType == GlobalFunc.WORLD_TYPE_SURVIVAL && (this.m_ScoreboardRank > 1 || this.m_ScoreboardValue > 0);
+         if(this.ScoreboardRank_mc.visible != _loc1_)
          {
-            this.ScoreboardRank_mc.visible = rankVisible;
+            this.ScoreboardRank_mc.visible = _loc1_;
          }
-         var wantedOffset:Number = 0;
+         var _loc2_:Number = 0;
          if(this.m_IsWanted)
          {
-            wantedOffset += this.YouAreWanted_mc.Sizer_mc.height + WANTED_SCOREBOARD_RANK_Y_OFFSET;
+            _loc2_ += this.YouAreWanted_mc.Sizer_mc.height + WANTED_SCOREBOARD_RANK_Y_OFFSET;
          }
          if(this.m_LastPowerArmor)
          {
-            this.ScoreboardRank_mc.y = this.m_RankBaseY - WANTED_POWER_ARMOR_Y_OFFSET - wantedOffset;
+            this.ScoreboardRank_mc.y = this.m_RankBaseY - WANTED_POWER_ARMOR_Y_OFFSET - _loc2_;
          }
          else
          {
-            this.ScoreboardRank_mc.y = this.m_RankBaseY - wantedOffset;
+            this.ScoreboardRank_mc.y = this.m_RankBaseY - _loc2_;
          }
       }
       
-      private function updateWantedVis(aBounty:Number = 0) : void
+      private function updateWantedVis(param1:Number = 0) : void
       {
-         var wantedVisible:Boolean = this.m_ValidWantedHUDMode && this.m_IsWanted;
-         if(this.YouAreWanted_mc.visible != wantedVisible)
+         var _loc2_:Boolean = this.m_ValidWantedHUDMode && this.m_IsWanted;
+         if(this.YouAreWanted_mc.visible != _loc2_)
          {
-            this.YouAreWanted_mc.visible = wantedVisible;
-            if(wantedVisible)
+            this.YouAreWanted_mc.visible = _loc2_;
+            if(_loc2_)
             {
                this.YouAreWanted_mc.gotoAndPlay("rollOn");
             }
          }
-         else if(wantedVisible && aBounty > 0 && aBounty > this.m_LastBounty)
+         else if(_loc2_ && param1 > 0 && param1 > this.m_LastBounty)
          {
             this.YouAreWanted_mc.gotoAndPlay("update");
          }
-         if(aBounty > 0)
+         if(param1 > 0)
          {
-            this.YouAreWanted_mc.bountyAmount.bounty_tf.text = aBounty;
+            this.YouAreWanted_mc.bountyAmount.bounty_tf.text = param1;
             if(this.m_LastBounty == 0)
             {
                GlobalFunc.PlayMenuSound("UIBountyStingerRecipient");
             }
-            this.m_LastBounty = aBounty;
+            this.m_LastBounty = param1;
          }
          if(this.m_LastPowerArmor)
          {
@@ -833,13 +865,13 @@ package
          }
       }
       
-      private function onLeaderboardDataUpdate(arEvent:FromClientDataEvent) : void
+      private function onLeaderboardDataUpdate(param1:FromClientDataEvent) : void
       {
-         var rankInfo:* = arEvent.data.localScoreboardEntry;
-         this.m_ScoreboardRank = rankInfo.rank;
-         this.m_ScoreboardValue = rankInfo.value;
+         var _loc2_:* = param1.data.localScoreboardEntry;
+         this.m_ScoreboardRank = _loc2_.rank;
+         this.m_ScoreboardValue = _loc2_.value;
          this.ScoreboardRank_mc.LeaderBoardRank_mc.LeaderBoardRank_tf.text = this.m_ScoreboardRank;
-         this.ScoreboardRank_mc.AccountIcon_mc.LoadInternal(GlobalFunc.GetAccountIconPath(rankInfo.iconPath),GlobalFunc.PLAYER_ICON_TEXTURE_BUFFER);
+         this.ScoreboardRank_mc.AccountIcon_mc.LoadInternal(GlobalFunc.GetAccountIconPath(_loc2_.iconPath),GlobalFunc.PLAYER_ICON_TEXTURE_BUFFER);
          if(this.m_ScoreboardRank >= 1 && this.m_ScoreboardRank <= 3)
          {
             this.ScoreboardRank_mc.RankPip_mc.visible = true;
@@ -852,31 +884,31 @@ package
          this.updateRankVis();
       }
       
-      private function onAccountInfoUpdate(arEvent:FromClientDataEvent) : void
+      private function onAccountInfoUpdate(param1:FromClientDataEvent) : void
       {
-         this.m_WorldType = arEvent.data.worldType;
+         this.m_WorldType = param1.data.worldType;
          this.updateHUDNotificationsOffset();
          this.updateRankVis();
       }
       
-      private function onResolutionUpdate(arEvent:FromClientDataEvent) : *
+      private function onResolutionUpdate(param1:FromClientDataEvent) : *
       {
-         gotoAndStop(arEvent.data.AspectRatio);
+         gotoAndStop(param1.data.AspectRatio);
       }
       
       private function isUniqueFanfareVisible() : Boolean
       {
-         var uniqueMC:* = this.AnnounceEventWidget_mc.UniqueItemContainer_mc;
-         return Boolean(uniqueMC) && uniqueMC.currentFrameLabel != "off";
+         var _loc1_:* = this.AnnounceEventWidget_mc.UniqueItemContainer_mc;
+         return Boolean(_loc1_) && _loc1_.currentFrameLabel != "off";
       }
       
       private function isOtherFanfareVisible() : Boolean
       {
-         var isClipActive:Function = function(currClip:MovieClip):Boolean
+         var isClipActive:Function = function(param1:MovieClip):Boolean
          {
-            if(currClip != null && currClip.currentFrameLabel != null)
+            if(param1 != null && param1.currentFrameLabel != null)
             {
-               return currClip.currentFrameLabel != "off";
+               return param1.currentFrameLabel != "off";
             }
             return false;
          };
@@ -890,13 +922,13 @@ package
       
       private function updateStealthMeterVisibility() : void
       {
-         var bUniqueVisible:Boolean = this.isUniqueFanfareVisible();
-         var bOtherVisible:Boolean = this.isOtherFanfareVisible();
-         if(bUniqueVisible)
+         var _loc1_:Boolean = this.isUniqueFanfareVisible();
+         var _loc2_:Boolean = this.isOtherFanfareVisible();
+         if(_loc1_)
          {
             this.m_UniqueFanfareActive = true;
          }
-         if(this.m_UniqueFanfareActive && !bOtherVisible)
+         if(this.m_UniqueFanfareActive && !_loc2_)
          {
             this.TopCenterGroup_mc.StealthMeter_mc.visible = true;
             this.TopCenterGroup_mc.StealthMeter_mc.gotoAndPlay("rollOn");
@@ -907,14 +939,13 @@ package
          }
       }
       
-      private function onFanfareActive(e:Event) : *
+      private function onFanfareActive(param1:Event) : *
       {
          this.updateStealthMeterVisibility();
-         this.QuestTracker.SetAnimationBlocked(true);
          this.m_FanfareAnimating = true;
       }
       
-      private function onFanfareCleared(e:Event) : *
+      private function onFanfareCleared(param1:Event) : *
       {
          if(!this.isUniqueFanfareVisible())
          {
@@ -923,52 +954,52 @@ package
          this.updateStealthMeterVisibility();
          this.TopCenterGroup_mc.StealthMeter_mc.gotoAndPlay("rollOn");
          this.TopCenterGroup_mc.StealthMeter_mc.visible = true;
-         this.QuestTracker.SetAnimationBlocked(false);
          this.m_FanfareAnimating = false;
       }
       
-      private function onRadialMenuStatusUpdate(arEvent:FromClientDataEvent) : void
+      private function onRadialMenuStatusUpdate(param1:FromClientDataEvent) : void
       {
-         this.CompassWidget_mc.y = arEvent.data.isShowing ? this.m_CompassBaseY + 1500 : this.m_CompassBaseY;
+         this.CompassWidget_mc.y = param1.data.isShowing ? this.m_CompassBaseY + 1500 : this.m_CompassBaseY;
       }
       
       private function evaluateQuestAnnounceQueue() : void
       {
-         var nextEvent:QuestEvent = null;
+         var _loc1_:QuestEvent = null;
          if(!this.m_QuestAnnounceBusy && this.m_QuestAnnounceQueue.length > 0)
          {
-            nextEvent = this.m_QuestAnnounceQueue.shift();
-            switch(nextEvent.type)
+            _loc1_ = this.m_QuestAnnounceQueue.shift();
+            switch(_loc1_.type)
             {
                case QuestEvent.EVENT_AVAILABLE:
-                  this.onQuestAvailable(nextEvent);
+                  this.onQuestAvailable(_loc1_);
             }
          }
       }
       
-      public function onDpadPress(direction:String) : *
+      public function onDpadPress(param1:String) : *
       {
-         var stimpaks:String = String(Math.max(BSUIDataManager.GetDataFromClient("CharacterInfoData").data.StimpakCount - 1,0));
-         this.dpadMapContainer.DpadMap_mc.StimpakText_mc.StimpakText_tf.text = stimpaks;
+         var _loc2_:String = String(Math.max(BSUIDataManager.GetDataFromClient("CharacterInfoData").data.StimpakCount - 1,0));
+         this.dpadMapContainer.DpadMap_mc.StimpakText_mc.StimpakText_tf.text = _loc2_;
          this.dpadMapContainer.gotoAndPlay("dPadOn");
-         this.DpadMap_mc.gotoAndStop(direction);
+         this.DpadMap_mc.gotoAndStop(param1);
       }
       
-      public function onQuestAvailable(aEvent:QuestEvent) : void
+      public function onQuestAvailable(param1:QuestEvent) : void
       {
          if(this.m_QuestAnnounceBusy)
          {
-            this.m_QuestAnnounceQueue.push(aEvent);
+            this.m_QuestAnnounceQueue.push(param1);
             return;
          }
-         if(aEvent.pvpFlag)
+         if(param1.pvpFlag)
          {
-            this.onPVPAnnounced(aEvent.data);
+            this.onPVPAnnounced(param1.data);
          }
       }
       
-      public function onPVPAnnounced(eData:Object) : void
+      public function onPVPAnnounced(param1:Object) : void
       {
+         var eData:Object = param1;
          if(this.m_QuestAnnounceBusy)
          {
             this.m_QuestAnnounceQueue.push(new QuestEvent(QuestEvent.EVENT_AVAILABLE,eData,true,false,true));
@@ -996,11 +1027,11 @@ package
          },11000);
       }
       
-      public function onCharacterInfoUpdate(arEvent:FromClientDataEvent) : void
+      public function onCharacterInfoUpdate(param1:FromClientDataEvent) : void
       {
-         this.LocalEmote_mc.entityID = arEvent.data.entityID;
-         this.m_IsWanted = arEvent.data.wanted;
-         if(arEvent.data.showNetworkIndicator)
+         this.LocalEmote_mc.entityID = param1.data.entityID;
+         this.m_IsWanted = param1.data.wanted;
+         if(param1.data.showNetworkIndicator)
          {
             this.networkIndicator_mc.visible = true;
          }
@@ -1008,7 +1039,7 @@ package
          {
             this.networkIndicator_mc.visible = false;
          }
-         this.updateWantedVis(arEvent.data.bounty);
+         this.updateWantedVis(param1.data.bounty);
          this.updateRankVis();
       }
       
@@ -1027,13 +1058,13 @@ package
          BSUIDataManager.dispatchEvent(new CustomEvent(ON_ENDEDITTEXT,{"tag":"Chat"}));
       }
       
-      internal function chatEntryKeyUp(event:KeyboardEvent) : void
+      internal function chatEntryKeyUp(param1:KeyboardEvent) : void
       {
-         if(event.keyCode == Keyboard.ESCAPE)
+         if(param1.keyCode == Keyboard.ESCAPE)
          {
             this.resetChatMode();
          }
-         if(event.keyCode == Keyboard.ENTER)
+         if(param1.keyCode == Keyboard.ENTER)
          {
             this.sendChatMessage(this.HUDChatBase_mc.HUDChatEntryWidget_mc.ChatEntryText_tf.text);
             this.resetChatMode();
@@ -1041,79 +1072,79 @@ package
          }
       }
       
-      internal function chatEntryFocusOut(event:FocusEvent) : void
+      internal function chatEntryFocusOut(param1:FocusEvent) : void
       {
          this.resetChatMode();
       }
       
-      public function sendChatMessage(Message:String) : *
+      public function sendChatMessage(param1:String) : *
       {
-         var Username:String = "NoUsername";
+         var _loc2_:String = "NoUsername";
          if(this.CharacterInfoData)
          {
-            Username = this.CharacterInfoData.name;
+            _loc2_ = this.CharacterInfoData.name;
          }
-         if(Message.length > 0 && Message != "")
+         if(param1.length > 0 && param1 != "")
          {
-            BSUIDataManager.dispatchEvent(new NetworkedUIEvent("networked::UIEVENT","ChatMessage",Username,"All",Message));
+            BSUIDataManager.dispatchEvent(new NetworkedUIEvent("networked::UIEVENT","ChatMessage",_loc2_,"All",param1));
          }
       }
       
-      public function OnNetworkedUIEventReceived(EventType:String, EventSender:String, EventTarget:String, EventData:String) : *
+      public function OnNetworkedUIEventReceived(param1:String, param2:String, param3:String, param4:String) : *
       {
-         if(EventType == "ChatMessage")
+         if(param1 == "ChatMessage")
          {
-            this.HUDChatBase_mc.HUDChatWidget_mc.addChatMessage(EventData,EventSender);
+            this.HUDChatBase_mc.HUDChatWidget_mc.addChatMessage(param4,param2);
          }
       }
       
-      private function onFFEvent(arEvent:FromClientDataEvent) : void
+      private function onFFEvent(param1:FromClientDataEvent) : void
       {
-         var data:* = arEvent.data;
-         if(GlobalFunc.HasFFEvent(data,EVENT_FOCUS_LOST))
+         var _loc2_:* = param1.data;
+         if(GlobalFunc.HasFFEvent(_loc2_,EVENT_FOCUS_LOST))
          {
             this.clearButtonHold();
          }
       }
       
-      public function ProcessUserEvent(strEventName:String, abPressed:Boolean) : Boolean
+      public function ProcessUserEvent(param1:String, param2:Boolean) : Boolean
       {
-         var data:Object = null;
+         var _loc4_:Object = null;
          this.m_FanfareAnimating = true;
-         var bhandled:Boolean = false;
-         dispatchEvent(new HUDModUserEvent(strEventName,abPressed));
-         if(this.FrobberWidget_mc.show && !bhandled)
+         var _loc3_:Boolean = false;
+         dispatchEvent(new HUDModUserEvent(param1,param2));
+         if(this.FrobberWidget_mc.show && !_loc3_)
          {
-            bhandled = this.FrobberWidget_mc.ProcessUserEvent(strEventName,abPressed);
+            _loc3_ = this.FrobberWidget_mc.ProcessUserEvent(param1,param2);
          }
-         if(Boolean(!bhandled) && Boolean(this.HUDNotificationsGroup_mc.Messages_mc.pressAndHoldActive) && Boolean(this.HUDNotificationsGroup_mc.Messages_mc.currentPressAndHoldMessage))
+         if(Boolean(!_loc3_) && Boolean(this.HUDNotificationsGroup_mc.Messages_mc.pressAndHoldActive) && Boolean(this.HUDNotificationsGroup_mc.Messages_mc.currentPressAndHoldMessage))
          {
-            data = {
-               "eventName":strEventName,
-               "pressed":abPressed,
+            _loc4_ = {
+               "eventName":param1,
+               "pressed":param2,
                "buttonsOrBar":this.HUDNotificationsGroup_mc.Messages_mc.currentPressAndHoldMessage.ButtonHintBar_mc,
                "handled":false
             };
-            this.m_HoldProcessor.processButtonHold(data);
-            bhandled = Boolean(data.handled);
+            this.m_HoldProcessor.processButtonHold(_loc4_);
+            _loc3_ = Boolean(_loc4_.handled);
          }
-         if(this.m_FanfareAnimating && !bhandled)
+         if(this.m_FanfareAnimating && !_loc3_)
          {
-            bhandled = this.AnnounceEventWidget_mc.ProcessUserEvent(strEventName,abPressed);
+            _loc3_ = this.AnnounceEventWidget_mc.ProcessUserEvent(param1,param2);
          }
-         if(!bhandled && !abPressed)
+         if(!_loc3_ && !param2)
          {
-            switch(strEventName)
+            switch(param1)
             {
                case "TeamChat":
                   if(this.ControlMapData.textEntryMode == "")
                   {
                      this.enterChatMode();
                   }
-                  bhandled = true;
+                  _loc3_ = true;
             }
          }
-         return bhandled;
+         return _loc3_;
       }
       
       private function clearButtonHold() : void
@@ -1126,30 +1157,30 @@ package
          }
       }
       
-      public function onButtonPressEvent(strInputEventName:String, strDispatchEventName:String, abButtonDisplayed:Boolean = false, aDataID:uint = 0) : Boolean
+      public function onButtonPressEvent(param1:String, param2:String, param3:Boolean = false, param4:uint = 0) : Boolean
       {
-         var bhandled:* = false;
-         if(strDispatchEventName != "")
+         var _loc5_:* = false;
+         if(param2 != "")
          {
-            if(this.hasOwnProperty(strDispatchEventName))
+            if(this.hasOwnProperty(param2))
             {
-               this[strDispatchEventName]();
+               this[param2]();
             }
-            else if(strDispatchEventName == HUDMessageItemRecentActivity.EVENT_JOIN)
+            else if(param2 == HUDMessageItemRecentActivity.EVENT_JOIN)
             {
                if(this.HUDNotificationsGroup_mc.Messages_mc.currentPressAndHoldMessage)
                {
-                  BSUIDataManager.dispatchEvent(new CustomEvent(strDispatchEventName,{"questID":this.HUDNotificationsGroup_mc.Messages_mc.currentPressAndHoldMessage.data.data.questID}));
+                  BSUIDataManager.dispatchEvent(new CustomEvent(param2,{"targetId":this.HUDNotificationsGroup_mc.Messages_mc.currentPressAndHoldMessage.data.data.targetId}));
                }
                this.clearButtonHold();
             }
             else
             {
-               BSUIDataManager.dispatchEvent(new CustomEvent(strDispatchEventName,{"ID":aDataID}));
+               BSUIDataManager.dispatchEvent(new CustomEvent(param2,{"ID":param4}));
             }
-            bhandled = true;
+            _loc5_ = true;
          }
-         return bhandled;
+         return _loc5_;
       }
       
       override protected function onSetSafeRect() : void

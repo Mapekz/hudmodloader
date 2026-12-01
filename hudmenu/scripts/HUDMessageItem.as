@@ -7,7 +7,7 @@ package
    import flash.text.TextFieldAutoSize;
    import scaleform.gfx.TextFieldEx;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol374")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol378")]
    public class HUDMessageItem extends HUDMessageItemBase
    {
       
@@ -34,24 +34,24 @@ package
       
       public function CalcIconWidth() : uint
       {
-         var iconDeltaX:uint = 0;
+         var _loc1_:uint = 0;
          if(m_Data.data.isRadioStation)
          {
-            iconDeltaX += this.RadioStationIcon_mc.width + 2;
+            _loc1_ += this.RadioStationIcon_mc.width + 2;
          }
-         return iconDeltaX;
+         return _loc1_;
       }
       
       override public function redrawUIComponent() : void
       {
-         var iconWidth:uint = 0;
+         var _loc1_:uint = 0;
          if(data)
          {
             visible = true;
             this.RadioStationIcon_mc.visible = m_Data.data.isRadioStation;
-            iconWidth = this.CalcIconWidth();
-            this.MessageText_tf.width = this.BaseTextFieldWidth - iconWidth;
-            this.MessageText_tf.x = iconWidth;
+            _loc1_ = this.CalcIconWidth();
+            this.MessageText_tf.width = this.BaseTextFieldWidth - _loc1_;
+            this.MessageText_tf.x = _loc1_;
             TextFieldEx.setNoTranslate(this.MessageText_tf,true);
             GlobalFunc.SetText(this.MessageText_tf,m_Data.data.messageText,true);
          }

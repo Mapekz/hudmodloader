@@ -2,9 +2,11 @@ package HUDMenu_fla
 {
    import flash.display.MovieClip;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol13")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol14")]
    public dynamic class healthBar_64 extends MovieClip
    {
+      
+      public var Container:MovieClip;
       
       public function healthBar_64()
       {

@@ -3,7 +3,7 @@ package
    import Shared.AS3.BSUIComponent;
    import Shared.AS3.ConditionBoy;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol1120")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol1151")]
    public dynamic class HUDConditionBoyWidget extends BSUIComponent
    {
       

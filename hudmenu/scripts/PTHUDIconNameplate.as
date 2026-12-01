@@ -2,7 +2,7 @@ package
 {
    import Overlay.PublicTeams.PublicTeamsIcon;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol36")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol38")]
    public dynamic class PTHUDIconNameplate extends PublicTeamsIcon
    {
       

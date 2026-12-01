@@ -25,119 +25,124 @@ package Shared.AS3
          super();
       }
       
-      public static function updateFaceIcon(aClip:MovieClip, aFactionInfo:Object) : void
+      public static function updateFaceIcon(param1:MovieClip, param2:Object) : void
       {
-         aClip.gotoAndStop(aFactionInfo.code);
-         aClip.Face_mc.gotoAndStop(getReputationFaceFromFromTier(aFactionInfo.tier));
-         aClip.Backer_mc.gotoAndStop(getReputationBackerFrameFromTier(aFactionInfo.tier));
+         param1.gotoAndStop(param2.code);
+         param1.Face_mc.gotoAndStop(getReputationFaceFromFromTier(param2.tier));
+         param1.Backer_mc.gotoAndStop(getReputationBackerFrameFromTier(param2.tier));
       }
       
-      public static function getFactionByID(aFactionID:uint, aFactionInfoArray:Array) : Object
+      public static function getFactionByID(param1:uint, param2:Array) : Object
       {
-         for(var i:uint = 0; i < aFactionInfoArray.length; )
+         var _loc3_:uint = 0;
+         while(_loc3_ < param2.length)
          {
-            if(aFactionInfoArray[i].factionID == aFactionID)
+            if(param2[_loc3_].factionID == param1)
             {
-               return aFactionInfoArray[i];
+               return param2[_loc3_];
             }
-            i++;
+            _loc3_++;
          }
          return null;
       }
       
-      public static function buildFactionInfo(aReputationData:Object) : Array
+      public static function buildFactionInfo(param1:Object) : Array
       {
-         var curFaction:Object = null;
-         var curName:String = null;
-         var curRep:int = 0;
-         var curTier:uint = 0;
-         var factionInfo:Array = new Array();
-         var factionNames:Array = ["Crater","Foundation"];
-         for(var factionIndex:uint = 0; factionIndex < factionNames.length; factionIndex++)
+         var _loc4_:Object = null;
+         var _loc5_:String = null;
+         var _loc6_:int = 0;
+         var _loc7_:uint = 0;
+         var _loc2_:Array = new Array();
+         var _loc3_:Array = ["Crater","Foundation"];
+         var _loc8_:uint = 0;
+         while(_loc8_ < _loc3_.length)
          {
-            curName = factionNames[factionIndex];
-            curFaction = aReputationData["factionData" + curName];
-            curRep = int(aReputationData["playerRep" + curName]);
-            curTier = getReputationTier(curRep,curFaction.reputationTiers);
-            factionInfo[factionIndex] = {
-               "name":curFaction.szFactionName,
-               "code":factionNames[factionIndex].toLowerCase(),
-               "tier":curTier,
-               "factionID":curFaction.uFactionID,
-               "tierPercent":getNextReputationTierPercent(curRep,curTier,curFaction.reputationTiers)
+            _loc5_ = _loc3_[_loc8_];
+            _loc4_ = param1["factionData" + _loc5_];
+            _loc6_ = int(param1["playerRep" + _loc5_]);
+            _loc7_ = getReputationTier(_loc6_,_loc4_.reputationTiers);
+            _loc2_[_loc8_] = {
+               "name":_loc4_.szFactionName,
+               "code":_loc3_[_loc8_].toLowerCase(),
+               "tier":_loc7_,
+               "factionID":_loc4_.uFactionID,
+               "tierPercent":getNextReputationTierPercent(_loc6_,_loc7_,_loc4_.reputationTiers)
             };
+            _loc8_++;
          }
-         return factionInfo;
+         return _loc2_;
       }
       
-      public static function getNextReputationTierPercent(aReputation:int, aCurrentTier:uint, aTierInfo:Array) : Number
+      public static function getNextReputationTierPercent(param1:int, param2:uint, param3:Array) : Number
       {
-         if(aCurrentTier + 1 >= aTierInfo.length)
+         if(param2 + 1 >= param3.length)
          {
             return 1;
          }
-         var tierInfoCur:Object = aTierInfo[aCurrentTier];
-         var tierInfoNext:Object = aTierInfo[aCurrentTier + 1];
-         var tierPercent:Number = (aReputation - tierInfoCur.fValue) / (tierInfoNext.fValue - tierInfoCur.fValue);
-         return GlobalFunc.Clamp(tierPercent,0,1);
+         var _loc4_:Object = param3[param2];
+         var _loc5_:Object = param3[param2 + 1];
+         var _loc6_:Number = (param1 - _loc4_.fValue) / (_loc5_.fValue - _loc4_.fValue);
+         return GlobalFunc.Clamp(_loc6_,0,1);
       }
       
-      public static function getReputationTier(aReputation:int, aTierInfo:Array) : uint
+      public static function getReputationTier(param1:int, param2:Array) : uint
       {
-         for(var i:uint = aTierInfo.length - 1; i > 0; i--)
+         var _loc3_:uint = param2.length - 1;
+         while(_loc3_ > 0)
          {
-            if(aReputation >= aTierInfo[i].fValue)
+            if(param1 >= param2[_loc3_].fValue)
             {
                break;
             }
+            _loc3_--;
          }
-         return i;
+         return _loc3_;
       }
       
-      public static function getReputationBackerFrameFromTier(aTier:uint) : String
+      public static function getReputationBackerFrameFromTier(param1:uint) : String
       {
-         var useFrame:String = "";
-         switch(aTier)
+         var _loc2_:String = "";
+         switch(param1)
          {
             case THRESHOLD_TIER_HOSTILE:
-               useFrame = "hostile";
+               _loc2_ = "hostile";
                break;
             case THRESHOLD_TIER_ALLY:
-               useFrame = "ally";
+               _loc2_ = "ally";
                break;
             default:
-               useFrame = "neutral";
+               _loc2_ = "neutral";
          }
-         return useFrame;
+         return _loc2_;
       }
       
-      public static function getReputationFaceFromFromTier(aTier:uint) : String
+      public static function getReputationFaceFromFromTier(param1:uint) : String
       {
-         var useFrame:String = "";
-         switch(aTier)
+         var _loc2_:String = "";
+         switch(param1)
          {
             case THRESHOLD_TIER_HOSTILE:
-               useFrame = "hostile";
+               _loc2_ = "hostile";
                break;
             case THRESHOLD_TIER_CAUTIOUS:
-               useFrame = "cautious";
+               _loc2_ = "cautious";
                break;
             case THRESHOLD_TIER_NEUTRAL:
-               useFrame = "neutral";
+               _loc2_ = "neutral";
                break;
             case THRESHOLD_TIER_COOPERATIVE:
-               useFrame = "cooperative";
+               _loc2_ = "cooperative";
                break;
             case THRESHOLD_TIER_FRIENDLY:
-               useFrame = "friendly";
+               _loc2_ = "friendly";
                break;
             case THRESHOLD_TIER_NEIGHBORLY:
-               useFrame = "neighborly";
+               _loc2_ = "neighborly";
                break;
             case THRESHOLD_TIER_ALLY:
-               useFrame = "ally";
+               _loc2_ = "ally";
          }
-         return useFrame;
+         return _loc2_;
       }
    }
 }

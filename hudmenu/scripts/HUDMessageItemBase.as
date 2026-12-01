@@ -16,9 +16,9 @@ package
          super();
       }
       
-      public static function set showBottomRight(aVal:Boolean) : void
+      public static function set showBottomRight(param1:Boolean) : void
       {
-         m_ShowBottomRight = aVal;
+         m_ShowBottomRight = param1;
       }
       
       public function get data() : HUDMessageItemData
@@ -26,9 +26,9 @@ package
          return this.m_Data;
       }
       
-      public function set data(value:HUDMessageItemData) : void
+      public function set data(param1:HUDMessageItemData) : void
       {
-         this.m_Data = value;
+         this.m_Data = param1;
          SetIsDirty();
       }
    }

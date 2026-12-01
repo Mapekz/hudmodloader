@@ -10,15 +10,15 @@ package Shared.AS3
          super();
       }
       
-      override public function SetEntryText(aEntryObject:Object, astrTextOption:String) : *
+      override public function SetEntryText(param1:Object, param2:String) : *
       {
-         super.SetEntryText(aEntryObject,astrTextOption);
-         var focus:Boolean = stage.focus == this.parent;
-         if(!focus && this.parent != null)
+         super.SetEntryText(param1,param2);
+         var _loc3_:Boolean = stage.focus == this.parent;
+         if(!_loc3_ && this.parent != null)
          {
-            focus = stage.focus == this.parent.parent;
+            _loc3_ = stage.focus == this.parent.parent;
          }
-         if(!focus && this.selected)
+         if(!_loc3_ && this.selected)
          {
             border.alpha = this.fUnselectedBorderAlpha;
          }

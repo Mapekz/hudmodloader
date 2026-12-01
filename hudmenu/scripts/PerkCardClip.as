@@ -2,7 +2,7 @@ package
 {
    import flash.display.MovieClip;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol133")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol135")]
    public dynamic class PerkCardClip extends MovieClip
    {
       

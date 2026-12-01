@@ -35,21 +35,21 @@ package
          return this._numberOfHeads;
       }
       
-      public function set numberOfHeads_Inspectable(aNumberOfHeads:uint) : void
+      public function set numberOfHeads_Inspectable(param1:uint) : void
       {
-         if(this._numberOfHeads != aNumberOfHeads)
+         if(this._numberOfHeads != param1)
          {
-            this._numberOfHeads = aNumberOfHeads;
+            this._numberOfHeads = param1;
             SetIsDirty();
          }
       }
       
-      public function SetText(acText:String) : *
+      public function SetText(param1:String) : *
       {
-         var uiimage:uint = uint(Math.floor(Math.random() * this.numberOfHeads_Inspectable));
-         this.TutorialHeads_mc.gotoAndPlay("Head_0" + uiimage);
+         var _loc2_:uint = uint(Math.floor(Math.random() * this.numberOfHeads_Inspectable));
+         this.TutorialHeads_mc.gotoAndPlay("Head_0" + _loc2_);
          this.TutorialText_tf.autoSize = TextFieldAutoSize.LEFT;
-         GlobalFunc.SetText(this.TutorialText_tf,acText,true);
+         GlobalFunc.SetText(this.TutorialText_tf,param1,true);
          this.AdjustFrameToFitText();
          this.AlignVertically();
          SetIsDirty();
@@ -58,12 +58,12 @@ package
       
       private function AdjustFrameToFitText() : *
       {
-         var newHeight:Number = this.TutorialText_tf.textHeight + 2 * this._frameTextOffset;
-         if(newHeight < this._minFrameHeight)
+         var _loc1_:Number = this.TutorialText_tf.textHeight + 2 * this._frameTextOffset;
+         if(_loc1_ < this._minFrameHeight)
          {
-            newHeight = this._minFrameHeight;
+            _loc1_ = this._minFrameHeight;
          }
-         this.TutorialMessageFrame_mc.height = newHeight;
+         this.TutorialMessageFrame_mc.height = _loc1_;
       }
       
       private function AlignVertically() : *

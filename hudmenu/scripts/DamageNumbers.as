@@ -6,7 +6,7 @@ package
    import flash.display.MovieClip;
    import flash.geom.Point;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol1978")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol2017")]
    public class DamageNumbers extends MovieClip
    {
       
@@ -21,11 +21,11 @@ package
          this.DamageClipVector = new Vector.<MovieClip>();
          super();
          addFrameScript(0,this.frame1);
-         BSUIDataManager.Subscribe("DamageNumberUIData",function(event:FromClientDataEvent):*
+         BSUIDataManager.Subscribe("DamageNumberUIData",function(param1:FromClientDataEvent):*
          {
-            if(event.data != null)
+            if(param1.data != null)
             {
-               _DamageNumberUIData = event.data;
+               _DamageNumberUIData = param1.data;
                RefreshView();
             }
          });
@@ -38,77 +38,79 @@ package
       
       public function RefreshView() : *
       {
-         var obj:Object = null;
+         var _loc1_:Object = null;
          if(this._DamageNumberUIData != null)
          {
-            for each(obj in this._DamageNumberUIData.updatedDamageNumbers)
+            for each(_loc1_ in this._DamageNumberUIData.updatedDamageNumbers)
             {
-               if(!this.UpdateItem(obj.uniqueId,obj.screenX,obj.screenY))
+               if(!this.UpdateItem(_loc1_.uniqueId,_loc1_.screenX,_loc1_.screenY))
                {
-                  this.CreateNew(obj.uniqueId,obj.enemyId,obj.damageTotal,obj.damageHealth,obj.isBonusDamage,obj.screenX,obj.screenY);
+                  this.CreateNew(_loc1_.uniqueId,_loc1_.enemyId,_loc1_.damageTotal,_loc1_.damageHealth,_loc1_.isBonusDamage,_loc1_.screenX,_loc1_.screenY);
                }
             }
          }
       }
       
-      public function UpdateItem(uniqueID:int, screenX:Number, screenY:Number) : Boolean
+      public function UpdateItem(param1:int, param2:Number, param3:Number) : Boolean
       {
-         var clip:MovieClip = null;
-         var damageClip:DamageNumberClip = null;
-         var localPointNormal:Point = null;
-         for each(clip in this.DamageClipVector)
+         var _loc4_:MovieClip = null;
+         var _loc5_:DamageNumberClip = null;
+         var _loc6_:Point = null;
+         for each(_loc4_ in this.DamageClipVector)
          {
-            damageClip = clip as DamageNumberClip;
-            if(damageClip != null && damageClip.UniqueId == uniqueID)
+            _loc5_ = _loc4_ as DamageNumberClip;
+            if(_loc5_ != null && _loc5_.UniqueId == param1)
             {
-               localPointNormal = MovieClip(damageClip).parent.globalToLocal(new Point(screenX,screenY));
-               MovieClip(damageClip).x = localPointNormal.x;
-               MovieClip(damageClip).y = localPointNormal.y;
+               _loc6_ = MovieClip(_loc5_).parent.globalToLocal(new Point(param2,param3));
+               MovieClip(_loc5_).x = _loc6_.x;
+               MovieClip(_loc5_).y = _loc6_.y;
                return true;
             }
          }
          return false;
       }
       
-      public function CreateNew(uniqueID:int, enemyID:int, damageTotal:int, damageHealth:int, headshot:Boolean, xPos:Number, yPos:Number) : *
+      public function CreateNew(param1:int, param2:int, param3:int, param4:int, param5:Boolean, param6:Number, param7:Number) : *
       {
-         var damageClip:DamageNumberClip = new DamageNumberClip();
-         damageClip.ParentObj = this;
-         damageClip.UniqueId = uniqueID;
-         if(headshot)
+         var _loc8_:DamageNumberClip = new DamageNumberClip();
+         _loc8_.ParentObj = this;
+         _loc8_.UniqueId = param1;
+         if(param5)
          {
-            damageClip.Crit_mc.Number_mc.txtField.text = damageHealth.toString();
-            damageClip.Crit_mc.gotoAndPlay("show");
+            _loc8_.Crit_mc.Number_mc.txtField.text = param4.toString();
+            _loc8_.Crit_mc.gotoAndPlay("show");
          }
          else
          {
-            damageClip.Base_mc.Number_mc.txtField.text = damageHealth.toString();
-            damageClip.Base_mc.gotoAndPlay("show");
+            _loc8_.Base_mc.Number_mc.txtField.text = param4.toString();
+            _loc8_.Base_mc.gotoAndPlay("show");
          }
-         addChild(damageClip);
-         this.DamageClipVector.push(damageClip);
-         var localPointNormal:Point = MovieClip(damageClip).parent.globalToLocal(new Point(xPos,yPos));
-         MovieClip(damageClip).x = localPointNormal.x;
-         MovieClip(damageClip).y = localPointNormal.y;
+         addChild(_loc8_);
+         this.DamageClipVector.push(_loc8_);
+         var _loc9_:Point = MovieClip(_loc8_).parent.globalToLocal(new Point(param6,param7));
+         MovieClip(_loc8_).x = _loc9_.x;
+         MovieClip(_loc8_).y = _loc9_.y;
       }
       
-      public function RemoveDamageNumber(uID:int) : *
+      public function RemoveDamageNumber(param1:int) : *
       {
-         var item:DamageNumberClip = null;
-         for(var i:int = 0; i < this.DamageClipVector.length; i++)
+         var _loc3_:DamageNumberClip = null;
+         var _loc2_:int = 0;
+         while(_loc2_ < this.DamageClipVector.length)
          {
-            item = this.DamageClipVector[i] as DamageNumberClip;
-            if(item.UniqueId == uID)
+            _loc3_ = this.DamageClipVector[_loc2_] as DamageNumberClip;
+            if(_loc3_.UniqueId == param1)
             {
-               this.DamageClipVector.splice(i,1);
-               removeChild(MovieClip(item));
+               this.DamageClipVector.splice(_loc2_,1);
+               removeChild(MovieClip(_loc3_));
             }
+            _loc2_++;
          }
       }
       
-      public function GetRandomNumber(minVal:*, maxVal:*) : *
+      public function GetRandomNumber(param1:*, param2:*) : *
       {
-         return minVal + Math.floor(Math.random() * (maxVal + 1 - minVal));
+         return param1 + Math.floor(Math.random() * (param2 + 1 - param1));
       }
       
       internal function frame1() : *

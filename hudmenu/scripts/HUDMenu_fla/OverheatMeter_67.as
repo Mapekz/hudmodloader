@@ -25,7 +25,7 @@ package HUDMenu_fla
    import flash.utils.*;
    import flash.xml.*;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol1848")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol1887")]
    public dynamic class OverheatMeter_67 extends MovieClip
    {
       

@@ -2,7 +2,7 @@ package
 {
    import flash.display.MovieClip;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol553")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol573")]
    public dynamic class SyringerIcon extends MovieClip
    {
       

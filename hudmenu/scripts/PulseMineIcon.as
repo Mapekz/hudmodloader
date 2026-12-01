@@ -2,7 +2,7 @@ package
 {
    import flash.display.MovieClip;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol564")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol584")]
    public dynamic class PulseMineIcon extends MovieClip
    {
       

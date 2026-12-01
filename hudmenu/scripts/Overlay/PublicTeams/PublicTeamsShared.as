@@ -68,9 +68,9 @@ package Overlay.PublicTeams
          super();
       }
       
-      public static function DecideTeamTypeString(aTeamType:uint) : String
+      public static function DecideTeamTypeString(param1:uint) : String
       {
-         switch(aTeamType)
+         switch(param1)
          {
             case TEAM_TYPE_NEW:
                return "CreateNew";
@@ -107,14 +107,14 @@ package Overlay.PublicTeams
          }
       }
       
-      public static function IsValidPublicTeamType(aTeamType:uint) : Boolean
+      public static function IsValidPublicTeamType(param1:uint) : Boolean
       {
-         var returnBool:Boolean = false;
-         if(Boolean(aTeamType && aTeamType != TEAM_TYPE_PRIVATE && aTeamType != TEAM_TYPE_INVALID && aTeamType != TEAM_TYPE_UNAVAILABLE) && Boolean(aTeamType != TEAM_TYPE_NEW) && DecideTeamTypeString(aTeamType) != "")
+         var _loc2_:Boolean = false;
+         if(Boolean(param1 && param1 != TEAM_TYPE_PRIVATE && param1 != TEAM_TYPE_INVALID && param1 != TEAM_TYPE_UNAVAILABLE) && Boolean(param1 != TEAM_TYPE_NEW) && DecideTeamTypeString(param1) != "")
          {
-            returnBool = true;
+            _loc2_ = true;
          }
-         return returnBool;
+         return _loc2_;
       }
    }
 }

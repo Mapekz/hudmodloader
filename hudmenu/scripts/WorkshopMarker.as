@@ -6,7 +6,7 @@ package
    import scaleform.gfx.Extensions;
    import scaleform.gfx.TextFieldEx;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol21")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol22")]
    public class WorkshopMarker extends MovieClip
    {
       
@@ -30,20 +30,20 @@ package
          TextFieldEx.setTextAutoSize(this.Name_tf,TextFieldEx.TEXTAUTOSZ_SHRINK);
       }
       
-      public function Update(astrName:String, astrState:String, afCapturePct:Number, bIsOffScreen:Boolean, bPlayerInContestRadius:Boolean) : void
+      public function Update(param1:String, param2:String, param3:Number, param4:Boolean, param5:Boolean) : void
       {
-         var xPct:Number = NaN;
-         var yPct:Number = NaN;
-         GlobalFunc.SetText(this.Name_tf,astrName,false);
-         GlobalFunc.SetText(this.State_tf,astrState,false);
-         this.MeterBar_mc.Percent = afCapturePct * 0.01;
-         if(bIsOffScreen && !bPlayerInContestRadius)
+         var _loc6_:Number = NaN;
+         var _loc7_:Number = NaN;
+         GlobalFunc.SetText(this.Name_tf,param1,false);
+         GlobalFunc.SetText(this.State_tf,param2,false);
+         this.MeterBar_mc.Percent = param3 * 0.01;
+         if(param4 && !param5)
          {
             this.Arrow.visible = true;
-            xPct = (this.x - Extensions.visibleRect.left) / Extensions.visibleRect.width;
-            yPct = (this.y - Extensions.visibleRect.top) / Extensions.visibleRect.height;
-            this.Arrow.x = xPct * this.ArrowBorder.width;
-            this.Arrow.y = yPct * this.ArrowBorder.height;
+            _loc6_ = (this.x - Extensions.visibleRect.left) / Extensions.visibleRect.width;
+            _loc7_ = (this.y - Extensions.visibleRect.top) / Extensions.visibleRect.height;
+            this.Arrow.x = _loc6_ * this.ArrowBorder.width;
+            this.Arrow.y = _loc7_ * this.ArrowBorder.height;
             this.Arrow.x -= this.ArrowBorder.width / 2;
             this.Arrow.y -= this.ArrowBorder.height / 2;
             this.Arrow.rotation = Math.atan2(this.Arrow.y,this.Arrow.x) * 180 / Math.PI;
@@ -52,44 +52,44 @@ package
          {
             this.Arrow.visible = false;
          }
-         this.AdjustPosition(bPlayerInContestRadius);
+         this.AdjustPosition(param5);
       }
       
-      private function AdjustPosition(bPlayerInContestRadius:Boolean) : void
+      private function AdjustPosition(param1:Boolean) : void
       {
-         var fRightOffset:Number = NaN;
-         var fBottomOffset:Number = NaN;
-         if(bPlayerInContestRadius)
+         var _loc6_:Number = NaN;
+         var _loc7_:Number = NaN;
+         if(param1)
          {
             this.x = Extensions.visibleRect.left + Extensions.visibleRect.width / 2;
             this.y = Extensions.visibleRect.top;
          }
-         var visibleWidth:Number = this.ArrowBorder.width + this.Arrow.width;
-         var visibleHeight:Number = this.ArrowBorder.height + this.Arrow.height;
-         var fLeftOffset:Number = this.x - visibleWidth / 2;
-         if(fLeftOffset < 0)
+         var _loc2_:Number = this.ArrowBorder.width + this.Arrow.width;
+         var _loc3_:Number = this.ArrowBorder.height + this.Arrow.height;
+         var _loc4_:Number = this.x - _loc2_ / 2;
+         if(_loc4_ < 0)
          {
-            this.x -= fLeftOffset;
+            this.x -= _loc4_;
          }
          else
          {
-            fRightOffset = this.x + visibleWidth / 2 - Extensions.visibleRect.right;
-            if(fRightOffset > 0)
+            _loc6_ = this.x + _loc2_ / 2 - Extensions.visibleRect.right;
+            if(_loc6_ > 0)
             {
-               this.x -= fRightOffset;
+               this.x -= _loc6_;
             }
          }
-         var fTopOffset:Number = this.y - visibleHeight / 2;
-         if(fTopOffset < 0)
+         var _loc5_:Number = this.y - _loc3_ / 2;
+         if(_loc5_ < 0)
          {
-            this.y -= fTopOffset;
+            this.y -= _loc5_;
          }
          else
          {
-            fBottomOffset = this.y + visibleHeight / 2 - Extensions.visibleRect.bottom;
-            if(fBottomOffset > 0)
+            _loc7_ = this.y + _loc3_ / 2 - Extensions.visibleRect.bottom;
+            if(_loc7_ > 0)
             {
-               this.y -= fBottomOffset;
+               this.y -= _loc7_;
             }
          }
       }

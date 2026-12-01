@@ -1,6 +1,6 @@
 package
 {
-   [Embed(source="/_assets/assets.swf", symbol="symbol1720")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol1751")]
    public dynamic class CritMeterBar extends MeterBarWidget
    {
       

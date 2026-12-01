@@ -5,7 +5,7 @@ package
    import Shared.AS3.Data.FromClientDataEvent;
    import Shared.HUDModes;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol1986")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol2025")]
    public class PetMarkersManager extends BSDisplayObject
    {
       
@@ -22,9 +22,9 @@ package
          super();
       }
       
-      public function set hideMarkers(aVal:Boolean) : void
+      public function set hideMarkers(param1:Boolean) : void
       {
-         this.m_HideMarkers = aVal;
+         this.m_HideMarkers = param1;
       }
       
       override public function onAddedToStage() : void
@@ -35,89 +35,95 @@ package
          BSUIDataManager.Subscribe("PetMarkers",this.onPetMarkersUpdate);
       }
       
-      private function onHudModeDataChange(event:FromClientDataEvent) : *
+      private function onHudModeDataChange(param1:FromClientDataEvent) : *
       {
-         this.visible = event.data.showFloatingMarkers == true && this.m_ValidHudModes.indexOf(event.data.hudMode) != -1;
+         this.visible = param1.data.showFloatingMarkers == true && this.m_ValidHudModes.indexOf(param1.data.hudMode) != -1;
       }
       
-      private function UpdatePet(namePlate:PetNameplate, marker:Object) : void
+      private function UpdatePet(param1:PetNameplate, param2:Object) : void
       {
-         namePlate.displayName = marker.displayName;
-         namePlate.entityID = marker.entityID;
-         namePlate.isWounded = marker.isWounded;
-         namePlate.showPetNameplate = marker.showPetNameplate;
-         if(marker.level != null)
+         param1.displayName = param2.displayName;
+         param1.entityID = param2.entityID;
+         param1.isWounded = param2.isWounded;
+         param1.petNameplateDisplayType = param2.petNameplateDisplayType;
+         param1.healthPercent = param2.healthPercent;
+         if(param2.level != null)
          {
-            namePlate.level = marker.level;
+            param1.level = param2.level;
          }
       }
       
-      private function onPetMarkersUpdate(event:FromClientDataEvent) : void
+      private function onPetMarkersUpdate(param1:FromClientDataEvent) : void
       {
-         var petMarkerData:Array = null;
-         var marker:Object = null;
-         var numNameplates:int = 0;
-         var iNameplate:* = 0;
-         var item:PetNameplate = null;
-         var newNamePlate:PetNameplate = null;
-         var plate:PetNameplate = null;
-         var found:Boolean = false;
-         var markerIndex:int = 0;
-         petMarkerData = event.data.Markers;
-         var markerCount:int = int(petMarkerData.length);
-         for(var iMarker:int = 0; iMarker < markerCount; iMarker++)
+         var _loc2_:Array = null;
+         var _loc6_:Object = null;
+         var _loc7_:int = 0;
+         var _loc8_:* = 0;
+         var _loc9_:PetNameplate = null;
+         var _loc10_:PetNameplate = null;
+         var _loc11_:PetNameplate = null;
+         var _loc12_:Boolean = false;
+         var _loc13_:int = 0;
+         _loc2_ = param1.data.Markers;
+         var _loc3_:int = int(_loc2_.length);
+         var _loc4_:int = 0;
+         while(_loc4_ < _loc3_)
          {
-            marker = petMarkerData[iMarker];
-            numNameplates = int(this.PetNameplates.length);
-            for(iNameplate = 0; iNameplate < numNameplates; )
+            _loc6_ = _loc2_[_loc4_];
+            _loc7_ = int(this.PetNameplates.length);
+            _loc8_ = 0;
+            while(_loc8_ < _loc7_)
             {
-               item = this.PetNameplates[iNameplate];
-               if(item.entityID == marker.entityID)
+               _loc9_ = this.PetNameplates[_loc8_];
+               if(_loc9_.entityID == _loc6_.entityID)
                {
-                  if(marker.isMarkerDirty)
+                  if(_loc6_.isMarkerDirty)
                   {
-                     this.UpdatePet(item,marker);
+                     this.UpdatePet(_loc9_,_loc6_);
                   }
                   break;
                }
-               iNameplate++;
+               _loc8_++;
             }
-            if(iNameplate == numNameplates)
+            if(_loc8_ == _loc7_)
             {
                if(this.UnusedPetNameplates.length == 0)
                {
-                  newNamePlate = new PetNameplate();
-                  addChild(newNamePlate);
+                  _loc10_ = new PetNameplate();
+                  addChild(_loc10_);
                }
                else
                {
-                  newNamePlate = this.UnusedPetNameplates.shift();
+                  _loc10_ = this.UnusedPetNameplates.shift();
                }
-               newNamePlate.visible = !this.m_HideMarkers;
-               this.UpdatePet(newNamePlate,marker);
-               this.PetNameplates.push(newNamePlate);
+               _loc10_.visible = !this.m_HideMarkers;
+               this.UpdatePet(_loc10_,_loc6_);
+               this.PetNameplates.push(_loc10_);
             }
+            _loc4_++;
          }
-         var plateCount:int = int(this.PetNameplates.length);
-         for(iNameplate = int(plateCount - 1); iNameplate >= 0; iNameplate--)
+         var _loc5_:int = int(this.PetNameplates.length);
+         _loc8_ = int(_loc5_ - 1);
+         while(_loc8_ >= 0)
          {
-            plate = this.PetNameplates[iNameplate];
-            found = false;
-            markerIndex = 0;
-            while(!found && markerIndex < markerCount)
+            _loc11_ = this.PetNameplates[_loc8_];
+            _loc12_ = false;
+            _loc13_ = 0;
+            while(!_loc12_ && _loc13_ < _loc3_)
             {
-               if(petMarkerData[markerIndex].entityID == plate.entityID)
+               if(_loc2_[_loc13_].entityID == _loc11_.entityID)
                {
-                  found = true;
-                  plate.visible = !this.m_HideMarkers;
+                  _loc12_ = true;
+                  _loc11_.visible = !this.m_HideMarkers;
                }
-               markerIndex++;
+               _loc13_++;
             }
-            if(!found)
+            if(!_loc12_)
             {
-               this.UnusedPetNameplates.push(this.PetNameplates.splice(iNameplate,1)[0]);
+               this.UnusedPetNameplates.push(this.PetNameplates.splice(_loc8_,1)[0]);
                this.UnusedPetNameplates[this.UnusedPetNameplates.length - 1].visible = false;
             }
+            _loc8_--;
          }
       }
    }

@@ -27,17 +27,17 @@ package
          return this.m_CharIndex;
       }
       
-      public function setData(aIconString:String, aIndex:int) : void
+      public function setData(param1:String, param2:int) : void
       {
-         this.Icon_mc.gotoAndStop(aIconString);
-         this.m_CharIndex = aIndex;
+         this.Icon_mc.gotoAndStop(param1);
+         this.m_CharIndex = param2;
       }
       
-      public function setColor(aColor:uint) : void
+      public function setColor(param1:uint) : void
       {
-         if(this.m_ColorTransform.color != aColor)
+         if(this.m_ColorTransform.color != param1)
          {
-            this.m_ColorTransform.color = aColor;
+            this.m_ColorTransform.color = param1;
             this.Icon_mc.transform.colorTransform = this.m_ColorTransform;
          }
       }

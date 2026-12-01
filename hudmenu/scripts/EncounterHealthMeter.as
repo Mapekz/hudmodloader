@@ -1,6 +1,6 @@
 package
 {
-   [Embed(source="/_assets/assets.swf", symbol="symbol1733")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol1764")]
    public dynamic class EncounterHealthMeter extends EncounterMeter
    {
       

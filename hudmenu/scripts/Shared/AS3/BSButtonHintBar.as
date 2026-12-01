@@ -65,9 +65,9 @@ package Shared.AS3
          this.StartingXPos = this.x;
       }
       
-      public function set paddingRect(aRect:Rectangle) : void
+      public function set paddingRect(param1:Rectangle) : void
       {
-         this.m_PaddingRect = aRect;
+         this.m_PaddingRect = param1;
          SetIsDirty();
       }
       
@@ -76,9 +76,9 @@ package Shared.AS3
          return this.m_PaddingRect;
       }
       
-      public function set useBackground(aUse:Boolean) : void
+      public function set useBackground(param1:Boolean) : void
       {
-         this.m_UseBackground = aUse;
+         this.m_UseBackground = param1;
          SetIsDirty();
       }
       
@@ -92,11 +92,11 @@ package Shared.AS3
          return this._bRedirectToButtonBarMenu;
       }
       
-      public function set bRedirectToButtonBarMenu_Inspectable(abRedirectToButtonBarMenu:Boolean) : *
+      public function set bRedirectToButtonBarMenu_Inspectable(param1:Boolean) : *
       {
-         if(this._bRedirectToButtonBarMenu != abRedirectToButtonBarMenu)
+         if(this._bRedirectToButtonBarMenu != param1)
          {
-            this._bRedirectToButtonBarMenu = abRedirectToButtonBarMenu;
+            this._bRedirectToButtonBarMenu = param1;
             SetIsDirty();
          }
       }
@@ -106,18 +106,18 @@ package Shared.AS3
          return this.m_UseVaultTecColor;
       }
       
-      public function set useVaultTecColor(aUseColor:Boolean) : void
+      public function set useVaultTecColor(param1:Boolean) : void
       {
-         if(this.m_UseVaultTecColor != aUseColor)
+         if(this.m_UseVaultTecColor != param1)
          {
-            this.m_UseVaultTecColor = aUseColor;
+            this.m_UseVaultTecColor = param1;
             SetIsDirty();
          }
       }
       
-      public function set align(alignment:uint) : *
+      public function set align(param1:uint) : *
       {
-         this.Alignment = alignment;
+         this.Alignment = param1;
          SetIsDirty();
       }
       
@@ -128,119 +128,128 @@ package Shared.AS3
       
       override public function onAcquiredByNativeCode() : *
       {
-         var emptyButtonHintDataV:Vector.<BSButtonHintData> = null;
+         var _loc1_:Vector.<BSButtonHintData> = null;
          super.onAcquiredByNativeCode();
          if(this.bRedirectToButtonBarMenu_Inspectable)
          {
             this.SetButtonHintData(this._buttonHintDataV);
-            emptyButtonHintDataV = new Vector.<BSButtonHintData>();
-            this.SetButtonHintData_Impl(emptyButtonHintDataV);
+            _loc1_ = new Vector.<BSButtonHintData>();
+            this.SetButtonHintData_Impl(_loc1_);
             SetIsDirty();
          }
       }
       
-      private function SetButtonHintData_Impl(abuttonHintDataV:Vector.<BSButtonHintData>) : void
+      private function SetButtonHintData_Impl(param1:Vector.<BSButtonHintData>) : void
       {
-         this._buttonHintDataV.forEach(function(item:BSButtonHintData, index:int, vector:Vector.<BSButtonHintData>):*
+         var abuttonHintDataV:Vector.<BSButtonHintData> = param1;
+         this._buttonHintDataV.forEach(function(param1:BSButtonHintData, param2:int, param3:Vector.<BSButtonHintData>):*
          {
-            if(item)
+            if(param1)
             {
-               item.removeEventListener(BSButtonHintData.BUTTON_HINT_DATA_CHANGE,this.onButtonHintDataDirtyEvent);
+               param1.removeEventListener(BSButtonHintData.BUTTON_HINT_DATA_CHANGE,this.onButtonHintDataDirtyEvent);
             }
          },this);
          this._holdButtonsV.length = 0;
          this._buttonHintDataV = abuttonHintDataV;
-         this._buttonHintDataV.forEach(function(item:BSButtonHintData, index:int, vector:Vector.<BSButtonHintData>):*
+         this._buttonHintDataV.forEach(function(param1:BSButtonHintData, param2:int, param3:Vector.<BSButtonHintData>):*
          {
-            if(item)
+            if(param1)
             {
-               item.addEventListener(BSButtonHintData.BUTTON_HINT_DATA_CHANGE,this.onButtonHintDataDirtyEvent);
-               if(item.canHold)
+               param1.addEventListener(BSButtonHintData.BUTTON_HINT_DATA_CHANGE,this.onButtonHintDataDirtyEvent);
+               if(param1.canHold)
                {
-                  _holdButtonsV.push(item);
+                  _holdButtonsV.push(param1);
                }
             }
          },this);
          this.CreateButtonHints();
       }
       
-      public function FindDispatchEventForUserEvent(aUserEvent:String) : String
+      public function FindDispatchEventForUserEvent(param1:String) : String
       {
-         var event:String = "";
-         for(var i:* = 0; i < this._buttonHintDataV.length; i++)
+         var _loc2_:String = "";
+         var _loc3_:* = 0;
+         while(_loc3_ < this._buttonHintDataV.length)
          {
-            if(this._buttonHintDataV[i].UserEvent == aUserEvent)
+            if(this._buttonHintDataV[_loc3_].UserEvent == param1)
             {
-               event = this._buttonHintDataV[i].DispatchEvent;
+               _loc2_ = this._buttonHintDataV[_loc3_].DispatchEvent;
                break;
             }
+            _loc3_++;
          }
-         return event;
+         return _loc2_;
       }
       
-      public function FindButtonHintDataForUserEvent(aUserEvent:String, abExcludeHoldButtons:Boolean) : BSButtonHintData
+      public function FindButtonHintDataForUserEvent(param1:String, param2:Boolean) : BSButtonHintData
       {
-         var i:* = undefined;
-         var j:* = undefined;
-         var buttonData:BSButtonHintData = null;
-         if(!abExcludeHoldButtons)
+         var _loc4_:* = undefined;
+         var _loc5_:* = undefined;
+         var _loc3_:BSButtonHintData = null;
+         if(!param2)
          {
-            for(i = 0; i < this._holdButtonsV.length; i++)
+            _loc4_ = 0;
+            while(_loc4_ < this._holdButtonsV.length)
             {
-               if(this._holdButtonsV[i].UserEvent == aUserEvent)
+               if(this._holdButtonsV[_loc4_].UserEvent == param1)
                {
-                  buttonData = this._holdButtonsV[i];
+                  _loc3_ = this._holdButtonsV[_loc4_];
                   break;
                }
+               _loc4_++;
             }
          }
-         if(buttonData == null)
+         if(_loc3_ == null)
          {
-            for(j = 0; j < this._buttonHintDataV.length; j++)
+            _loc5_ = 0;
+            while(_loc5_ < this._buttonHintDataV.length)
             {
-               if(this._buttonHintDataV[j].UserEvent == aUserEvent && !this._buttonHintDataV[j].canHold)
+               if(this._buttonHintDataV[_loc5_].UserEvent == param1 && !this._buttonHintDataV[_loc5_].canHold)
                {
-                  buttonData = this._buttonHintDataV[j];
+                  _loc3_ = this._buttonHintDataV[_loc5_];
                   break;
                }
+               _loc5_++;
             }
          }
-         return buttonData;
+         return _loc3_;
       }
       
-      public function onButtonHintDataDirtyEvent(arEvent:Event) : void
+      public function onButtonHintDataDirtyEvent(param1:Event) : void
       {
          SetIsDirty();
       }
       
       public function HideAllButtons() : void
       {
-         var button:BSButtonHintData = null;
-         for each(button in this._buttonHintDataV)
+         var _loc1_:BSButtonHintData = null;
+         for each(_loc1_ in this._buttonHintDataV)
          {
-            button.ButtonVisible = false;
+            _loc1_.ButtonVisible = false;
          }
       }
       
-      public function HideAllButtonsExcept(... aButtonHintArgs) : void
+      public function HideAllButtonsExcept(... rest) : void
       {
-         var button:BSButtonHintData = null;
-         var bshouldHide:Boolean = false;
-         var i:int = 0;
-         for each(button in this._buttonHintDataV)
+         var _loc2_:BSButtonHintData = null;
+         var _loc3_:Boolean = false;
+         var _loc4_:int = 0;
+         for each(_loc2_ in this._buttonHintDataV)
          {
-            bshouldHide = true;
-            for(i = 0; i < aButtonHintArgs.length; i++)
+            _loc3_ = true;
+            _loc4_ = 0;
+            while(_loc4_ < rest.length)
             {
-               bshouldHide = button != aButtonHintArgs[i];
-               if(!bshouldHide)
+               _loc3_ = _loc2_ != rest[_loc4_];
+               if(!_loc3_)
                {
                   break;
                }
+               _loc4_++;
             }
-            if(bshouldHide)
+            if(_loc3_)
             {
-               button.ButtonVisible = false;
+               _loc2_.ButtonVisible = false;
             }
          }
       }
@@ -259,10 +268,12 @@ package Shared.AS3
                this.ButtonPoolV.push(new BSButtonHint());
             }
          }
-         for(var i:int = 0; i < this.ButtonPoolV.length; i++)
+         var _loc1_:int = 0;
+         while(_loc1_ < this.ButtonPoolV.length)
          {
-            this.ButtonPoolV[i].ButtonHintData = i < this._buttonHintDataV.length ? this._buttonHintDataV[i] : null;
-            this.ButtonPoolV[i].enableHoverState = this.useBackground;
+            this.ButtonPoolV[_loc1_].ButtonHintData = _loc1_ < this._buttonHintDataV.length ? this._buttonHintDataV[_loc1_] : null;
+            this.ButtonPoolV[_loc1_].enableHoverState = this.useBackground;
+            _loc1_++;
          }
          SetIsDirty();
       }
@@ -274,84 +285,86 @@ package Shared.AS3
       
       override public function redrawUIComponent() : void
       {
-         var curButtonHelp:BSButtonHint = null;
+         var _loc4_:BSButtonHint = null;
          super.redrawUIComponent();
-         var bHasVisibleButtons:* = false;
-         var nextX:Number = 0;
-         var nextRightAlignedX:Number = 0;
+         var _loc1_:* = false;
+         var _loc2_:Number = 0;
+         var _loc3_:Number = 0;
          if(CompanionAppMode.isOn)
          {
-            nextRightAlignedX = stage.stageWidth - 75;
+            _loc3_ = stage.stageWidth - 75;
          }
-         var lastEntry:int = -1;
-         for(var i:Number = 0; i < this.ButtonPoolV.length; i++)
+         var _loc5_:int = -1;
+         var _loc6_:Number = 0;
+         while(_loc6_ < this.ButtonPoolV.length)
          {
-            curButtonHelp = this.ButtonPoolV[i];
-            if(curButtonHelp.ButtonVisible && this.CanBeVisible())
+            _loc4_ = this.ButtonPoolV[_loc6_];
+            if(_loc4_.ButtonVisible && this.CanBeVisible())
             {
-               bHasVisibleButtons = true;
-               curButtonHelp.useVaultTecColor = this.useVaultTecColor;
-               lastEntry = i;
-               if(!this.ButtonHintBarInternal_mc.contains(curButtonHelp))
+               _loc1_ = true;
+               _loc4_.useVaultTecColor = this.useVaultTecColor;
+               _loc5_ = _loc6_;
+               if(!this.ButtonHintBarInternal_mc.contains(_loc4_))
                {
-                  this.ButtonHintBarInternal_mc.addChild(curButtonHelp);
+                  this.ButtonHintBarInternal_mc.addChild(_loc4_);
                }
-               if(curButtonHelp.bIsDirty)
+               if(_loc4_.bIsDirty)
                {
-                  curButtonHelp.redrawUIComponent();
+                  _loc4_.redrawUIComponent();
                }
-               if(CompanionAppMode.isOn && curButtonHelp.Justification == BSButtonHint.JUSTIFY_RIGHT)
+               if(CompanionAppMode.isOn && _loc4_.Justification == BSButtonHint.JUSTIFY_RIGHT)
                {
-                  nextRightAlignedX -= curButtonHelp.Sizer_mc.width;
-                  curButtonHelp.x = nextRightAlignedX;
+                  _loc3_ -= _loc4_.Sizer_mc.width;
+                  _loc4_.x = _loc3_;
                }
                else
                {
-                  curButtonHelp.x = nextX;
-                  nextX += curButtonHelp.Sizer_mc.width + BUTTON_SPACING;
+                  _loc4_.x = _loc2_;
+                  _loc2_ += _loc4_.Sizer_mc.width + BUTTON_SPACING;
                }
             }
-            else if(this.ButtonHintBarInternal_mc.contains(curButtonHelp))
+            else if(this.ButtonHintBarInternal_mc.contains(_loc4_))
             {
-               this.ButtonHintBarInternal_mc.removeChild(curButtonHelp);
+               this.ButtonHintBarInternal_mc.removeChild(_loc4_);
             }
+            _loc6_++;
          }
          if(this.ButtonPoolV.length > this._buttonHintDataV.length)
          {
             this.ButtonPoolV.splice(this._buttonHintDataV.length,this.ButtonPoolV.length - this._buttonHintDataV.length);
          }
-         var ourBounds:Rectangle = new Rectangle(0,0,0,0);
-         if(lastEntry >= 0)
+         var _loc7_:Rectangle = new Rectangle(0,0,0,0);
+         if(_loc5_ >= 0)
          {
-            ourBounds.width = this.ButtonPoolV[lastEntry].x + this.ButtonPoolV[lastEntry].Sizer_mc.width;
-            ourBounds.height = this.ButtonPoolV[lastEntry].y + this.ButtonPoolV[lastEntry].Sizer_mc.height;
+            _loc7_.width = this.ButtonPoolV[_loc5_].x + this.ButtonPoolV[_loc5_].Sizer_mc.width;
+            _loc7_.height = this.ButtonPoolV[_loc5_].y + this.ButtonPoolV[_loc5_].Sizer_mc.height;
          }
          if(Boolean(this.Sizer_mc) && Boolean(this.ButtonHintBarInternal_mc.contains(this.Sizer_mc)))
          {
             this.ButtonHintBarInternal_mc.removeChild(this.Sizer_mc);
          }
          this.Sizer_mc = new MovieClip();
-         var bgGraphics:Graphics = this.Sizer_mc.graphics;
+         var _loc8_:Graphics = this.Sizer_mc.graphics;
          this.ButtonHintBarInternal_mc.addChildAt(this.Sizer_mc,0);
-         bgGraphics.clear();
-         bgGraphics.beginFill(BACKGROUND_COLOR,this.m_UseBackground ? BACKGROUND_ALPHA : 0);
-         bgGraphics.drawRect(0 + this.m_PaddingRect.x,0 + this.m_PaddingRect.y,ourBounds.width + this.m_PaddingRect.width + BACKGROUND_PAD,ourBounds.height + this.m_PaddingRect.height);
-         bgGraphics.endFill();
+         _loc8_.clear();
+         _loc8_.beginFill(BACKGROUND_COLOR,this.m_UseBackground ? BACKGROUND_ALPHA : 0);
+         _loc8_.drawRect(0 + this.m_PaddingRect.x,0 + this.m_PaddingRect.y,_loc7_.width + this.m_PaddingRect.width + BACKGROUND_PAD,_loc7_.height + this.m_PaddingRect.height);
+         _loc8_.endFill();
          this.Sizer_mc.x = BACKGROUND_PAD * -0.5;
          if(!CompanionAppMode.isOn)
          {
-            this.ButtonHintBarInternal_mc.x = -ourBounds.width / 2;
+            this.ButtonHintBarInternal_mc.x = -_loc7_.width / 2;
          }
-         visible = bHasVisibleButtons;
+         visible = _loc1_;
          if(this.Alignment == ALIGN_LEFT)
          {
-            this.x = this.StartingXPos + ourBounds.width / 2;
+            this.x = this.StartingXPos + _loc7_.width / 2;
          }
          else if(this.Alignment != ALIGN_CENTER)
          {
             if(this.Alignment == ALIGN_RIGHT)
             {
-               this.x = this.StartingXPos - ourBounds.width / 2;
+               this.x = this.StartingXPos - _loc7_.width / 2;
             }
          }
       }

@@ -1,5 +1,6 @@
 package
 {
+   import Shared.AS3.BSAsync;
    import Shared.AS3.BSUIComponent;
    import Shared.GlobalFunc;
    import flash.display.MovieClip;
@@ -47,7 +48,9 @@ package
       
       public var m_IsOnScreen:Boolean = false;
       
-      private var m_QuestDisplayType:uint = 0;
+      private var m_QuestDisplayType:uint = GlobalFunc.QUEST_DISPLAY_TYPE_NONE;
+      
+      private var m_QuestTargetStyle:uint = GlobalFunc.QUEST_TARGET_STYLE_DEFAULT;
       
       public function HUDFloatingTarget()
       {
@@ -57,22 +60,31 @@ package
          TextFieldEx.setVerticalAlign(this.Objective_mc.TitleText_tf,TextFieldEx.VALIGN_CENTER);
       }
       
-      public function set questDisplayType(aVal:uint) : void
+      public function set questDisplayType(param1:uint) : void
       {
-         if(this.m_QuestDisplayType != aVal)
+         if(this.m_QuestDisplayType != param1)
          {
-            this.m_QuestDisplayType = aVal;
+            this.m_QuestDisplayType = param1;
             SetIsDirty();
          }
       }
       
-      public function set centerMagnitude(aMag:Number) : void
+      public function set questTargetStyle(param1:uint) : void
       {
-         if(aMag != this.m_CenterMagnitude)
+         if(this.m_QuestTargetStyle != param1)
+         {
+            this.m_QuestTargetStyle = param1;
+            SetIsDirty();
+         }
+      }
+      
+      public function set centerMagnitude(param1:Number) : void
+      {
+         if(param1 != this.m_CenterMagnitude)
          {
             SetIsDirty();
          }
-         this.m_CenterMagnitude = aMag;
+         this.m_CenterMagnitude = param1;
       }
       
       public function get centerMagnitude() : Number
@@ -80,13 +92,13 @@ package
          return this.m_CenterMagnitude;
       }
       
-      public function set midDistance(aMidDistance:Boolean) : void
+      public function set midDistance(param1:Boolean) : void
       {
-         if(aMidDistance != this.m_MidDistance)
+         if(param1 != this.m_MidDistance)
          {
             SetIsDirty();
          }
-         this.m_MidDistance = aMidDistance;
+         this.m_MidDistance = param1;
       }
       
       public function get midDistance() : Boolean
@@ -94,13 +106,13 @@ package
          return this.m_MidDistance;
       }
       
-      public function set forceShow(aForceShow:Boolean) : void
+      public function set forceShow(param1:Boolean) : void
       {
-         if(aForceShow != this.m_ForceShow)
+         if(param1 != this.m_ForceShow)
          {
             SetIsDirty();
          }
-         this.m_ForceShow = aForceShow;
+         this.m_ForceShow = param1;
       }
       
       public function get forceShow() : Boolean
@@ -108,13 +120,13 @@ package
          return this.m_ForceShow;
       }
       
-      public function set isAI(aIsAI:Boolean) : void
+      public function set isAI(param1:Boolean) : void
       {
-         if(aIsAI != this.m_IsAI)
+         if(param1 != this.m_IsAI)
          {
             SetIsDirty();
          }
-         this.m_IsAI = aIsAI;
+         this.m_IsAI = param1;
       }
       
       public function get isAI() : Boolean
@@ -122,13 +134,13 @@ package
          return this.m_IsAI;
       }
       
-      public function set distanceFromPlayer(aDistance:Number) : void
+      public function set distanceFromPlayer(param1:Number) : void
       {
-         if(aDistance != this.m_DistanceFromPlayer)
+         if(param1 != this.m_DistanceFromPlayer)
          {
             SetIsDirty();
          }
-         this.m_DistanceFromPlayer = aDistance;
+         this.m_DistanceFromPlayer = param1;
       }
       
       public function get distanceFromPlayer() : Number
@@ -136,13 +148,13 @@ package
          return this.m_DistanceFromPlayer;
       }
       
-      public function set isOnScreen(aIsOnScreen:Boolean) : void
+      public function set isOnScreen(param1:Boolean) : void
       {
-         if(aIsOnScreen != this.m_IsOnScreen)
+         if(param1 != this.m_IsOnScreen)
          {
             SetIsDirty();
          }
-         this.m_IsOnScreen = aIsOnScreen;
+         this.m_IsOnScreen = param1;
       }
       
       public function get isOnScreen() : Boolean
@@ -150,36 +162,36 @@ package
          return this.m_IsOnScreen;
       }
       
-      public function set alertState(aState:int) : void
+      public function set alertState(param1:int) : void
       {
-         if(aState != this.m_AlertState)
+         if(param1 != this.m_AlertState)
          {
             SetIsDirty();
          }
-         this.m_AlertState = aState;
+         this.m_AlertState = param1;
       }
       
-      public function set alertMessage(aMessage:String) : void
+      public function set alertMessage(param1:String) : void
       {
-         if(aMessage != this.m_AlertMessage)
+         if(param1 != this.m_AlertMessage)
          {
             SetIsDirty();
          }
-         this.m_AlertMessage = aMessage;
+         this.m_AlertMessage = param1;
       }
       
-      public function set label(aLabel:String) : void
+      public function set label(param1:String) : void
       {
-         if(aLabel != this.m_Label)
+         if(param1 != this.m_Label)
          {
             SetIsDirty();
          }
-         this.m_Label = aLabel;
+         this.m_Label = param1;
       }
       
-      public function set markerID(aMarkerID:String) : void
+      public function set markerID(param1:String) : void
       {
-         this.m_MarkerID = aMarkerID;
+         this.m_MarkerID = param1;
       }
       
       public function get markerID() : String
@@ -187,13 +199,13 @@ package
          return this.m_MarkerID;
       }
       
-      public function set meterValue(aValue:Number) : void
+      public function set meterValue(param1:Number) : void
       {
-         if(this.m_MeterValue != aValue)
+         if(this.m_MeterValue != param1)
          {
             SetIsDirty();
          }
-         this.m_MeterValue = aValue;
+         this.m_MeterValue = param1;
       }
       
       public function get markerType() : String
@@ -201,67 +213,47 @@ package
          return this.m_MarkerType;
       }
       
-      public function set markerType(aValue:String) : void
+      public function set markerType(param1:String) : void
       {
-         if(this.m_MarkerType != aValue)
+         if(this.m_MarkerType != param1)
          {
             SetIsDirty();
          }
-         this.m_MarkerType = aValue;
+         this.m_MarkerType = param1;
       }
       
-      private function updateQuestTypeFrame() : void
+      private function isQuestMarker() : Boolean
       {
-         if(this.Marker_mc.Internal_mc != null)
-         {
-            switch(this.m_QuestDisplayType)
-            {
-               case GlobalFunc.QUEST_DISPLAY_TYPE_MAIN:
-                  this.Marker_mc.Internal_mc.gotoAndStop("Main");
-                  break;
-               case GlobalFunc.QUEST_DISPLAY_TYPE_SIDE:
-                  this.Marker_mc.Internal_mc.gotoAndStop("Side");
-                  break;
-               default:
-                  this.Marker_mc.Internal_mc.gotoAndStop("Misc");
-            }
-         }
+         return this.m_MarkerType == "ActiveQuest" || this.m_MarkerType == "InactiveQuest" || this.m_MarkerType == "SharedQuest";
       }
       
       private function setType() : void
       {
-         var frameLabels:Array = this.Marker_mc.currentLabels;
-         for(var i:uint = 0; i < frameLabels.length; i++)
+         var targetKeyframe:String = null;
+         if(this.isQuestMarker())
          {
-            if(this.m_MarkerType == frameLabels[i].name)
+            targetKeyframe = this.m_MarkerType;
+            if(this.m_IsAI)
             {
-               this.Marker_mc.gotoAndStop(this.m_MarkerType);
-               if(this.m_MarkerType == "ActiveQuest" || this.m_MarkerType == "InactiveQuest" || this.m_MarkerType == "SharedQuest")
+               targetKeyframe = "QuestNPC";
+            }
+            else if(this.m_MidDistance && !this.m_ShowLabel)
+            {
+               targetKeyframe = "QuestDistance";
+            }
+            this.Marker_mc.gotoAndStop(targetKeyframe);
+            if(targetKeyframe != "SharedQuest")
+            {
+               BSAsync.Await(this.Marker_mc,BSAsync.AWAIT_FRAME_LABEL,function():*
                {
-                  if(this.m_MidDistance && !this.m_IsAI && !this.m_ShowLabel)
-                  {
-                     this.Marker_mc.gotoAndStop("QuestDistance");
-                     if(this.m_MarkerType == "ActiveQuest" || this.m_MarkerType == "InactiveQuest")
-                     {
-                        this.updateQuestTypeFrame();
-                     }
-                  }
-                  else if(this.m_IsAI)
-                  {
-                     this.Marker_mc.gotoAndStop("QuestNPC");
-                  }
-                  else if(this.m_MarkerType == "ActiveQuest" || this.m_MarkerType == "InactiveQuest")
-                  {
-                     this.updateQuestTypeFrame();
-                  }
-               }
-               break;
+                  GlobalFunc.SetQuestKeyframe(Marker_mc.Internal_mc,m_QuestDisplayType,m_QuestTargetStyle);
+               },targetKeyframe);
             }
          }
-      }
-      
-      public function set showMeter(aShow:Boolean) : void
-      {
+         else
+         {
+            this.Marker_mc.gotoAndStop(this.m_MarkerType);
+         }
       }
       
       public function get showLabel() : Boolean
@@ -269,34 +261,36 @@ package
          return this.m_ShowLabel;
       }
       
-      public function set showLabel(aShow:Boolean) : void
+      public function set showLabel(param1:Boolean) : void
       {
-         if(aShow != this.m_ShowLabel)
+         if(param1 != this.m_ShowLabel)
          {
             SetIsDirty();
          }
-         this.m_ShowLabel = aShow;
+         this.m_ShowLabel = param1;
       }
       
       override public function redrawUIComponent() : void
       {
-         var alertLabels:Array = null;
-         var alertUseLabel:String = null;
-         var i:* = undefined;
+         var _loc2_:Array = null;
+         var _loc3_:String = null;
+         var _loc4_:* = undefined;
          if(this.m_AlertState > ALERT_STATE_NONE)
          {
             this.Alert_mc.visible = true;
-            alertLabels = this.Alert_mc.currentLabels;
-            alertUseLabel = "AlertState1";
-            for(i = 0; i < alertLabels.length; i++)
+            _loc2_ = this.Alert_mc.currentLabels;
+            _loc3_ = "AlertState1";
+            _loc4_ = 0;
+            while(_loc4_ < _loc2_.length)
             {
-               if(alertLabels[i].name == "AlertState" + this.m_AlertState)
+               if(_loc2_[_loc4_].name == "AlertState" + this.m_AlertState)
                {
-                  alertUseLabel = alertLabels[i].name;
+                  _loc3_ = _loc2_[_loc4_].name;
                   break;
                }
+               _loc4_++;
             }
-            this.Alert_mc.gotoAndPlay(alertUseLabel);
+            this.Alert_mc.gotoAndPlay(_loc3_);
          }
          else
          {
@@ -307,9 +301,9 @@ package
          {
             this.Objective_mc.setTitleData(this.m_Label);
          }
-         var alertField:TextField = this.Alert_mc.AlertText_mc.AlertText_tf;
-         alertField.text = this.m_AlertMessage != null ? this.m_AlertMessage : "";
-         this.Alert_mc.Backer_mc.Box_mc.width = alertField.getLineMetrics(0).width + this.m_AlertSizeBuffer;
+         var _loc1_:TextField = this.Alert_mc.AlertText_mc.AlertText_tf;
+         _loc1_.text = this.m_AlertMessage != null ? this.m_AlertMessage : "";
+         this.Alert_mc.Backer_mc.Box_mc.width = _loc1_.getLineMetrics(0).width + this.m_AlertSizeBuffer;
          this.setType();
       }
    }

@@ -1,6 +1,6 @@
 package
 {
-   [Embed(source="/_assets/assets.swf", symbol="symbol292")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol296")]
    public dynamic class PlayerAccountIcon extends ImageFixture
    {
       

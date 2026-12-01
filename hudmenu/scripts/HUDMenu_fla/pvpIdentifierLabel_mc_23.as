@@ -3,7 +3,7 @@ package HUDMenu_fla
    import flash.display.MovieClip;
    import flash.text.TextField;
    
-   [Embed(source="/_assets/assets.swf", symbol="symbol1955")]
+   [Embed(source="/_assets/assets.swf", symbol="symbol1994")]
    public dynamic class pvpIdentifierLabel_mc_23 extends MovieClip
    {
       

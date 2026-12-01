@@ -1,0 +1,24 @@
+package HUDMenu_fla
+{
+   import flash.display.MovieClip;
+   import flash.text.TextField;
+   
+   [Embed(source="/_assets/assets.swf", symbol="symbol1073")]
+   public dynamic class EnemyHealthMeterLevelText_327 extends MovieClip
+   {
+      
+      public var LevelText_tf:TextField;
+      
+      public function EnemyHealthMeterLevelText_327()
+      {
+         super();
+         addFrameScript(0,this.frame1);
+      }
+      
+      internal function frame1() : *
+      {
+         stop();
+      }
+   }
+}
+
