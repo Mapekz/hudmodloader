@@ -150,7 +150,7 @@ cd $W/zip; and 7z a -tzip -mx=9 $REPO/HUDModLoader-$V-TEST.zip HUDModLoader.ba2 
 
 - The BA2 must be named `HUDModLoader.ba2`, be of type GNRL and contain `interface\hudmenu.swf`, `interface\hudmodloader.swf` and `interface\hudtools.swf`.
 - `--compress store` matches earlier releases. SWFs are already compressed.
-- `hudmodloader.swf` and `hudtools.swf` don't depend on the game version, so reuse them from the previous release.
+- `hudmodloader.swf` and `hudtools.swf` don't depend on the game version, so reuse them from the previous release. If `hudmodloader/scripts` or `HUDTools/scripts` changed, rebuild them first (see "Rebuilding hudmodloader.swf and hudtools.swf") and stage those instead.
 - Ship the INI from the repo, not your local copy.
 - Pre-releases get the `-TEST` suffix. Don't commit `dist/` or the zip files.
 
@@ -180,3 +180,38 @@ The output lists public members that were removed. For example, 1.7.28.11 remove
 ## 11. Test in game and commit
 
 Load the BA2 in the matching client, then commit with the message `Updated for game version <V>`.
+
+## Rebuilding hudmodloader.swf and hudtools.swf
+
+`hudmodloader/scripts` builds `hudmodloader.swf`, and `HUDTools/scripts` builds `hudtools.swf`. Rebuild them only when those sources change. Otherwise reuse the previous release's SWFs as step 8 describes.
+
+The build works the same way as `hudmenu.swf`. Import the scripts into the previous release's SWF, which supplies the timeline and assets.
+
+```fish
+set W /tmp/hudmodloader-rebuild
+set REPO ~/dev/fo76/hudmodloader
+set PG /mnt/data/Downloads/ffdec/flashlib/playerglobal32_0.swc
+mkdir -p $W/prev
+ba2 extract --out $W/prev <previous release>/HUDModLoader.ba2
+ffdec -config playerLibLocation=$PG -importScript $W/prev/interface/hudmodloader.swf $W/hudmodloader.swf $REPO/hudmodloader/scripts
+ffdec -config playerLibLocation=$PG -importScript $W/prev/interface/hudtools.swf $W/hudtools.swf $REPO/HUDTools/scripts
+```
+
+- Both commands must exit 0 without `SEVERE` lines. A compile error makes the command fail and names the file and line.
+- `-importScript` skips classes that the previous SWF doesn't contain. Add each new class with `tools/AddClass.java` first, as step 6 does for `HUDModUserEvent`.
+
+Verify by decompiling the previous and rebuilt SWFs and comparing them:
+
+```fish
+for n in hudmodloader hudtools
+    ffdec -exportembed -export script $W/dec-prev-$n $W/prev/interface/$n.swf
+    ffdec -exportembed -export script $W/dec-built-$n $W/$n.swf
+end
+find $W -name '*.as' -exec sed -i 's/\r$//' '{}' +
+diff -ru $W/dec-prev-hudmodloader/scripts $W/dec-built-hudmodloader/scripts
+diff -ru $W/dec-prev-hudtools/scripts $W/dec-built-hudtools/scripts
+```
+
+The diff should show your source changes plus compiler artifacts only. The shipped SWFs were compiled with Adobe's compiler, and FFDec's compiler emits slightly different bytecode, so a rebuild never matches the previous bytes. The artifacts look like `int(int(x))` becoming `int(x)`, `Number(Number(x))` becoming `Number(x)`, `NaN` becoming `Number(NaN)`, and dropped parentheses around ternaries. Rebuilding the 1.7.28.11 release SWFs from unchanged sources produced only these differences.
+
+Then copy `$W/hudmodloader.swf` and `$W/hudtools.swf` into `$W/stage/interface/` in step 8 in place of the previous release's copies.
