@@ -31,8 +31,11 @@ import java.util.List;
  * The output must be a new path or an existing regular file; symlinks and
  * special files are refused. It is written to a temporary file next to it
  * and moved into place, so a failed save never leaves a partial file. A new
- * output gets rw-r--r-- minus the umask; an existing output keeps its mode
- * bits, but not any ACL entries.
+ * output is requested as rw-r--r--, subject to the umask and any default
+ * ACL. Replacing an existing output copies its nine rwx permission bits
+ * (not setuid/setgid/sticky bits or ACL entries); the staged file stays
+ * owner-only until then. Assumes nothing else changes the output path while
+ * it runs.
  *
  * usage: AddClass <playerglobal.swc> <in.swf> <Class.as> <out.swf>
  */
@@ -144,18 +147,25 @@ public class AddClass {
 
     /** Saves through a sibling temporary file so a failed save leaves the output untouched. */
     private static void write(SWF swf, Path out) throws Exception {
-        Path tmp;
-        try {
-            tmp = Files.createTempFile(out.getParent(), ".AddClass-", ".tmp",
-                    PosixFilePermissions.asFileAttribute(PosixFilePermissions.fromString("rw-r--r--")));
-        } catch (UnsupportedOperationException e) {
+        boolean replacing = Files.exists(out, LinkOption.NOFOLLOW_LINKS);
+        Path tmp = null;
+        if (!replacing) {
+            try {
+                tmp = Files.createTempFile(out.getParent(), ".AddClass-", ".tmp",
+                        PosixFilePermissions.asFileAttribute(PosixFilePermissions.fromString("rw-r--r--")));
+            } catch (UnsupportedOperationException e) {
+                // Not a POSIX filesystem; fall through to the default temporary file.
+            }
+        }
+        if (tmp == null) {
+            // Replacing: stay owner-only (createTempFile's default) until the old mode bits are copied over.
             tmp = Files.createTempFile(out.getParent(), ".AddClass-", ".tmp");
         }
         try {
             try (OutputStream os = Files.newOutputStream(tmp)) {
                 swf.saveTo(os);
             }
-            if (Files.exists(out, LinkOption.NOFOLLOW_LINKS)) {
+            if (replacing) {
                 try {
                     Files.setPosixFilePermissions(tmp, Files.getPosixFilePermissions(out, LinkOption.NOFOLLOW_LINKS));
                 } catch (UnsupportedOperationException e) {
