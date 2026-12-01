@@ -12,13 +12,13 @@ import java.io.FileInputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.LinkOption;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
-import java.nio.file.attribute.PosixFilePermission;
 import java.nio.file.attribute.PosixFilePermissions;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
-import java.util.Set;
 
 /**
  * Adds a new AS3 class to the SWF's single ABC, the same way FFDec's GUI
@@ -26,22 +26,54 @@ import java.util.Set;
  *
  * Fails without writing anything unless the ABC ends up with exactly one new
  * class definition (not an interface) that it didn't already contain. File-
- * private helper classes count as definitions. The output is written to a
- * temporary file next to it and moved into place, so a failed save never
- * leaves a partial file at the output path. An existing output keeps its
- * permissions; a symlink at the output path is written through.
+ * private helper classes count as definitions.
+ *
+ * The output must be a new path or an existing regular file; symlinks and
+ * special files are refused. It is written to a temporary file next to it
+ * and moved into place, so a failed save never leaves a partial file. A new
+ * output gets rw-r--r-- minus the umask; an existing output keeps its mode
+ * bits, but not any ACL entries.
  *
  * usage: AddClass <playerglobal.swc> <in.swf> <Class.as> <out.swf>
  */
 public class AddClass {
     private static final String USAGE = "usage: AddClass <playerglobal.swc> <in.swf> <Class.as> <out.swf>";
 
-    private record Definition(String key, boolean isInterface) {}
+    /** One ABC class or interface definition; {@code id} is its namespace kind, namespace name, private index and local name. */
+    private static final class Definition {
+        final List<Object> id;
+        final boolean isInterface;
+
+        Definition(List<Object> id, boolean isInterface) {
+            this.id = id;
+            this.isInterface = isInterface;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            return o instanceof Definition && ((Definition) o).id.equals(id) && ((Definition) o).isInterface == isInterface;
+        }
+
+        @Override
+        public int hashCode() {
+            return id.hashCode() * 31 + (isInterface ? 1 : 0);
+        }
+
+        @Override
+        public String toString() {
+            return (isInterface ? "interface " : "class ") + Namespace.kindToStr((Integer) id.get(0))
+                    + " \"" + id.get(1) + "\" " + id.get(3);
+        }
+    }
 
     public static void main(String[] args) throws Exception {
         if (args.length != 4) {
             System.err.println(USAGE);
             System.exit(2);
+        }
+        Path out = Path.of(args[3]).toAbsolutePath();
+        if (Files.exists(out, LinkOption.NOFOLLOW_LINKS) && !Files.isRegularFile(out, LinkOption.NOFOLLOW_LINKS)) {
+            fail(out + " must be a new path or a regular file, not a symlink, directory or special file");
         }
         Configuration.playerLibLocation.set(args[0]);
         SWF swf;
@@ -63,17 +95,17 @@ public class AddClass {
         ((Tag) container).setModified(true);
         swf.clearAllCache();
         swf.setModified(true);
-        String added = singleAddedClass(before, definitions(abc), src);
+        Definition added = singleAddedClass(before, definitions(abc), src);
 
-        write(swf, Path.of(args[3]));
+        write(swf, out);
         System.out.println("added " + added + " from " + src.getFileName() + " -> " + args[3]);
     }
 
     /**
-     * Every class and interface definition in the ABC, keyed by namespace kind,
-     * namespace name and local name. Private namespaces are distinct per
-     * constant-pool entry, so their key also carries the namespace index; the
-     * indices of existing entries don't change when a script is appended.
+     * Every class and interface definition in the ABC. Private namespaces are
+     * distinct per constant-pool entry, so their id carries the namespace
+     * index; the indices of existing entries don't change when a script is
+     * appended. Other kinds use -1 there.
      */
     private static List<Definition> definitions(ABC abc) {
         AVM2ConstantPool pool = abc.constants;
@@ -81,16 +113,15 @@ public class AddClass {
         for (InstanceInfo info : abc.instance_info) {
             Multiname name = pool.getMultiname(info.name_index);
             Namespace ns = name.getNamespace(pool);
-            String key = ns.getKindStr() + ":" + ns.getRawName(pool)
-                    + (ns.kind == Namespace.KIND_PRIVATE ? "#" + name.namespace_index : "")
-                    + "::" + pool.getString(name.name_index);
-            defs.add(new Definition(key, info.isInterface()));
+            int privateIndex = ns.kind == Namespace.KIND_PRIVATE ? name.namespace_index : -1;
+            List<Object> id = Arrays.asList(ns.kind, ns.getRawName(pool), privateIndex, pool.getString(name.name_index));
+            defs.add(new Definition(id, info.isInterface()));
         }
         return defs;
     }
 
     /** Returns the one class the add introduced, or exits with an error. */
-    private static String singleAddedClass(List<Definition> before, List<Definition> after, Path src) {
+    private static Definition singleAddedClass(List<Definition> before, List<Definition> after, Path src) {
         List<Definition> added = new ArrayList<>(after);
         for (Definition def : before) {
             added.remove(def);
@@ -100,32 +131,36 @@ public class AddClass {
                     + before.size() + " to " + after.size() + ", new entries: " + added);
         }
         Definition def = added.get(0);
-        if (def.isInterface()) {
-            fail(src + " defines interface " + def.key() + ", not a class");
+        if (def.isInterface) {
+            fail(src + " defines " + def + ", not a class");
         }
         for (Definition existing : before) {
-            if (existing.key().equals(def.key())) {
-                fail("class " + def.key() + " from " + src + " already exists in the SWF");
+            if (existing.id.equals(def.id)) {
+                fail(def + " from " + src + " already exists in the SWF");
             }
         }
-        return def.key();
+        return def;
     }
 
     /** Saves through a sibling temporary file so a failed save leaves the output untouched. */
-    private static void write(SWF swf, Path requested) throws Exception {
-        Path out = Files.isSymbolicLink(requested) ? requested.toRealPath() : requested.toAbsolutePath();
-        Path tmp = Files.createTempFile(out.getParent(), ".AddClass-", ".tmp");
+    private static void write(SWF swf, Path out) throws Exception {
+        Path tmp;
+        try {
+            tmp = Files.createTempFile(out.getParent(), ".AddClass-", ".tmp",
+                    PosixFilePermissions.asFileAttribute(PosixFilePermissions.fromString("rw-r--r--")));
+        } catch (UnsupportedOperationException e) {
+            tmp = Files.createTempFile(out.getParent(), ".AddClass-", ".tmp");
+        }
         try {
             try (OutputStream os = Files.newOutputStream(tmp)) {
                 swf.saveTo(os);
             }
-            try {
-                Set<PosixFilePermission> perms = Files.exists(out)
-                        ? Files.getPosixFilePermissions(out)
-                        : PosixFilePermissions.fromString("rw-r--r--");
-                Files.setPosixFilePermissions(tmp, perms);
-            } catch (UnsupportedOperationException e) {
-                // Not a POSIX filesystem; keep the temporary file's default permissions.
+            if (Files.exists(out, LinkOption.NOFOLLOW_LINKS)) {
+                try {
+                    Files.setPosixFilePermissions(tmp, Files.getPosixFilePermissions(out, LinkOption.NOFOLLOW_LINKS));
+                } catch (UnsupportedOperationException e) {
+                    // Not a POSIX filesystem; keep the temporary file's permissions.
+                }
             }
             Files.move(tmp, out, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
         } finally {
